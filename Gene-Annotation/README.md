@@ -17,6 +17,7 @@ flowchart LR
     F --> H[K-means token Parquet files]
     G --> I[VQ-VAE token Parquet files]
     H --> J[validate_tokens.py]
+    I --> J
 ```
 
 The input to this repository's current workflow is an **already prepared** directory of CADD Parquet chunks. No current launcher creates `$HOME/datasets/cadd` from raw CADD downloads.
