@@ -1,0 +1,5 @@
+*.pyc
+data/
+*.out
+*.err
+tokens/

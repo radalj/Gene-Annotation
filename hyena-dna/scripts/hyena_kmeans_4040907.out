@@ -1,0 +1,2661 @@
+Python: /cta/users/rad.jar83/vqvae-gpu/bin/python; torch 2.7.1+cu118; CUDA build 11.8
+GPU check passed: NVIDIA RTX A5000
+Dataset: /cta/users/rad.jar83/datasets/datasets_by_task/variant_effect_prediction/glrb/variant_effect_pathogenic_clinvar
+Token mode: kmeans
+Annotation tokens: /cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/Kmeans
+Output: /cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/kmeans_glrb_4040907
+Split by overlapping genomic regions; removed 0 training windows overlapping test.
+Token scan 1/240: chr10_01.parquet (11 row groups)
+Token scan 2/240: chr10_02.parquet (13 row groups)
+Token scan 3/240: chr10_03.parquet (10 row groups)
+Token scan 4/240: chr10_04.parquet (10 row groups)
+Token scan 5/240: chr10_05.parquet (8 row groups)
+Token scan 6/240: chr10_06.parquet (12 row groups)
+Token scan 7/240: chr10_07.parquet (10 row groups)
+Token scan 8/240: chr10_08.parquet (11 row groups)
+Token scan 9/240: chr10_09.parquet (10 row groups)
+Token scan 10/240: chr10_10.parquet (12 row groups)
+Token scan 11/240: chr11_01.parquet (13 row groups)
+Token scan 12/240: chr11_02.parquet (9 row groups)
+Token scan 13/240: chr11_03.parquet (9 row groups)
+Token scan 14/240: chr11_04.parquet (7 row groups)
+Token scan 15/240: chr11_05.parquet (13 row groups)
+Token scan 16/240: chr11_06.parquet (11 row groups)
+Token scan 17/240: chr11_07.parquet (9 row groups)
+Token scan 18/240: chr11_08.parquet (9 row groups)
+Token scan 19/240: chr11_09.parquet (12 row groups)
+Token scan 20/240: chr11_10.parquet (10 row groups)
+Token scan 21/240: chr12_01.parquet (13 row groups)
+Token scan 22/240: chr12_02.parquet (12 row groups)
+Token scan 23/240: chr12_03.parquet (8 row groups)
+Token scan 24/240: chr12_04.parquet (12 row groups)
+Token scan 25/240: chr12_05.parquet (11 row groups)
+Token scan 26/240: chr12_06.parquet (9 row groups)
+Token scan 27/240: chr12_07.parquet (9 row groups)
+Token scan 28/240: chr12_08.parquet (13 row groups)
+Token scan 29/240: chr12_09.parquet (13 row groups)
+Token scan 30/240: chr12_10.parquet (12 row groups)
+Token scan 31/240: chr13_01.parquet (6 row groups)
+Token scan 32/240: chr13_02.parquet (9 row groups)
+Token scan 33/240: chr13_03.parquet (10 row groups)
+Token scan 34/240: chr13_04.parquet (7 row groups)
+Token scan 35/240: chr13_05.parquet (2 row groups)
+Token scan 36/240: chr13_06.parquet (3 row groups)
+Token scan 37/240: chr13_07.parquet (6 row groups)
+Token scan 38/240: chr13_08.parquet (3 row groups)
+Token scan 39/240: chr13_09.parquet (9 row groups)
+Token scan 40/240: chr13_10.parquet (8 row groups)
+Token scan 41/240: chr14_01.parquet (6 row groups)
+Token scan 42/240: chr14_02.parquet (6 row groups)
+Token scan 43/240: chr14_03.parquet (5 row groups)
+Token scan 44/240: chr14_04.parquet (7 row groups)
+Token scan 45/240: chr14_05.parquet (9 row groups)
+Token scan 46/240: chr14_06.parquet (8 row groups)
+Token scan 47/240: chr14_07.parquet (7 row groups)
+Token scan 48/240: chr14_08.parquet (5 row groups)
+Token scan 49/240: chr14_09.parquet (8 row groups)
+Token scan 50/240: chr14_10.parquet (8 row groups)
+Token scan 51/240: chr15_01.parquet (5 row groups)
+Token scan 52/240: chr15_02.parquet (8 row groups)
+Token scan 53/240: chr15_03.parquet (7 row groups)
+Token scan 54/240: chr15_04.parquet (7 row groups)
+Token scan 55/240: chr15_05.parquet (8 row groups)
+Token scan 56/240: chr15_06.parquet (8 row groups)
+Token scan 57/240: chr15_07.parquet (7 row groups)
+Token scan 58/240: chr15_08.parquet (9 row groups)
+Token scan 59/240: chr15_09.parquet (7 row groups)
+Token scan 60/240: chr15_10.parquet (6 row groups)
+Token scan 61/240: chr16_01.parquet (5 row groups)
+Token scan 62/240: chr16_02.parquet (8 row groups)
+Token scan 63/240: chr16_03.parquet (7 row groups)
+Token scan 64/240: chr16_04.parquet (7 row groups)
+Token scan 65/240: chr16_05.parquet (2 row groups)
+Token scan 66/240: chr16_06.parquet (8 row groups)
+Token scan 67/240: chr16_07.parquet (5 row groups)
+Token scan 68/240: chr16_08.parquet (7 row groups)
+Token scan 69/240: chr16_09.parquet (8 row groups)
+Token scan 70/240: chr16_10.parquet (8 row groups)
+Token scan 71/240: chr17_01.parquet (8 row groups)
+Token scan 72/240: chr17_02.parquet (8 row groups)
+Token scan 73/240: chr17_03.parquet (5 row groups)
+Token scan 74/240: chr17_04.parquet (6 row groups)
+Token scan 75/240: chr17_05.parquet (8 row groups)
+Token scan 76/240: chr17_06.parquet (8 row groups)
+Token scan 77/240: chr17_07.parquet (6 row groups)
+Token scan 78/240: chr17_08.parquet (8 row groups)
+Token scan 79/240: chr17_09.parquet (7 row groups)
+Token scan 80/240: chr17_10.parquet (8 row groups)
+Token scan 81/240: chr18_01.parquet (7 row groups)
+Token scan 82/240: chr18_02.parquet (7 row groups)
+Token scan 83/240: chr18_03.parquet (3 row groups)
+Token scan 84/240: chr18_04.parquet (5 row groups)
+Token scan 85/240: chr18_05.parquet (6 row groups)
+Token scan 86/240: chr18_06.parquet (4 row groups)
+Token scan 87/240: chr18_07.parquet (6 row groups)
+Token scan 88/240: chr18_08.parquet (7 row groups)
+Token scan 89/240: chr18_09.parquet (5 row groups)
+Token scan 90/240: chr18_10.parquet (6 row groups)
+Token scan 91/240: chr19_01.parquet (6 row groups)
+Token scan 92/240: chr19_02.parquet (6 row groups)
+Token scan 93/240: chr19_03.parquet (6 row groups)
+Token scan 94/240: chr19_04.parquet (6 row groups)
+Token scan 95/240: chr19_05.parquet (2 row groups)
+Token scan 96/240: chr19_06.parquet (4 row groups)
+Token scan 97/240: chr19_07.parquet (6 row groups)
+Token scan 98/240: chr19_08.parquet (6 row groups)
+Token scan 99/240: chr19_09.parquet (6 row groups)
+Token scan 100/240: chr19_10.parquet (6 row groups)
+Token scan 101/240: chr1_01.parquet (22 row groups)
+Token scan 102/240: chr1_02.parquet (21 row groups)
+Token scan 103/240: chr1_03.parquet (22 row groups)
+Token scan 104/240: chr1_04.parquet (15 row groups)
+Token scan 105/240: chr1_05.parquet (18 row groups)
+Token scan 106/240: chr1_06.parquet (18 row groups)
+Token scan 107/240: chr1_07.parquet (21 row groups)
+Token scan 108/240: chr1_08.parquet (13 row groups)
+Token scan 109/240: chr1_09.parquet (20 row groups)
+Token scan 110/240: chr1_10.parquet (21 row groups)
+Token scan 111/240: chr20_01.parquet (6 row groups)
+Token scan 112/240: chr20_02.parquet (5 row groups)
+Token scan 113/240: chr20_03.parquet (6 row groups)
+Token scan 114/240: chr20_04.parquet (6 row groups)
+Token scan 115/240: chr20_05.parquet (4 row groups)
+Token scan 116/240: chr20_06.parquet (6 row groups)
+Token scan 117/240: chr20_07.parquet (6 row groups)
+Token scan 118/240: chr20_08.parquet (6 row groups)
+Token scan 119/240: chr20_09.parquet (5 row groups)
+Token scan 120/240: chr20_10.parquet (5 row groups)
+Token scan 121/240: chr21_01.parquet (1 row groups)
+Token scan 122/240: chr21_02.parquet (2 row groups)
+Token scan 123/240: chr21_03.parquet (3 row groups)
+Token scan 124/240: chr21_04.parquet (1 row groups)
+Token scan 125/240: chr21_05.parquet (2 row groups)
+Token scan 126/240: chr21_06.parquet (3 row groups)
+Token scan 127/240: chr21_07.parquet (4 row groups)
+Token scan 128/240: chr21_08.parquet (4 row groups)
+Token scan 129/240: chr21_09.parquet (4 row groups)
+Token scan 130/240: chr21_10.parquet (4 row groups)
+Token scan 131/240: chr22_01.parquet (0 row groups)
+Token scan 132/240: chr22_02.parquet (3 row groups)
+Token scan 133/240: chr22_03.parquet (4 row groups)
+Token scan 134/240: chr22_04.parquet (4 row groups)
+Token scan 135/240: chr22_05.parquet (4 row groups)
+Token scan 136/240: chr22_06.parquet (4 row groups)
+Token scan 137/240: chr22_07.parquet (4 row groups)
+Token scan 138/240: chr22_08.parquet (4 row groups)
+Token scan 139/240: chr22_09.parquet (4 row groups)
+Token scan 140/240: chr22_10.parquet (3 row groups)
+Token scan 141/240: chr2_01.parquet (19 row groups)
+Token scan 142/240: chr2_02.parquet (18 row groups)
+Token scan 143/240: chr2_03.parquet (16 row groups)
+Token scan 144/240: chr2_04.parquet (14 row groups)
+Token scan 145/240: chr2_05.parquet (19 row groups)
+Token scan 146/240: chr2_06.parquet (15 row groups)
+Token scan 147/240: chr2_07.parquet (18 row groups)
+Token scan 148/240: chr2_08.parquet (20 row groups)
+Token scan 149/240: chr2_09.parquet (21 row groups)
+Token scan 150/240: chr2_10.parquet (20 row groups)
+Token scan 151/240: chr3_01.parquet (16 row groups)
+Token scan 152/240: chr3_02.parquet (16 row groups)
+Token scan 153/240: chr3_03.parquet (18 row groups)
+Token scan 154/240: chr3_04.parquet (13 row groups)
+Token scan 155/240: chr3_05.parquet (8 row groups)
+Token scan 156/240: chr3_06.parquet (13 row groups)
+Token scan 157/240: chr3_07.parquet (18 row groups)
+Token scan 158/240: chr3_08.parquet (16 row groups)
+Token scan 159/240: chr3_09.parquet (13 row groups)
+Token scan 160/240: chr3_10.parquet (19 row groups)
+Token scan 161/240: chr4_01.parquet (14 row groups)
+Token scan 162/240: chr4_02.parquet (9 row groups)
+Token scan 163/240: chr4_03.parquet (16 row groups)
+Token scan 164/240: chr4_04.parquet (11 row groups)
+Token scan 165/240: chr4_05.parquet (17 row groups)
+Token scan 166/240: chr4_06.parquet (16 row groups)
+Token scan 167/240: chr4_07.parquet (9 row groups)
+Token scan 168/240: chr4_08.parquet (13 row groups)
+Token scan 169/240: chr4_09.parquet (14 row groups)
+Token scan 170/240: chr4_10.parquet (12 row groups)
+Token scan 171/240: chr5_01.parquet (15 row groups)
+Token scan 172/240: chr5_02.parquet (10 row groups)
+Token scan 173/240: chr5_03.parquet (10 row groups)
+Token scan 174/240: chr5_04.parquet (13 row groups)
+Token scan 175/240: chr5_05.parquet (16 row groups)
+Token scan 176/240: chr5_06.parquet (10 row groups)
+Token scan 177/240: chr5_07.parquet (14 row groups)
+Token scan 178/240: chr5_08.parquet (16 row groups)
+Token scan 179/240: chr5_09.parquet (14 row groups)
+Token scan 180/240: chr5_10.parquet (13 row groups)
+Token scan 181/240: chr6_01.parquet (15 row groups)
+Token scan 182/240: chr6_02.parquet (16 row groups)
+Token scan 183/240: chr6_03.parquet (15 row groups)
+Token scan 184/240: chr6_04.parquet (11 row groups)
+Token scan 185/240: chr6_05.parquet (13 row groups)
+Token scan 186/240: chr6_06.parquet (8 row groups)
+Token scan 187/240: chr6_07.parquet (11 row groups)
+Token scan 188/240: chr6_08.parquet (12 row groups)
+Token scan 189/240: chr6_09.parquet (14 row groups)
+Token scan 190/240: chr6_10.parquet (14 row groups)
+Token scan 191/240: chr7_01.parquet (12 row groups)
+Token scan 192/240: chr7_02.parquet (16 row groups)
+Token scan 193/240: chr7_03.parquet (14 row groups)
+Token scan 194/240: chr7_04.parquet (9 row groups)
+Token scan 195/240: chr7_05.parquet (11 row groups)
+Token scan 196/240: chr7_06.parquet (12 row groups)
+Token scan 197/240: chr7_07.parquet (12 row groups)
+Token scan 198/240: chr7_08.parquet (11 row groups)
+Token scan 199/240: chr7_09.parquet (14 row groups)
+Token scan 200/240: chr7_10.parquet (11 row groups)
+Token scan 201/240: chr8_01.parquet (10 row groups)
+Token scan 202/240: chr8_02.parquet (13 row groups)
+Token scan 203/240: chr8_03.parquet (12 row groups)
+Token scan 204/240: chr8_04.parquet (7 row groups)
+Token scan 205/240: chr8_05.parquet (13 row groups)
+Token scan 206/240: chr8_06.parquet (9 row groups)
+Token scan 207/240: chr8_07.parquet (10 row groups)
+Token scan 208/240: chr8_08.parquet (8 row groups)
+Token scan 209/240: chr8_09.parquet (12 row groups)
+Token scan 210/240: chr8_10.parquet (10 row groups)
+Token scan 211/240: chr9_01.parquet (8 row groups)
+Token scan 212/240: chr9_02.parquet (8 row groups)
+Token scan 213/240: chr9_03.parquet (8 row groups)
+Token scan 214/240: chr9_04.parquet (4 row groups)
+Token scan 215/240: chr9_05.parquet (11 row groups)
+Token scan 216/240: chr9_06.parquet (9 row groups)
+Token scan 217/240: chr9_07.parquet (11 row groups)
+Token scan 218/240: chr9_08.parquet (10 row groups)
+Token scan 219/240: chr9_09.parquet (8 row groups)
+Token scan 220/240: chr9_10.parquet (12 row groups)
+Token scan 221/240: chrX_01.parquet (13 row groups)
+Token scan 222/240: chrX_02.parquet (10 row groups)
+Token scan 223/240: chrX_03.parquet (9 row groups)
+Token scan 224/240: chrX_04.parquet (9 row groups)
+Token scan 225/240: chrX_05.parquet (10 row groups)
+Token scan 226/240: chrX_06.parquet (4 row groups)
+Token scan 227/240: chrX_07.parquet (7 row groups)
+Token scan 228/240: chrX_08.parquet (10 row groups)
+Token scan 229/240: chrX_09.parquet (9 row groups)
+Token scan 230/240: chrX_10.parquet (8 row groups)
+Token scan 231/240: chrY_01.parquet (1 row groups)
+Token scan 232/240: chrY_02.parquet (0 row groups)
+Token scan 233/240: chrY_03.parquet (1 row groups)
+Token scan 234/240: chrY_04.parquet (0 row groups)
+Token scan 235/240: chrY_05.parquet (0 row groups)
+Token scan 236/240: chrY_06.parquet (0 row groups)
+Token scan 237/240: chrY_07.parquet (0 row groups)
+Token scan 238/240: chrY_08.parquet (0 row groups)
+Token scan 239/240: chrY_09.parquet (0 row groups)
+Token scan 240/240: chrY_10.parquet (0 row groups)
+train: 34921 windows, annotation coverage 100.00%
+val: 3713 windows, annotation coverage 100.00%
+test: 1018 windows, annotation coverage 100.00%
+Small shared bidirectional backbone: 3,542,790 parameters
+mlm epoch 1/20 batch 0/8731 loss=1.42119
+mlm epoch 1/20 batch 100/8731 loss=1.39602
+mlm epoch 1/20 batch 200/8731 loss=1.38576
+mlm epoch 1/20 batch 300/8731 loss=1.36898
+mlm epoch 1/20 batch 400/8731 loss=1.37777
+mlm epoch 1/20 batch 500/8731 loss=1.38594
+mlm epoch 1/20 batch 600/8731 loss=1.35583
+mlm epoch 1/20 batch 700/8731 loss=1.32370
+mlm epoch 1/20 batch 800/8731 loss=1.28645
+mlm epoch 1/20 batch 900/8731 loss=1.29163
+mlm epoch 1/20 batch 1000/8731 loss=1.23119
+mlm epoch 1/20 batch 1100/8731 loss=1.18648
+mlm epoch 1/20 batch 1200/8731 loss=1.18799
+mlm epoch 1/20 batch 1300/8731 loss=1.20853
+mlm epoch 1/20 batch 1400/8731 loss=1.18656
+mlm epoch 1/20 batch 1500/8731 loss=1.15968
+mlm epoch 1/20 batch 1600/8731 loss=1.17882
+mlm epoch 1/20 batch 1700/8731 loss=1.19840
+mlm epoch 1/20 batch 1800/8731 loss=1.18636
+mlm epoch 1/20 batch 1900/8731 loss=1.18944
+mlm epoch 1/20 batch 2000/8731 loss=1.20942
+mlm epoch 1/20 batch 2100/8731 loss=1.15097
+mlm epoch 1/20 batch 2200/8731 loss=1.16872
+mlm epoch 1/20 batch 2300/8731 loss=1.18391
+mlm epoch 1/20 batch 2400/8731 loss=1.17216
+mlm epoch 1/20 batch 2500/8731 loss=1.12686
+mlm epoch 1/20 batch 2600/8731 loss=1.12488
+mlm epoch 1/20 batch 2700/8731 loss=1.16206
+mlm epoch 1/20 batch 2800/8731 loss=1.13647
+mlm epoch 1/20 batch 2900/8731 loss=1.17576
+mlm epoch 1/20 batch 3000/8731 loss=1.14040
+mlm epoch 1/20 batch 3100/8731 loss=1.11612
+mlm epoch 1/20 batch 3200/8731 loss=1.09506
+mlm epoch 1/20 batch 3300/8731 loss=1.09842
+mlm epoch 1/20 batch 3400/8731 loss=1.14116
+mlm epoch 1/20 batch 3500/8731 loss=1.13237
+mlm epoch 1/20 batch 3600/8731 loss=1.17792
+mlm epoch 1/20 batch 3700/8731 loss=1.12296
+mlm epoch 1/20 batch 3800/8731 loss=1.14946
+mlm epoch 1/20 batch 3900/8731 loss=1.17153
+mlm epoch 1/20 batch 4000/8731 loss=1.09584
+mlm epoch 1/20 batch 4100/8731 loss=1.14290
+mlm epoch 1/20 batch 4200/8731 loss=1.14182
+mlm epoch 1/20 batch 4300/8731 loss=1.08544
+mlm epoch 1/20 batch 4400/8731 loss=1.11316
+mlm epoch 1/20 batch 4500/8731 loss=1.16046
+mlm epoch 1/20 batch 4600/8731 loss=1.09445
+mlm epoch 1/20 batch 4700/8731 loss=1.16791
+mlm epoch 1/20 batch 4800/8731 loss=1.12309
+mlm epoch 1/20 batch 4900/8731 loss=1.06173
+mlm epoch 1/20 batch 5000/8731 loss=1.15024
+mlm epoch 1/20 batch 5100/8731 loss=1.10636
+mlm epoch 1/20 batch 5200/8731 loss=1.09048
+mlm epoch 1/20 batch 5300/8731 loss=1.14461
+mlm epoch 1/20 batch 5400/8731 loss=1.10780
+mlm epoch 1/20 batch 5500/8731 loss=1.07084
+mlm epoch 1/20 batch 5600/8731 loss=1.11384
+mlm epoch 1/20 batch 5700/8731 loss=1.14313
+mlm epoch 1/20 batch 5800/8731 loss=1.10635
+mlm epoch 1/20 batch 5900/8731 loss=1.14674
+mlm epoch 1/20 batch 6000/8731 loss=1.09529
+mlm epoch 1/20 batch 6100/8731 loss=1.07696
+mlm epoch 1/20 batch 6200/8731 loss=1.02073
+mlm epoch 1/20 batch 6300/8731 loss=1.04965
+mlm epoch 1/20 batch 6400/8731 loss=1.06681
+mlm epoch 1/20 batch 6500/8731 loss=1.12459
+mlm epoch 1/20 batch 6600/8731 loss=1.13019
+mlm epoch 1/20 batch 6700/8731 loss=1.08219
+mlm epoch 1/20 batch 6800/8731 loss=1.11172
+mlm epoch 1/20 batch 6900/8731 loss=1.10923
+mlm epoch 1/20 batch 7000/8731 loss=1.03988
+mlm epoch 1/20 batch 7100/8731 loss=1.06792
+mlm epoch 1/20 batch 7200/8731 loss=1.14617
+mlm epoch 1/20 batch 7300/8731 loss=1.10880
+mlm epoch 1/20 batch 7400/8731 loss=1.10786
+mlm epoch 1/20 batch 7500/8731 loss=1.09999
+mlm epoch 1/20 batch 7600/8731 loss=1.12077
+mlm epoch 1/20 batch 7700/8731 loss=1.13646
+mlm epoch 1/20 batch 7800/8731 loss=1.12588
+mlm epoch 1/20 batch 7900/8731 loss=1.07720
+mlm epoch 1/20 batch 8000/8731 loss=1.10599
+mlm epoch 1/20 batch 8100/8731 loss=1.08656
+mlm epoch 1/20 batch 8200/8731 loss=1.00453
+mlm epoch 1/20 batch 8300/8731 loss=1.06470
+mlm epoch 1/20 batch 8400/8731 loss=0.98871
+mlm epoch 1/20 batch 8500/8731 loss=1.14466
+mlm epoch 1/20 batch 8600/8731 loss=1.08529
+mlm epoch 1/20 batch 8700/8731 loss=1.08178
+mlm: {'epoch': 1, 'train_loss': 1.1524451247983252, 'val_loss': 1.1906479265374774, 'accuracy': 0.4327292696320703, 'macro_f1': 0.4304501128578686}
+mlm epoch 2/20 batch 0/8731 loss=1.17445
+mlm epoch 2/20 batch 100/8731 loss=1.16468
+mlm epoch 2/20 batch 200/8731 loss=1.05332
+mlm epoch 2/20 batch 300/8731 loss=1.03026
+mlm epoch 2/20 batch 400/8731 loss=1.15389
+mlm epoch 2/20 batch 500/8731 loss=1.13515
+mlm epoch 2/20 batch 600/8731 loss=1.10011
+mlm epoch 2/20 batch 700/8731 loss=1.13415
+mlm epoch 2/20 batch 800/8731 loss=1.07309
+mlm epoch 2/20 batch 900/8731 loss=1.02044
+mlm epoch 2/20 batch 1000/8731 loss=1.06083
+mlm epoch 2/20 batch 1100/8731 loss=1.16573
+mlm epoch 2/20 batch 1200/8731 loss=1.05532
+mlm epoch 2/20 batch 1300/8731 loss=1.06258
+mlm epoch 2/20 batch 1400/8731 loss=1.02793
+mlm epoch 2/20 batch 1500/8731 loss=1.08060
+mlm epoch 2/20 batch 1600/8731 loss=1.06668
+mlm epoch 2/20 batch 1700/8731 loss=1.03343
+mlm epoch 2/20 batch 1800/8731 loss=1.00391
+mlm epoch 2/20 batch 1900/8731 loss=1.14213
+mlm epoch 2/20 batch 2000/8731 loss=1.15524
+mlm epoch 2/20 batch 2100/8731 loss=1.13808
+mlm epoch 2/20 batch 2200/8731 loss=1.07164
+mlm epoch 2/20 batch 2300/8731 loss=1.04073
+mlm epoch 2/20 batch 2400/8731 loss=1.03615
+mlm epoch 2/20 batch 2500/8731 loss=0.95782
+mlm epoch 2/20 batch 2600/8731 loss=1.09219
+mlm epoch 2/20 batch 2700/8731 loss=1.08101
+mlm epoch 2/20 batch 2800/8731 loss=0.99624
+mlm epoch 2/20 batch 2900/8731 loss=1.01175
+mlm epoch 2/20 batch 3000/8731 loss=1.03801
+mlm epoch 2/20 batch 3100/8731 loss=1.02446
+mlm epoch 2/20 batch 3200/8731 loss=1.07766
+mlm epoch 2/20 batch 3300/8731 loss=1.08799
+mlm epoch 2/20 batch 3400/8731 loss=0.99823
+mlm epoch 2/20 batch 3500/8731 loss=1.04676
+mlm epoch 2/20 batch 3600/8731 loss=1.14065
+mlm epoch 2/20 batch 3700/8731 loss=1.08314
+mlm epoch 2/20 batch 3800/8731 loss=1.04777
+mlm epoch 2/20 batch 3900/8731 loss=1.07357
+mlm epoch 2/20 batch 4000/8731 loss=1.02400
+mlm epoch 2/20 batch 4100/8731 loss=1.02523
+mlm epoch 2/20 batch 4200/8731 loss=1.03946
+mlm epoch 2/20 batch 4300/8731 loss=1.05093
+mlm epoch 2/20 batch 4400/8731 loss=0.99438
+mlm epoch 2/20 batch 4500/8731 loss=1.11823
+mlm epoch 2/20 batch 4600/8731 loss=1.07680
+mlm epoch 2/20 batch 4700/8731 loss=0.97443
+mlm epoch 2/20 batch 4800/8731 loss=0.90699
+mlm epoch 2/20 batch 4900/8731 loss=1.03233
+mlm epoch 2/20 batch 5000/8731 loss=1.02891
+mlm epoch 2/20 batch 5100/8731 loss=1.04347
+mlm epoch 2/20 batch 5200/8731 loss=1.04894
+mlm epoch 2/20 batch 5300/8731 loss=1.13671
+mlm epoch 2/20 batch 5400/8731 loss=0.99955
+mlm epoch 2/20 batch 5500/8731 loss=1.11050
+mlm epoch 2/20 batch 5600/8731 loss=1.00324
+mlm epoch 2/20 batch 5700/8731 loss=1.05865
+mlm epoch 2/20 batch 5800/8731 loss=1.05931
+mlm epoch 2/20 batch 5900/8731 loss=1.05722
+mlm epoch 2/20 batch 6000/8731 loss=1.10542
+mlm epoch 2/20 batch 6100/8731 loss=1.06715
+mlm epoch 2/20 batch 6200/8731 loss=1.05125
+mlm epoch 2/20 batch 6300/8731 loss=1.07938
+mlm epoch 2/20 batch 6400/8731 loss=1.05815
+mlm epoch 2/20 batch 6500/8731 loss=1.07560
+mlm epoch 2/20 batch 6600/8731 loss=1.07294
+mlm epoch 2/20 batch 6700/8731 loss=1.05768
+mlm epoch 2/20 batch 6800/8731 loss=0.95294
+mlm epoch 2/20 batch 6900/8731 loss=1.03567
+mlm epoch 2/20 batch 7000/8731 loss=1.06963
+mlm epoch 2/20 batch 7100/8731 loss=1.02391
+mlm epoch 2/20 batch 7200/8731 loss=1.08775
+mlm epoch 2/20 batch 7300/8731 loss=1.13585
+mlm epoch 2/20 batch 7400/8731 loss=0.99607
+mlm epoch 2/20 batch 7500/8731 loss=1.07928
+mlm epoch 2/20 batch 7600/8731 loss=0.94044
+mlm epoch 2/20 batch 7700/8731 loss=1.12038
+mlm epoch 2/20 batch 7800/8731 loss=1.04208
+mlm epoch 2/20 batch 7900/8731 loss=1.07186
+mlm epoch 2/20 batch 8000/8731 loss=1.02958
+mlm epoch 2/20 batch 8100/8731 loss=1.05159
+mlm epoch 2/20 batch 8200/8731 loss=0.99463
+mlm epoch 2/20 batch 8300/8731 loss=1.02693
+mlm epoch 2/20 batch 8400/8731 loss=1.15041
+mlm epoch 2/20 batch 8500/8731 loss=0.93910
+mlm epoch 2/20 batch 8600/8731 loss=1.05749
+mlm epoch 2/20 batch 8700/8731 loss=1.04141
+mlm: {'epoch': 2, 'train_loss': 1.0618504980589756, 'val_loss': 1.14832952866549, 'accuracy': 0.4558994961318728, 'macro_f1': 0.45651258809183987}
+mlm epoch 3/20 batch 0/8731 loss=1.01547
+mlm epoch 3/20 batch 100/8731 loss=0.94280
+mlm epoch 3/20 batch 200/8731 loss=1.04227
+mlm epoch 3/20 batch 300/8731 loss=1.01864
+mlm epoch 3/20 batch 400/8731 loss=1.10187
+mlm epoch 3/20 batch 500/8731 loss=1.04142
+mlm epoch 3/20 batch 600/8731 loss=0.80492
+mlm epoch 3/20 batch 700/8731 loss=1.05525
+mlm epoch 3/20 batch 800/8731 loss=1.04169
+mlm epoch 3/20 batch 900/8731 loss=1.08164
+mlm epoch 3/20 batch 1000/8731 loss=0.99803
+mlm epoch 3/20 batch 1100/8731 loss=1.05601
+mlm epoch 3/20 batch 1200/8731 loss=1.07982
+mlm epoch 3/20 batch 1300/8731 loss=1.09007
+mlm epoch 3/20 batch 1400/8731 loss=1.04681
+mlm epoch 3/20 batch 1500/8731 loss=1.04320
+mlm epoch 3/20 batch 1600/8731 loss=1.13797
+mlm epoch 3/20 batch 1700/8731 loss=1.08637
+mlm epoch 3/20 batch 1800/8731 loss=1.09162
+mlm epoch 3/20 batch 1900/8731 loss=1.04498
+mlm epoch 3/20 batch 2000/8731 loss=0.94957
+mlm epoch 3/20 batch 2100/8731 loss=1.03816
+mlm epoch 3/20 batch 2200/8731 loss=1.05571
+mlm epoch 3/20 batch 2300/8731 loss=1.00797
+mlm epoch 3/20 batch 2400/8731 loss=1.09199
+mlm epoch 3/20 batch 2500/8731 loss=1.02982
+mlm epoch 3/20 batch 2600/8731 loss=0.94618
+mlm epoch 3/20 batch 2700/8731 loss=0.94992
+mlm epoch 3/20 batch 2800/8731 loss=1.10217
+mlm epoch 3/20 batch 2900/8731 loss=1.01189
+mlm epoch 3/20 batch 3000/8731 loss=1.05533
+mlm epoch 3/20 batch 3100/8731 loss=1.04633
+mlm epoch 3/20 batch 3200/8731 loss=1.11015
+mlm epoch 3/20 batch 3300/8731 loss=1.05664
+mlm epoch 3/20 batch 3400/8731 loss=1.06030
+mlm epoch 3/20 batch 3500/8731 loss=1.09954
+mlm epoch 3/20 batch 3600/8731 loss=1.04934
+mlm epoch 3/20 batch 3700/8731 loss=1.06034
+mlm epoch 3/20 batch 3800/8731 loss=0.98370
+mlm epoch 3/20 batch 3900/8731 loss=1.05752
+mlm epoch 3/20 batch 4000/8731 loss=0.85762
+mlm epoch 3/20 batch 4100/8731 loss=1.07764
+mlm epoch 3/20 batch 4200/8731 loss=0.98249
+mlm epoch 3/20 batch 4300/8731 loss=0.99608
+mlm epoch 3/20 batch 4400/8731 loss=1.01274
+mlm epoch 3/20 batch 4500/8731 loss=1.05119
+mlm epoch 3/20 batch 4600/8731 loss=1.02823
+mlm epoch 3/20 batch 4700/8731 loss=1.05497
+mlm epoch 3/20 batch 4800/8731 loss=1.05720
+mlm epoch 3/20 batch 4900/8731 loss=1.02752
+mlm epoch 3/20 batch 5000/8731 loss=1.05312
+mlm epoch 3/20 batch 5100/8731 loss=0.95083
+mlm epoch 3/20 batch 5200/8731 loss=0.96390
+mlm epoch 3/20 batch 5300/8731 loss=1.11575
+mlm epoch 3/20 batch 5400/8731 loss=1.09671
+mlm epoch 3/20 batch 5500/8731 loss=1.09372
+mlm epoch 3/20 batch 5600/8731 loss=1.13481
+mlm epoch 3/20 batch 5700/8731 loss=1.05228
+mlm epoch 3/20 batch 5800/8731 loss=1.04258
+mlm epoch 3/20 batch 5900/8731 loss=1.03980
+mlm epoch 3/20 batch 6000/8731 loss=1.06838
+mlm epoch 3/20 batch 6100/8731 loss=0.97287
+mlm epoch 3/20 batch 6200/8731 loss=1.12086
+mlm epoch 3/20 batch 6300/8731 loss=1.01220
+mlm epoch 3/20 batch 6400/8731 loss=1.03602
+mlm epoch 3/20 batch 6500/8731 loss=0.97198
+mlm epoch 3/20 batch 6600/8731 loss=0.98894
+mlm epoch 3/20 batch 6700/8731 loss=1.10228
+mlm epoch 3/20 batch 6800/8731 loss=0.98941
+mlm epoch 3/20 batch 6900/8731 loss=1.03013
+mlm epoch 3/20 batch 7000/8731 loss=0.99433
+mlm epoch 3/20 batch 7100/8731 loss=0.97357
+mlm epoch 3/20 batch 7200/8731 loss=1.05870
+mlm epoch 3/20 batch 7300/8731 loss=0.99184
+mlm epoch 3/20 batch 7400/8731 loss=1.02702
+mlm epoch 3/20 batch 7500/8731 loss=1.03572
+mlm epoch 3/20 batch 7600/8731 loss=0.95769
+mlm epoch 3/20 batch 7700/8731 loss=1.05632
+mlm epoch 3/20 batch 7800/8731 loss=1.00459
+mlm epoch 3/20 batch 7900/8731 loss=1.09134
+mlm epoch 3/20 batch 8000/8731 loss=1.04740
+mlm epoch 3/20 batch 8100/8731 loss=1.09032
+mlm epoch 3/20 batch 8200/8731 loss=1.06222
+mlm epoch 3/20 batch 8300/8731 loss=1.03591
+mlm epoch 3/20 batch 8400/8731 loss=1.02788
+mlm epoch 3/20 batch 8500/8731 loss=1.07501
+mlm epoch 3/20 batch 8600/8731 loss=1.05834
+mlm epoch 3/20 batch 8700/8731 loss=1.00413
+mlm: {'epoch': 3, 'train_loss': 1.04110682748123, 'val_loss': 1.1343878974198665, 'accuracy': 0.4637005623739344, 'macro_f1': 0.46408908093129064}
+mlm epoch 4/20 batch 0/8731 loss=1.07024
+mlm epoch 4/20 batch 100/8731 loss=1.09430
+mlm epoch 4/20 batch 200/8731 loss=0.93428
+mlm epoch 4/20 batch 300/8731 loss=1.05946
+mlm epoch 4/20 batch 400/8731 loss=1.06023
+mlm epoch 4/20 batch 500/8731 loss=1.05645
+mlm epoch 4/20 batch 600/8731 loss=1.01740
+mlm epoch 4/20 batch 700/8731 loss=1.00220
+mlm epoch 4/20 batch 800/8731 loss=1.05042
+mlm epoch 4/20 batch 900/8731 loss=1.00903
+mlm epoch 4/20 batch 1000/8731 loss=1.02394
+mlm epoch 4/20 batch 1100/8731 loss=1.05095
+mlm epoch 4/20 batch 1200/8731 loss=1.03352
+mlm epoch 4/20 batch 1300/8731 loss=0.97640
+mlm epoch 4/20 batch 1400/8731 loss=1.04822
+mlm epoch 4/20 batch 1500/8731 loss=0.95187
+mlm epoch 4/20 batch 1600/8731 loss=1.10024
+mlm epoch 4/20 batch 1700/8731 loss=1.08687
+mlm epoch 4/20 batch 1800/8731 loss=0.98291
+mlm epoch 4/20 batch 1900/8731 loss=0.92689
+mlm epoch 4/20 batch 2000/8731 loss=1.02169
+mlm epoch 4/20 batch 2100/8731 loss=0.92584
+mlm epoch 4/20 batch 2200/8731 loss=1.13548
+mlm epoch 4/20 batch 2300/8731 loss=1.04039
+mlm epoch 4/20 batch 2400/8731 loss=0.96689
+mlm epoch 4/20 batch 2500/8731 loss=1.01250
+mlm epoch 4/20 batch 2600/8731 loss=1.04658
+mlm epoch 4/20 batch 2700/8731 loss=1.05539
+mlm epoch 4/20 batch 2800/8731 loss=1.04288
+mlm epoch 4/20 batch 2900/8731 loss=1.03478
+mlm epoch 4/20 batch 3000/8731 loss=1.01953
+mlm epoch 4/20 batch 3100/8731 loss=1.10786
+mlm epoch 4/20 batch 3200/8731 loss=1.01328
+mlm epoch 4/20 batch 3300/8731 loss=1.03790
+mlm epoch 4/20 batch 3400/8731 loss=0.91169
+mlm epoch 4/20 batch 3500/8731 loss=1.10132
+mlm epoch 4/20 batch 3600/8731 loss=1.02855
+mlm epoch 4/20 batch 3700/8731 loss=1.03964
+mlm epoch 4/20 batch 3800/8731 loss=1.03506
+mlm epoch 4/20 batch 3900/8731 loss=0.95282
+mlm epoch 4/20 batch 4000/8731 loss=0.88531
+mlm epoch 4/20 batch 4100/8731 loss=1.09434
+mlm epoch 4/20 batch 4200/8731 loss=1.13130
+mlm epoch 4/20 batch 4300/8731 loss=1.05349
+mlm epoch 4/20 batch 4400/8731 loss=1.01326
+mlm epoch 4/20 batch 4500/8731 loss=0.92172
+mlm epoch 4/20 batch 4600/8731 loss=1.04884
+mlm epoch 4/20 batch 4700/8731 loss=1.04870
+mlm epoch 4/20 batch 4800/8731 loss=1.10938
+mlm epoch 4/20 batch 4900/8731 loss=0.99421
+mlm epoch 4/20 batch 5000/8731 loss=1.09103
+mlm epoch 4/20 batch 5100/8731 loss=1.02779
+mlm epoch 4/20 batch 5200/8731 loss=0.93232
+mlm epoch 4/20 batch 5300/8731 loss=1.06868
+mlm epoch 4/20 batch 5400/8731 loss=1.13517
+mlm epoch 4/20 batch 5500/8731 loss=1.06243
+mlm epoch 4/20 batch 5600/8731 loss=1.04186
+mlm epoch 4/20 batch 5700/8731 loss=1.03727
+mlm epoch 4/20 batch 5800/8731 loss=1.06255
+mlm epoch 4/20 batch 5900/8731 loss=1.05118
+mlm epoch 4/20 batch 6000/8731 loss=0.98510
+mlm epoch 4/20 batch 6100/8731 loss=1.10441
+mlm epoch 4/20 batch 6200/8731 loss=1.02483
+mlm epoch 4/20 batch 6300/8731 loss=1.00894
+mlm epoch 4/20 batch 6400/8731 loss=0.99064
+mlm epoch 4/20 batch 6500/8731 loss=0.98916
+mlm epoch 4/20 batch 6600/8731 loss=1.04599
+mlm epoch 4/20 batch 6700/8731 loss=1.01424
+mlm epoch 4/20 batch 6800/8731 loss=0.88832
+mlm epoch 4/20 batch 6900/8731 loss=1.09869
+mlm epoch 4/20 batch 7000/8731 loss=0.99639
+mlm epoch 4/20 batch 7100/8731 loss=0.94295
+mlm epoch 4/20 batch 7200/8731 loss=0.89127
+mlm epoch 4/20 batch 7300/8731 loss=1.00988
+mlm epoch 4/20 batch 7400/8731 loss=0.97900
+mlm epoch 4/20 batch 7500/8731 loss=1.09165
+mlm epoch 4/20 batch 7600/8731 loss=1.03286
+mlm epoch 4/20 batch 7700/8731 loss=1.00143
+mlm epoch 4/20 batch 7800/8731 loss=0.87625
+mlm epoch 4/20 batch 7900/8731 loss=1.09069
+mlm epoch 4/20 batch 8000/8731 loss=1.10530
+mlm epoch 4/20 batch 8100/8731 loss=1.05514
+mlm epoch 4/20 batch 8200/8731 loss=1.07147
+mlm epoch 4/20 batch 8300/8731 loss=1.04524
+mlm epoch 4/20 batch 8400/8731 loss=1.06376
+mlm epoch 4/20 batch 8500/8731 loss=1.06321
+mlm epoch 4/20 batch 8600/8731 loss=1.01890
+mlm epoch 4/20 batch 8700/8731 loss=1.09817
+mlm: {'epoch': 4, 'train_loss': 1.029855280740073, 'val_loss': 1.1269684925067334, 'accuracy': 0.46814104804220125, 'macro_f1': 0.4677761890783512}
+mlm epoch 5/20 batch 0/8731 loss=1.08162
+mlm epoch 5/20 batch 100/8731 loss=1.07179
+mlm epoch 5/20 batch 200/8731 loss=0.96465
+mlm epoch 5/20 batch 300/8731 loss=1.01917
+mlm epoch 5/20 batch 400/8731 loss=1.08886
+mlm epoch 5/20 batch 500/8731 loss=0.96130
+mlm epoch 5/20 batch 600/8731 loss=1.04197
+mlm epoch 5/20 batch 700/8731 loss=1.01009
+mlm epoch 5/20 batch 800/8731 loss=0.95837
+mlm epoch 5/20 batch 900/8731 loss=1.06695
+mlm epoch 5/20 batch 1000/8731 loss=1.03704
+mlm epoch 5/20 batch 1100/8731 loss=1.03798
+mlm epoch 5/20 batch 1200/8731 loss=1.05244
+mlm epoch 5/20 batch 1300/8731 loss=1.06988
+mlm epoch 5/20 batch 1400/8731 loss=1.08372
+mlm epoch 5/20 batch 1500/8731 loss=0.99120
+mlm epoch 5/20 batch 1600/8731 loss=0.99995
+mlm epoch 5/20 batch 1700/8731 loss=0.92761
+mlm epoch 5/20 batch 1800/8731 loss=1.04036
+mlm epoch 5/20 batch 1900/8731 loss=1.14188
+mlm epoch 5/20 batch 2000/8731 loss=0.92193
+mlm epoch 5/20 batch 2100/8731 loss=0.98285
+mlm epoch 5/20 batch 2200/8731 loss=0.98217
+mlm epoch 5/20 batch 2300/8731 loss=0.97898
+mlm epoch 5/20 batch 2400/8731 loss=0.93377
+mlm epoch 5/20 batch 2500/8731 loss=1.02399
+mlm epoch 5/20 batch 2600/8731 loss=1.10577
+mlm epoch 5/20 batch 2700/8731 loss=1.10393
+mlm epoch 5/20 batch 2800/8731 loss=0.93376
+mlm epoch 5/20 batch 2900/8731 loss=1.02565
+mlm epoch 5/20 batch 3000/8731 loss=0.97818
+mlm epoch 5/20 batch 3100/8731 loss=1.08329
+mlm epoch 5/20 batch 3200/8731 loss=0.99233
+mlm epoch 5/20 batch 3300/8731 loss=1.02165
+mlm epoch 5/20 batch 3400/8731 loss=1.02527
+mlm epoch 5/20 batch 3500/8731 loss=1.03154
+mlm epoch 5/20 batch 3600/8731 loss=0.94868
+mlm epoch 5/20 batch 3700/8731 loss=1.08439
+mlm epoch 5/20 batch 3800/8731 loss=1.08676
+mlm epoch 5/20 batch 3900/8731 loss=0.99311
+mlm epoch 5/20 batch 4000/8731 loss=0.98726
+mlm epoch 5/20 batch 4100/8731 loss=0.95956
+mlm epoch 5/20 batch 4200/8731 loss=1.13361
+mlm epoch 5/20 batch 4300/8731 loss=1.01847
+mlm epoch 5/20 batch 4400/8731 loss=1.02277
+mlm epoch 5/20 batch 4500/8731 loss=1.02751
+mlm epoch 5/20 batch 4600/8731 loss=1.03996
+mlm epoch 5/20 batch 4700/8731 loss=1.04824
+mlm epoch 5/20 batch 4800/8731 loss=0.96034
+mlm epoch 5/20 batch 4900/8731 loss=1.07926
+mlm epoch 5/20 batch 5000/8731 loss=1.00514
+mlm epoch 5/20 batch 5100/8731 loss=0.99715
+mlm epoch 5/20 batch 5200/8731 loss=1.10864
+mlm epoch 5/20 batch 5300/8731 loss=1.06140
+mlm epoch 5/20 batch 5400/8731 loss=0.93195
+mlm epoch 5/20 batch 5500/8731 loss=1.06333
+mlm epoch 5/20 batch 5600/8731 loss=0.94320
+mlm epoch 5/20 batch 5700/8731 loss=1.06723
+mlm epoch 5/20 batch 5800/8731 loss=1.03426
+mlm epoch 5/20 batch 5900/8731 loss=1.07389
+mlm epoch 5/20 batch 6000/8731 loss=0.99607
+mlm epoch 5/20 batch 6100/8731 loss=1.07643
+mlm epoch 5/20 batch 6200/8731 loss=1.08687
+mlm epoch 5/20 batch 6300/8731 loss=1.08272
+mlm epoch 5/20 batch 6400/8731 loss=1.06201
+mlm epoch 5/20 batch 6500/8731 loss=1.10749
+mlm epoch 5/20 batch 6600/8731 loss=1.09668
+mlm epoch 5/20 batch 6700/8731 loss=0.94727
+mlm epoch 5/20 batch 6800/8731 loss=1.09635
+mlm epoch 5/20 batch 6900/8731 loss=1.08709
+mlm epoch 5/20 batch 7000/8731 loss=1.08696
+mlm epoch 5/20 batch 7100/8731 loss=1.00152
+mlm epoch 5/20 batch 7200/8731 loss=1.03205
+mlm epoch 5/20 batch 7300/8731 loss=1.04998
+mlm epoch 5/20 batch 7400/8731 loss=1.05828
+mlm epoch 5/20 batch 7500/8731 loss=1.01021
+mlm epoch 5/20 batch 7600/8731 loss=1.06521
+mlm epoch 5/20 batch 7700/8731 loss=0.92771
+mlm epoch 5/20 batch 7800/8731 loss=1.04082
+mlm epoch 5/20 batch 7900/8731 loss=1.08933
+mlm epoch 5/20 batch 8000/8731 loss=1.00633
+mlm epoch 5/20 batch 8100/8731 loss=0.94048
+mlm epoch 5/20 batch 8200/8731 loss=1.06544
+mlm epoch 5/20 batch 8300/8731 loss=1.03025
+mlm epoch 5/20 batch 8400/8731 loss=1.04806
+mlm epoch 5/20 batch 8500/8731 loss=1.03666
+mlm epoch 5/20 batch 8600/8731 loss=0.96268
+mlm epoch 5/20 batch 8700/8731 loss=1.06560
+mlm: {'epoch': 5, 'train_loss': 1.0236025128781048, 'val_loss': 1.1227756978738876, 'accuracy': 0.47102167079623075, 'macro_f1': 0.47183049673604927}
+mlm epoch 6/20 batch 0/8731 loss=0.99382
+mlm epoch 6/20 batch 100/8731 loss=1.06877
+mlm epoch 6/20 batch 200/8731 loss=0.96790
+mlm epoch 6/20 batch 300/8731 loss=1.04759
+mlm epoch 6/20 batch 400/8731 loss=0.97305
+mlm epoch 6/20 batch 500/8731 loss=1.04316
+mlm epoch 6/20 batch 600/8731 loss=1.01784
+mlm epoch 6/20 batch 700/8731 loss=0.91601
+mlm epoch 6/20 batch 800/8731 loss=0.98556
+mlm epoch 6/20 batch 900/8731 loss=1.03234
+mlm epoch 6/20 batch 1000/8731 loss=1.06392
+mlm epoch 6/20 batch 1100/8731 loss=0.98644
+mlm epoch 6/20 batch 1200/8731 loss=1.04666
+mlm epoch 6/20 batch 1300/8731 loss=1.08389
+mlm epoch 6/20 batch 1400/8731 loss=1.03895
+mlm epoch 6/20 batch 1500/8731 loss=0.99015
+mlm epoch 6/20 batch 1600/8731 loss=1.01150
+mlm epoch 6/20 batch 1700/8731 loss=1.02641
+mlm epoch 6/20 batch 1800/8731 loss=1.10461
+mlm epoch 6/20 batch 1900/8731 loss=1.03260
+mlm epoch 6/20 batch 2000/8731 loss=1.00671
+mlm epoch 6/20 batch 2100/8731 loss=0.98935
+mlm epoch 6/20 batch 2200/8731 loss=0.95326
+mlm epoch 6/20 batch 2300/8731 loss=1.11163
+mlm epoch 6/20 batch 2400/8731 loss=0.95277
+mlm epoch 6/20 batch 2500/8731 loss=0.91587
+mlm epoch 6/20 batch 2600/8731 loss=1.02550
+mlm epoch 6/20 batch 2700/8731 loss=0.98841
+mlm epoch 6/20 batch 2800/8731 loss=0.99430
+mlm epoch 6/20 batch 2900/8731 loss=0.97260
+mlm epoch 6/20 batch 3000/8731 loss=0.97138
+mlm epoch 6/20 batch 3100/8731 loss=1.00217
+mlm epoch 6/20 batch 3200/8731 loss=1.05149
+mlm epoch 6/20 batch 3300/8731 loss=0.91938
+mlm epoch 6/20 batch 3400/8731 loss=1.03418
+mlm epoch 6/20 batch 3500/8731 loss=1.08584
+mlm epoch 6/20 batch 3600/8731 loss=0.87975
+mlm epoch 6/20 batch 3700/8731 loss=1.07047
+mlm epoch 6/20 batch 3800/8731 loss=1.05557
+mlm epoch 6/20 batch 3900/8731 loss=0.97796
+mlm epoch 6/20 batch 4000/8731 loss=0.97360
+mlm epoch 6/20 batch 4100/8731 loss=1.08233
+mlm epoch 6/20 batch 4200/8731 loss=0.99332
+mlm epoch 6/20 batch 4300/8731 loss=1.06070
+mlm epoch 6/20 batch 4400/8731 loss=1.10515
+mlm epoch 6/20 batch 4500/8731 loss=1.02041
+mlm epoch 6/20 batch 4600/8731 loss=0.88979
+mlm epoch 6/20 batch 4700/8731 loss=1.03784
+mlm epoch 6/20 batch 4800/8731 loss=1.08259
+mlm epoch 6/20 batch 4900/8731 loss=1.02615
+mlm epoch 6/20 batch 5000/8731 loss=1.07718
+mlm epoch 6/20 batch 5100/8731 loss=1.10072
+mlm epoch 6/20 batch 5200/8731 loss=0.98875
+mlm epoch 6/20 batch 5300/8731 loss=0.95704
+mlm epoch 6/20 batch 5400/8731 loss=1.02983
+mlm epoch 6/20 batch 5500/8731 loss=0.87108
+mlm epoch 6/20 batch 5600/8731 loss=0.99058
+mlm epoch 6/20 batch 5700/8731 loss=1.07944
+mlm epoch 6/20 batch 5800/8731 loss=1.02485
+mlm epoch 6/20 batch 5900/8731 loss=1.01448
+mlm epoch 6/20 batch 6000/8731 loss=0.96647
+mlm epoch 6/20 batch 6100/8731 loss=1.01385
+mlm epoch 6/20 batch 6200/8731 loss=1.05872
+mlm epoch 6/20 batch 6300/8731 loss=1.01212
+mlm epoch 6/20 batch 6400/8731 loss=1.05203
+mlm epoch 6/20 batch 6500/8731 loss=0.96395
+mlm epoch 6/20 batch 6600/8731 loss=0.95476
+mlm epoch 6/20 batch 6700/8731 loss=1.07661
+mlm epoch 6/20 batch 6800/8731 loss=1.00689
+mlm epoch 6/20 batch 6900/8731 loss=1.05535
+mlm epoch 6/20 batch 7000/8731 loss=0.96474
+mlm epoch 6/20 batch 7100/8731 loss=1.07111
+mlm epoch 6/20 batch 7200/8731 loss=0.96311
+mlm epoch 6/20 batch 7300/8731 loss=1.00251
+mlm epoch 6/20 batch 7400/8731 loss=1.08830
+mlm epoch 6/20 batch 7500/8731 loss=1.01670
+mlm epoch 6/20 batch 7600/8731 loss=1.00817
+mlm epoch 6/20 batch 7700/8731 loss=1.02857
+mlm epoch 6/20 batch 7800/8731 loss=1.09654
+mlm epoch 6/20 batch 7900/8731 loss=0.91263
+mlm epoch 6/20 batch 8000/8731 loss=1.09570
+mlm epoch 6/20 batch 8100/8731 loss=0.99558
+mlm epoch 6/20 batch 8200/8731 loss=1.05106
+mlm epoch 6/20 batch 8300/8731 loss=1.04496
+mlm epoch 6/20 batch 8400/8731 loss=1.08181
+mlm epoch 6/20 batch 8500/8731 loss=1.06318
+mlm epoch 6/20 batch 8600/8731 loss=0.98860
+mlm epoch 6/20 batch 8700/8731 loss=1.00059
+mlm: {'epoch': 6, 'train_loss': 1.019018935686036, 'val_loss': 1.1187210267233147, 'accuracy': 0.47330059460467855, 'macro_f1': 0.4736166417748203}
+mlm epoch 7/20 batch 0/8731 loss=1.03744
+mlm epoch 7/20 batch 100/8731 loss=0.95656
+mlm epoch 7/20 batch 200/8731 loss=1.07250
+mlm epoch 7/20 batch 300/8731 loss=1.06184
+mlm epoch 7/20 batch 400/8731 loss=1.02339
+mlm epoch 7/20 batch 500/8731 loss=1.01104
+mlm epoch 7/20 batch 600/8731 loss=1.08118
+mlm epoch 7/20 batch 700/8731 loss=0.97600
+mlm epoch 7/20 batch 800/8731 loss=1.08046
+mlm epoch 7/20 batch 900/8731 loss=1.06247
+mlm epoch 7/20 batch 1000/8731 loss=0.92705
+mlm epoch 7/20 batch 1100/8731 loss=0.97428
+mlm epoch 7/20 batch 1200/8731 loss=1.04880
+mlm epoch 7/20 batch 1300/8731 loss=1.04968
+mlm epoch 7/20 batch 1400/8731 loss=1.06525
+mlm epoch 7/20 batch 1500/8731 loss=1.02800
+mlm epoch 7/20 batch 1600/8731 loss=0.93793
+mlm epoch 7/20 batch 1700/8731 loss=0.97067
+mlm epoch 7/20 batch 1800/8731 loss=1.02632
+mlm epoch 7/20 batch 1900/8731 loss=1.06753
+mlm epoch 7/20 batch 2000/8731 loss=1.05280
+mlm epoch 7/20 batch 2100/8731 loss=1.05546
+mlm epoch 7/20 batch 2200/8731 loss=0.94980
+mlm epoch 7/20 batch 2300/8731 loss=0.99484
+mlm epoch 7/20 batch 2400/8731 loss=1.01722
+mlm epoch 7/20 batch 2500/8731 loss=1.00195
+mlm epoch 7/20 batch 2600/8731 loss=1.01331
+mlm epoch 7/20 batch 2700/8731 loss=0.92720
+mlm epoch 7/20 batch 2800/8731 loss=1.03247
+mlm epoch 7/20 batch 2900/8731 loss=0.99921
+mlm epoch 7/20 batch 3000/8731 loss=1.13908
+mlm epoch 7/20 batch 3100/8731 loss=1.09522
+mlm epoch 7/20 batch 3200/8731 loss=1.05440
+mlm epoch 7/20 batch 3300/8731 loss=1.03329
+mlm epoch 7/20 batch 3400/8731 loss=1.00635
+mlm epoch 7/20 batch 3500/8731 loss=0.94097
+mlm epoch 7/20 batch 3600/8731 loss=1.11502
+mlm epoch 7/20 batch 3700/8731 loss=1.04560
+mlm epoch 7/20 batch 3800/8731 loss=1.01511
+mlm epoch 7/20 batch 3900/8731 loss=1.03788
+mlm epoch 7/20 batch 4000/8731 loss=0.94130
+mlm epoch 7/20 batch 4100/8731 loss=0.92138
+mlm epoch 7/20 batch 4200/8731 loss=1.00699
+mlm epoch 7/20 batch 4300/8731 loss=1.08944
+mlm epoch 7/20 batch 4400/8731 loss=1.01000
+mlm epoch 7/20 batch 4500/8731 loss=1.00013
+mlm epoch 7/20 batch 4600/8731 loss=0.99863
+mlm epoch 7/20 batch 4700/8731 loss=1.00018
+mlm epoch 7/20 batch 4800/8731 loss=1.01378
+mlm epoch 7/20 batch 4900/8731 loss=0.93212
+mlm epoch 7/20 batch 5000/8731 loss=1.00551
+mlm epoch 7/20 batch 5100/8731 loss=1.00766
+mlm epoch 7/20 batch 5200/8731 loss=0.98753
+mlm epoch 7/20 batch 5300/8731 loss=1.06932
+mlm epoch 7/20 batch 5400/8731 loss=0.94924
+mlm epoch 7/20 batch 5500/8731 loss=0.98640
+mlm epoch 7/20 batch 5600/8731 loss=0.90404
+mlm epoch 7/20 batch 5700/8731 loss=0.96062
+mlm epoch 7/20 batch 5800/8731 loss=1.01625
+mlm epoch 7/20 batch 5900/8731 loss=1.03847
+mlm epoch 7/20 batch 6000/8731 loss=1.10504
+mlm epoch 7/20 batch 6100/8731 loss=0.93490
+mlm epoch 7/20 batch 6200/8731 loss=0.96439
+mlm epoch 7/20 batch 6300/8731 loss=0.96267
+mlm epoch 7/20 batch 6400/8731 loss=1.03027
+mlm epoch 7/20 batch 6500/8731 loss=1.01248
+mlm epoch 7/20 batch 6600/8731 loss=0.98333
+mlm epoch 7/20 batch 6700/8731 loss=1.04247
+mlm epoch 7/20 batch 6800/8731 loss=1.08237
+mlm epoch 7/20 batch 6900/8731 loss=0.94328
+mlm epoch 7/20 batch 7000/8731 loss=0.99445
+mlm epoch 7/20 batch 7100/8731 loss=0.98745
+mlm epoch 7/20 batch 7200/8731 loss=0.91374
+mlm epoch 7/20 batch 7300/8731 loss=1.02011
+mlm epoch 7/20 batch 7400/8731 loss=1.02404
+mlm epoch 7/20 batch 7500/8731 loss=0.98587
+mlm epoch 7/20 batch 7600/8731 loss=1.11749
+mlm epoch 7/20 batch 7700/8731 loss=0.99027
+mlm epoch 7/20 batch 7800/8731 loss=1.12600
+mlm epoch 7/20 batch 7900/8731 loss=0.96152
+mlm epoch 7/20 batch 8000/8731 loss=0.96568
+mlm epoch 7/20 batch 8100/8731 loss=1.12165
+mlm epoch 7/20 batch 8200/8731 loss=1.06417
+mlm epoch 7/20 batch 8300/8731 loss=1.03393
+mlm epoch 7/20 batch 8400/8731 loss=1.07809
+mlm epoch 7/20 batch 8500/8731 loss=1.18239
+mlm epoch 7/20 batch 8600/8731 loss=1.05141
+mlm epoch 7/20 batch 8700/8731 loss=1.09672
+mlm: {'epoch': 7, 'train_loss': 1.0150149892317597, 'val_loss': 1.1151004412174543, 'accuracy': 0.4743936372307134, 'macro_f1': 0.4741125607839872}
+mlm epoch 8/20 batch 0/8731 loss=0.98237
+mlm epoch 8/20 batch 100/8731 loss=1.05539
+mlm epoch 8/20 batch 200/8731 loss=0.96222
+mlm epoch 8/20 batch 300/8731 loss=0.94112
+mlm epoch 8/20 batch 400/8731 loss=1.03363
+mlm epoch 8/20 batch 500/8731 loss=1.01792
+mlm epoch 8/20 batch 600/8731 loss=1.00197
+mlm epoch 8/20 batch 700/8731 loss=1.04937
+mlm epoch 8/20 batch 800/8731 loss=1.07670
+mlm epoch 8/20 batch 900/8731 loss=0.96056
+mlm epoch 8/20 batch 1000/8731 loss=0.98094
+mlm epoch 8/20 batch 1100/8731 loss=1.06492
+mlm epoch 8/20 batch 1200/8731 loss=1.05997
+mlm epoch 8/20 batch 1300/8731 loss=0.93176
+mlm epoch 8/20 batch 1400/8731 loss=0.97838
+mlm epoch 8/20 batch 1500/8731 loss=0.99426
+mlm epoch 8/20 batch 1600/8731 loss=0.97226
+mlm epoch 8/20 batch 1700/8731 loss=1.06936
+mlm epoch 8/20 batch 1800/8731 loss=0.98840
+mlm epoch 8/20 batch 1900/8731 loss=1.05772
+mlm epoch 8/20 batch 2000/8731 loss=0.95534
+mlm epoch 8/20 batch 2100/8731 loss=0.97543
+mlm epoch 8/20 batch 2200/8731 loss=1.00232
+mlm epoch 8/20 batch 2300/8731 loss=1.00776
+mlm epoch 8/20 batch 2400/8731 loss=1.11413
+mlm epoch 8/20 batch 2500/8731 loss=0.88167
+mlm epoch 8/20 batch 2600/8731 loss=1.02045
+mlm epoch 8/20 batch 2700/8731 loss=1.04182
+mlm epoch 8/20 batch 2800/8731 loss=0.99928
+mlm epoch 8/20 batch 2900/8731 loss=1.07704
+mlm epoch 8/20 batch 3000/8731 loss=0.98240
+mlm epoch 8/20 batch 3100/8731 loss=0.91947
+mlm epoch 8/20 batch 3200/8731 loss=1.04768
+mlm epoch 8/20 batch 3300/8731 loss=1.07386
+mlm epoch 8/20 batch 3400/8731 loss=1.04401
+mlm epoch 8/20 batch 3500/8731 loss=0.91521
+mlm epoch 8/20 batch 3600/8731 loss=1.04474
+mlm epoch 8/20 batch 3700/8731 loss=1.11640
+mlm epoch 8/20 batch 3800/8731 loss=1.06689
+mlm epoch 8/20 batch 3900/8731 loss=0.95786
+mlm epoch 8/20 batch 4000/8731 loss=1.07037
+mlm epoch 8/20 batch 4100/8731 loss=1.04214
+mlm epoch 8/20 batch 4200/8731 loss=1.02576
+mlm epoch 8/20 batch 4300/8731 loss=1.02275
+mlm epoch 8/20 batch 4400/8731 loss=1.01924
+mlm epoch 8/20 batch 4500/8731 loss=1.06277
+mlm epoch 8/20 batch 4600/8731 loss=0.93420
+mlm epoch 8/20 batch 4700/8731 loss=1.08077
+mlm epoch 8/20 batch 4800/8731 loss=1.08804
+mlm epoch 8/20 batch 4900/8731 loss=1.09928
+mlm epoch 8/20 batch 5000/8731 loss=1.05098
+mlm epoch 8/20 batch 5100/8731 loss=0.95608
+mlm epoch 8/20 batch 5200/8731 loss=0.98585
+mlm epoch 8/20 batch 5300/8731 loss=0.98141
+mlm epoch 8/20 batch 5400/8731 loss=1.08942
+mlm epoch 8/20 batch 5500/8731 loss=1.07060
+mlm epoch 8/20 batch 5600/8731 loss=0.96450
+mlm epoch 8/20 batch 5700/8731 loss=1.03376
+mlm epoch 8/20 batch 5800/8731 loss=0.98602
+mlm epoch 8/20 batch 5900/8731 loss=1.01591
+mlm epoch 8/20 batch 6000/8731 loss=1.10733
+mlm epoch 8/20 batch 6100/8731 loss=1.03296
+mlm epoch 8/20 batch 6200/8731 loss=1.04534
+mlm epoch 8/20 batch 6300/8731 loss=0.91279
+mlm epoch 8/20 batch 6400/8731 loss=0.95915
+mlm epoch 8/20 batch 6500/8731 loss=1.01838
+mlm epoch 8/20 batch 6600/8731 loss=1.09839
+mlm epoch 8/20 batch 6700/8731 loss=1.03553
+mlm epoch 8/20 batch 6800/8731 loss=1.10994
+mlm epoch 8/20 batch 6900/8731 loss=0.99024
+mlm epoch 8/20 batch 7000/8731 loss=1.01344
+mlm epoch 8/20 batch 7100/8731 loss=1.09994
+mlm epoch 8/20 batch 7200/8731 loss=1.02705
+mlm epoch 8/20 batch 7300/8731 loss=0.93869
+mlm epoch 8/20 batch 7400/8731 loss=1.01715
+mlm epoch 8/20 batch 7500/8731 loss=0.97422
+mlm epoch 8/20 batch 7600/8731 loss=1.08804
+mlm epoch 8/20 batch 7700/8731 loss=1.11256
+mlm epoch 8/20 batch 7800/8731 loss=1.05060
+mlm epoch 8/20 batch 7900/8731 loss=1.11257
+mlm epoch 8/20 batch 8000/8731 loss=0.96320
+mlm epoch 8/20 batch 8100/8731 loss=0.98915
+mlm epoch 8/20 batch 8200/8731 loss=0.97375
+mlm epoch 8/20 batch 8300/8731 loss=1.07475
+mlm epoch 8/20 batch 8400/8731 loss=0.96079
+mlm epoch 8/20 batch 8500/8731 loss=1.01983
+mlm epoch 8/20 batch 8600/8731 loss=1.02019
+mlm epoch 8/20 batch 8700/8731 loss=1.06342
+mlm: {'epoch': 8, 'train_loss': 1.011642896985888, 'val_loss': 1.116676022929476, 'accuracy': 0.47379806913319444, 'macro_f1': 0.4733131989182186}
+mlm epoch 9/20 batch 0/8731 loss=1.05363
+mlm epoch 9/20 batch 100/8731 loss=1.00374
+mlm epoch 9/20 batch 200/8731 loss=0.96068
+mlm epoch 9/20 batch 300/8731 loss=0.92395
+mlm epoch 9/20 batch 400/8731 loss=0.98926
+mlm epoch 9/20 batch 500/8731 loss=0.89175
+mlm epoch 9/20 batch 600/8731 loss=0.98902
+mlm epoch 9/20 batch 700/8731 loss=1.05453
+mlm epoch 9/20 batch 800/8731 loss=1.00581
+mlm epoch 9/20 batch 900/8731 loss=1.04715
+mlm epoch 9/20 batch 1000/8731 loss=1.10947
+mlm epoch 9/20 batch 1100/8731 loss=0.99891
+mlm epoch 9/20 batch 1200/8731 loss=1.06581
+mlm epoch 9/20 batch 1300/8731 loss=1.04610
+mlm epoch 9/20 batch 1400/8731 loss=1.04659
+mlm epoch 9/20 batch 1500/8731 loss=1.02053
+mlm epoch 9/20 batch 1600/8731 loss=1.02929
+mlm epoch 9/20 batch 1700/8731 loss=1.07091
+mlm epoch 9/20 batch 1800/8731 loss=1.03347
+mlm epoch 9/20 batch 1900/8731 loss=0.99977
+mlm epoch 9/20 batch 2000/8731 loss=1.08714
+mlm epoch 9/20 batch 2100/8731 loss=1.08183
+mlm epoch 9/20 batch 2200/8731 loss=1.04534
+mlm epoch 9/20 batch 2300/8731 loss=0.95469
+mlm epoch 9/20 batch 2400/8731 loss=0.92487
+mlm epoch 9/20 batch 2500/8731 loss=1.03213
+mlm epoch 9/20 batch 2600/8731 loss=0.99597
+mlm epoch 9/20 batch 2700/8731 loss=0.95914
+mlm epoch 9/20 batch 2800/8731 loss=0.93607
+mlm epoch 9/20 batch 2900/8731 loss=0.96934
+mlm epoch 9/20 batch 3000/8731 loss=0.99734
+mlm epoch 9/20 batch 3100/8731 loss=1.01769
+mlm epoch 9/20 batch 3200/8731 loss=1.02956
+mlm epoch 9/20 batch 3300/8731 loss=1.06380
+mlm epoch 9/20 batch 3400/8731 loss=1.11198
+mlm epoch 9/20 batch 3500/8731 loss=0.94747
+mlm epoch 9/20 batch 3600/8731 loss=0.97691
+mlm epoch 9/20 batch 3700/8731 loss=0.97231
+mlm epoch 9/20 batch 3800/8731 loss=0.99778
+mlm epoch 9/20 batch 3900/8731 loss=0.88356
+mlm epoch 9/20 batch 4000/8731 loss=0.97794
+mlm epoch 9/20 batch 4100/8731 loss=1.04541
+mlm epoch 9/20 batch 4200/8731 loss=1.01885
+mlm epoch 9/20 batch 4300/8731 loss=0.94602
+mlm epoch 9/20 batch 4400/8731 loss=0.95867
+mlm epoch 9/20 batch 4500/8731 loss=1.05986
+mlm epoch 9/20 batch 4600/8731 loss=0.98155
+mlm epoch 9/20 batch 4700/8731 loss=1.04700
+mlm epoch 9/20 batch 4800/8731 loss=1.02592
+mlm epoch 9/20 batch 4900/8731 loss=1.00548
+mlm epoch 9/20 batch 5000/8731 loss=1.02341
+mlm epoch 9/20 batch 5100/8731 loss=1.07762
+mlm epoch 9/20 batch 5200/8731 loss=1.07594
+mlm epoch 9/20 batch 5300/8731 loss=0.94110
+mlm epoch 9/20 batch 5400/8731 loss=1.11905
+mlm epoch 9/20 batch 5500/8731 loss=1.00737
+mlm epoch 9/20 batch 5600/8731 loss=1.01515
+mlm epoch 9/20 batch 5700/8731 loss=1.00036
+mlm epoch 9/20 batch 5800/8731 loss=0.92510
+mlm epoch 9/20 batch 5900/8731 loss=1.07394
+mlm epoch 9/20 batch 6000/8731 loss=0.96452
+mlm epoch 9/20 batch 6100/8731 loss=1.05713
+mlm epoch 9/20 batch 6200/8731 loss=1.00272
+mlm epoch 9/20 batch 6300/8731 loss=0.85902
+mlm epoch 9/20 batch 6400/8731 loss=0.98811
+mlm epoch 9/20 batch 6500/8731 loss=1.06717
+mlm epoch 9/20 batch 6600/8731 loss=1.03586
+mlm epoch 9/20 batch 6700/8731 loss=1.04607
+mlm epoch 9/20 batch 6800/8731 loss=0.99482
+mlm epoch 9/20 batch 6900/8731 loss=1.12860
+mlm epoch 9/20 batch 7000/8731 loss=1.07453
+mlm epoch 9/20 batch 7100/8731 loss=0.96086
+mlm epoch 9/20 batch 7200/8731 loss=1.07925
+mlm epoch 9/20 batch 7300/8731 loss=0.88951
+mlm epoch 9/20 batch 7400/8731 loss=1.01279
+mlm epoch 9/20 batch 7500/8731 loss=1.01393
+mlm epoch 9/20 batch 7600/8731 loss=1.07782
+mlm epoch 9/20 batch 7700/8731 loss=1.02895
+mlm epoch 9/20 batch 7800/8731 loss=1.05546
+mlm epoch 9/20 batch 7900/8731 loss=0.94117
+mlm epoch 9/20 batch 8000/8731 loss=0.90353
+mlm epoch 9/20 batch 8100/8731 loss=1.02029
+mlm epoch 9/20 batch 8200/8731 loss=1.00883
+mlm epoch 9/20 batch 8300/8731 loss=0.98329
+mlm epoch 9/20 batch 8400/8731 loss=0.99323
+mlm epoch 9/20 batch 8500/8731 loss=1.01052
+mlm epoch 9/20 batch 8600/8731 loss=1.04525
+mlm epoch 9/20 batch 8700/8731 loss=1.04352
+mlm: {'epoch': 9, 'train_loss': 1.0088328252411194, 'val_loss': 1.1107676291830413, 'accuracy': 0.47686524483541737, 'macro_f1': 0.47703652245466177}
+mlm epoch 10/20 batch 0/8731 loss=1.00572
+mlm epoch 10/20 batch 100/8731 loss=0.95910
+mlm epoch 10/20 batch 200/8731 loss=1.13910
+mlm epoch 10/20 batch 300/8731 loss=1.01464
+mlm epoch 10/20 batch 400/8731 loss=0.94514
+mlm epoch 10/20 batch 500/8731 loss=1.00731
+mlm epoch 10/20 batch 600/8731 loss=1.00679
+mlm epoch 10/20 batch 700/8731 loss=1.06230
+mlm epoch 10/20 batch 800/8731 loss=1.11050
+mlm epoch 10/20 batch 900/8731 loss=0.96581
+mlm epoch 10/20 batch 1000/8731 loss=1.09815
+mlm epoch 10/20 batch 1100/8731 loss=1.06697
+mlm epoch 10/20 batch 1200/8731 loss=1.11827
+mlm epoch 10/20 batch 1300/8731 loss=0.96845
+mlm epoch 10/20 batch 1400/8731 loss=0.98864
+mlm epoch 10/20 batch 1500/8731 loss=1.06191
+mlm epoch 10/20 batch 1600/8731 loss=0.95314
+mlm epoch 10/20 batch 1700/8731 loss=0.99255
+mlm epoch 10/20 batch 1800/8731 loss=1.05283
+mlm epoch 10/20 batch 1900/8731 loss=1.00223
+mlm epoch 10/20 batch 2000/8731 loss=1.02988
+mlm epoch 10/20 batch 2100/8731 loss=1.07916
+mlm epoch 10/20 batch 2200/8731 loss=1.00842
+mlm epoch 10/20 batch 2300/8731 loss=0.89957
+mlm epoch 10/20 batch 2400/8731 loss=0.89556
+mlm epoch 10/20 batch 2500/8731 loss=1.07992
+mlm epoch 10/20 batch 2600/8731 loss=0.93626
+mlm epoch 10/20 batch 2700/8731 loss=0.95767
+mlm epoch 10/20 batch 2800/8731 loss=1.01603
+mlm epoch 10/20 batch 2900/8731 loss=0.90966
+mlm epoch 10/20 batch 3000/8731 loss=0.98862
+mlm epoch 10/20 batch 3100/8731 loss=1.01248
+mlm epoch 10/20 batch 3200/8731 loss=1.03329
+mlm epoch 10/20 batch 3300/8731 loss=0.94763
+mlm epoch 10/20 batch 3400/8731 loss=1.02800
+mlm epoch 10/20 batch 3500/8731 loss=0.99367
+mlm epoch 10/20 batch 3600/8731 loss=0.92598
+mlm epoch 10/20 batch 3700/8731 loss=0.93638
+mlm epoch 10/20 batch 3800/8731 loss=0.89360
+mlm epoch 10/20 batch 3900/8731 loss=1.06448
+mlm epoch 10/20 batch 4000/8731 loss=1.03888
+mlm epoch 10/20 batch 4100/8731 loss=0.96147
+mlm epoch 10/20 batch 4200/8731 loss=0.91362
+mlm epoch 10/20 batch 4300/8731 loss=1.07178
+mlm epoch 10/20 batch 4400/8731 loss=0.98049
+mlm epoch 10/20 batch 4500/8731 loss=0.92259
+mlm epoch 10/20 batch 4600/8731 loss=1.06199
+mlm epoch 10/20 batch 4700/8731 loss=0.96875
+mlm epoch 10/20 batch 4800/8731 loss=0.95252
+mlm epoch 10/20 batch 4900/8731 loss=1.03629
+mlm epoch 10/20 batch 5000/8731 loss=0.87910
+mlm epoch 10/20 batch 5100/8731 loss=1.03557
+mlm epoch 10/20 batch 5200/8731 loss=0.98807
+mlm epoch 10/20 batch 5300/8731 loss=1.00990
+mlm epoch 10/20 batch 5400/8731 loss=1.05203
+mlm epoch 10/20 batch 5500/8731 loss=0.97499
+mlm epoch 10/20 batch 5600/8731 loss=0.99712
+mlm epoch 10/20 batch 5700/8731 loss=1.11875
+mlm epoch 10/20 batch 5800/8731 loss=0.81474
+mlm epoch 10/20 batch 5900/8731 loss=1.04270
+mlm epoch 10/20 batch 6000/8731 loss=0.96335
+mlm epoch 10/20 batch 6100/8731 loss=0.98062
+mlm epoch 10/20 batch 6200/8731 loss=1.04089
+mlm epoch 10/20 batch 6300/8731 loss=1.00888
+mlm epoch 10/20 batch 6400/8731 loss=1.03199
+mlm epoch 10/20 batch 6500/8731 loss=0.99893
+mlm epoch 10/20 batch 6600/8731 loss=0.99961
+mlm epoch 10/20 batch 6700/8731 loss=1.04772
+mlm epoch 10/20 batch 6800/8731 loss=1.02611
+mlm epoch 10/20 batch 6900/8731 loss=0.97045
+mlm epoch 10/20 batch 7000/8731 loss=0.94185
+mlm epoch 10/20 batch 7100/8731 loss=1.07277
+mlm epoch 10/20 batch 7200/8731 loss=0.97295
+mlm epoch 10/20 batch 7300/8731 loss=1.06784
+mlm epoch 10/20 batch 7400/8731 loss=1.08932
+mlm epoch 10/20 batch 7500/8731 loss=0.99169
+mlm epoch 10/20 batch 7600/8731 loss=0.98950
+mlm epoch 10/20 batch 7700/8731 loss=1.01227
+mlm epoch 10/20 batch 7800/8731 loss=1.06181
+mlm epoch 10/20 batch 7900/8731 loss=0.93304
+mlm epoch 10/20 batch 8000/8731 loss=1.01889
+mlm epoch 10/20 batch 8100/8731 loss=1.02870
+mlm epoch 10/20 batch 8200/8731 loss=1.01395
+mlm epoch 10/20 batch 8300/8731 loss=0.92117
+mlm epoch 10/20 batch 8400/8731 loss=1.02441
+mlm epoch 10/20 batch 8500/8731 loss=0.94503
+mlm epoch 10/20 batch 8600/8731 loss=1.04041
+mlm epoch 10/20 batch 8700/8731 loss=1.01070
+mlm: {'epoch': 10, 'train_loss': 1.0058588716765684, 'val_loss': 1.1067947494568726, 'accuracy': 0.4796828074379449, 'macro_f1': 0.48045798902932707}
+mlm epoch 11/20 batch 0/8731 loss=0.97228
+mlm epoch 11/20 batch 100/8731 loss=1.11173
+mlm epoch 11/20 batch 200/8731 loss=1.01173
+mlm epoch 11/20 batch 300/8731 loss=0.92156
+mlm epoch 11/20 batch 400/8731 loss=1.01699
+mlm epoch 11/20 batch 500/8731 loss=1.07723
+mlm epoch 11/20 batch 600/8731 loss=0.93745
+mlm epoch 11/20 batch 700/8731 loss=0.94971
+mlm epoch 11/20 batch 800/8731 loss=1.02564
+mlm epoch 11/20 batch 900/8731 loss=1.03478
+mlm epoch 11/20 batch 1000/8731 loss=0.99513
+mlm epoch 11/20 batch 1100/8731 loss=1.02384
+mlm epoch 11/20 batch 1200/8731 loss=0.98916
+mlm epoch 11/20 batch 1300/8731 loss=0.85077
+mlm epoch 11/20 batch 1400/8731 loss=0.99974
+mlm epoch 11/20 batch 1500/8731 loss=0.98550
+mlm epoch 11/20 batch 1600/8731 loss=0.93357
+mlm epoch 11/20 batch 1700/8731 loss=1.06997
+mlm epoch 11/20 batch 1800/8731 loss=1.03387
+mlm epoch 11/20 batch 1900/8731 loss=0.93827
+mlm epoch 11/20 batch 2000/8731 loss=0.91866
+mlm epoch 11/20 batch 2100/8731 loss=0.93471
+mlm epoch 11/20 batch 2200/8731 loss=0.92068
+mlm epoch 11/20 batch 2300/8731 loss=0.95621
+mlm epoch 11/20 batch 2400/8731 loss=1.04606
+mlm epoch 11/20 batch 2500/8731 loss=1.07426
+mlm epoch 11/20 batch 2600/8731 loss=1.02172
+mlm epoch 11/20 batch 2700/8731 loss=1.04646
+mlm epoch 11/20 batch 2800/8731 loss=0.97746
+mlm epoch 11/20 batch 2900/8731 loss=0.98988
+mlm epoch 11/20 batch 3000/8731 loss=0.96755
+mlm epoch 11/20 batch 3100/8731 loss=1.09930
+mlm epoch 11/20 batch 3200/8731 loss=1.08078
+mlm epoch 11/20 batch 3300/8731 loss=0.98915
+mlm epoch 11/20 batch 3400/8731 loss=1.01564
+mlm epoch 11/20 batch 3500/8731 loss=1.04335
+mlm epoch 11/20 batch 3600/8731 loss=0.94571
+mlm epoch 11/20 batch 3700/8731 loss=0.86127
+mlm epoch 11/20 batch 3800/8731 loss=1.09172
+mlm epoch 11/20 batch 3900/8731 loss=1.06292
+mlm epoch 11/20 batch 4000/8731 loss=1.02666
+mlm epoch 11/20 batch 4100/8731 loss=1.10854
+mlm epoch 11/20 batch 4200/8731 loss=1.00831
+mlm epoch 11/20 batch 4300/8731 loss=1.02563
+mlm epoch 11/20 batch 4400/8731 loss=1.00575
+mlm epoch 11/20 batch 4500/8731 loss=0.92101
+mlm epoch 11/20 batch 4600/8731 loss=0.99667
+mlm epoch 11/20 batch 4700/8731 loss=0.95776
+mlm epoch 11/20 batch 4800/8731 loss=1.00134
+mlm epoch 11/20 batch 4900/8731 loss=1.06559
+mlm epoch 11/20 batch 5000/8731 loss=1.03756
+mlm epoch 11/20 batch 5100/8731 loss=0.90404
+mlm epoch 11/20 batch 5200/8731 loss=0.91871
+mlm epoch 11/20 batch 5300/8731 loss=1.05042
+mlm epoch 11/20 batch 5400/8731 loss=0.99268
+mlm epoch 11/20 batch 5500/8731 loss=1.08275
+mlm epoch 11/20 batch 5600/8731 loss=0.99556
+mlm epoch 11/20 batch 5700/8731 loss=1.00448
+mlm epoch 11/20 batch 5800/8731 loss=1.01657
+mlm epoch 11/20 batch 5900/8731 loss=0.98560
+mlm epoch 11/20 batch 6000/8731 loss=0.93416
+mlm epoch 11/20 batch 6100/8731 loss=1.01656
+mlm epoch 11/20 batch 6200/8731 loss=0.96702
+mlm epoch 11/20 batch 6300/8731 loss=1.00788
+mlm epoch 11/20 batch 6400/8731 loss=1.09200
+mlm epoch 11/20 batch 6500/8731 loss=0.89757
+mlm epoch 11/20 batch 6600/8731 loss=0.91314
+mlm epoch 11/20 batch 6700/8731 loss=0.92662
+mlm epoch 11/20 batch 6800/8731 loss=1.03060
+mlm epoch 11/20 batch 6900/8731 loss=1.03327
+mlm epoch 11/20 batch 7000/8731 loss=0.88883
+mlm epoch 11/20 batch 7100/8731 loss=0.91953
+mlm epoch 11/20 batch 7200/8731 loss=1.02959
+mlm epoch 11/20 batch 7300/8731 loss=1.01802
+mlm epoch 11/20 batch 7400/8731 loss=1.01284
+mlm epoch 11/20 batch 7500/8731 loss=0.78621
+mlm epoch 11/20 batch 7600/8731 loss=1.01208
+mlm epoch 11/20 batch 7700/8731 loss=1.07326
+mlm epoch 11/20 batch 7800/8731 loss=1.05011
+mlm epoch 11/20 batch 7900/8731 loss=0.96368
+mlm epoch 11/20 batch 8000/8731 loss=1.09648
+mlm epoch 11/20 batch 8100/8731 loss=1.01785
+mlm epoch 11/20 batch 8200/8731 loss=0.97126
+mlm epoch 11/20 batch 8300/8731 loss=0.99911
+mlm epoch 11/20 batch 8400/8731 loss=1.01356
+mlm epoch 11/20 batch 8500/8731 loss=0.96209
+mlm epoch 11/20 batch 8600/8731 loss=1.04343
+mlm epoch 11/20 batch 8700/8731 loss=0.92115
+mlm: {'epoch': 11, 'train_loss': 1.0029200651443717, 'val_loss': 1.1058156212465662, 'accuracy': 0.4805393744958472, 'macro_f1': 0.4812457710616954}
+mlm epoch 12/20 batch 0/8731 loss=1.00651
+mlm epoch 12/20 batch 100/8731 loss=1.02641
+mlm epoch 12/20 batch 200/8731 loss=1.08564
+mlm epoch 12/20 batch 300/8731 loss=1.04898
+mlm epoch 12/20 batch 400/8731 loss=1.08918
+mlm epoch 12/20 batch 500/8731 loss=0.96381
+mlm epoch 12/20 batch 600/8731 loss=1.05186
+mlm epoch 12/20 batch 700/8731 loss=0.97532
+mlm epoch 12/20 batch 800/8731 loss=1.00513
+mlm epoch 12/20 batch 900/8731 loss=1.02251
+mlm epoch 12/20 batch 1000/8731 loss=0.97488
+mlm epoch 12/20 batch 1100/8731 loss=1.06182
+mlm epoch 12/20 batch 1200/8731 loss=0.98000
+mlm epoch 12/20 batch 1300/8731 loss=1.01550
+mlm epoch 12/20 batch 1400/8731 loss=1.06661
+mlm epoch 12/20 batch 1500/8731 loss=0.94987
+mlm epoch 12/20 batch 1600/8731 loss=1.02722
+mlm epoch 12/20 batch 1700/8731 loss=1.14192
+mlm epoch 12/20 batch 1800/8731 loss=1.04278
+mlm epoch 12/20 batch 1900/8731 loss=0.94461
+mlm epoch 12/20 batch 2000/8731 loss=0.97754
+mlm epoch 12/20 batch 2100/8731 loss=0.93607
+mlm epoch 12/20 batch 2200/8731 loss=0.98674
+mlm epoch 12/20 batch 2300/8731 loss=0.99122
+mlm epoch 12/20 batch 2400/8731 loss=1.07159
+mlm epoch 12/20 batch 2500/8731 loss=1.06149
+mlm epoch 12/20 batch 2600/8731 loss=1.04333
+mlm epoch 12/20 batch 2700/8731 loss=0.97887
+mlm epoch 12/20 batch 2800/8731 loss=1.05950
+mlm epoch 12/20 batch 2900/8731 loss=1.06537
+mlm epoch 12/20 batch 3000/8731 loss=1.08991
+mlm epoch 12/20 batch 3100/8731 loss=1.02790
+mlm epoch 12/20 batch 3200/8731 loss=0.97282
+mlm epoch 12/20 batch 3300/8731 loss=0.98085
+mlm epoch 12/20 batch 3400/8731 loss=0.97933
+mlm epoch 12/20 batch 3500/8731 loss=0.99027
+mlm epoch 12/20 batch 3600/8731 loss=1.05787
+mlm epoch 12/20 batch 3700/8731 loss=0.99425
+mlm epoch 12/20 batch 3800/8731 loss=0.93386
+mlm epoch 12/20 batch 3900/8731 loss=0.86571
+mlm epoch 12/20 batch 4000/8731 loss=0.96995
+mlm epoch 12/20 batch 4100/8731 loss=1.01133
+mlm epoch 12/20 batch 4200/8731 loss=1.06313
+mlm epoch 12/20 batch 4300/8731 loss=1.04435
+mlm epoch 12/20 batch 4400/8731 loss=0.95314
+mlm epoch 12/20 batch 4500/8731 loss=0.99667
+mlm epoch 12/20 batch 4600/8731 loss=1.03900
+mlm epoch 12/20 batch 4700/8731 loss=1.01671
+mlm epoch 12/20 batch 4800/8731 loss=1.00194
+mlm epoch 12/20 batch 4900/8731 loss=0.90458
+mlm epoch 12/20 batch 5000/8731 loss=1.01024
+mlm epoch 12/20 batch 5100/8731 loss=1.04814
+mlm epoch 12/20 batch 5200/8731 loss=1.01985
+mlm epoch 12/20 batch 5300/8731 loss=0.91039
+mlm epoch 12/20 batch 5400/8731 loss=0.92237
+mlm epoch 12/20 batch 5500/8731 loss=1.10473
+mlm epoch 12/20 batch 5600/8731 loss=1.06850
+mlm epoch 12/20 batch 5700/8731 loss=0.95234
+mlm epoch 12/20 batch 5800/8731 loss=0.99521
+mlm epoch 12/20 batch 5900/8731 loss=1.07404
+mlm epoch 12/20 batch 6000/8731 loss=0.99538
+mlm epoch 12/20 batch 6100/8731 loss=0.98443
+mlm epoch 12/20 batch 6200/8731 loss=0.98742
+mlm epoch 12/20 batch 6300/8731 loss=0.94117
+mlm epoch 12/20 batch 6400/8731 loss=0.90388
+mlm epoch 12/20 batch 6500/8731 loss=1.10394
+mlm epoch 12/20 batch 6600/8731 loss=1.06481
+mlm epoch 12/20 batch 6700/8731 loss=1.06370
+mlm epoch 12/20 batch 6800/8731 loss=1.04312
+mlm epoch 12/20 batch 6900/8731 loss=1.06226
+mlm epoch 12/20 batch 7000/8731 loss=0.99801
+mlm epoch 12/20 batch 7100/8731 loss=1.00569
+mlm epoch 12/20 batch 7200/8731 loss=1.10434
+mlm epoch 12/20 batch 7300/8731 loss=0.89140
+mlm epoch 12/20 batch 7400/8731 loss=1.04048
+mlm epoch 12/20 batch 7500/8731 loss=0.98998
+mlm epoch 12/20 batch 7600/8731 loss=0.97492
+mlm epoch 12/20 batch 7700/8731 loss=0.99970
+mlm epoch 12/20 batch 7800/8731 loss=1.00346
+mlm epoch 12/20 batch 7900/8731 loss=0.98495
+mlm epoch 12/20 batch 8000/8731 loss=0.94151
+mlm epoch 12/20 batch 8100/8731 loss=0.87245
+mlm epoch 12/20 batch 8200/8731 loss=1.00056
+mlm epoch 12/20 batch 8300/8731 loss=1.05198
+mlm epoch 12/20 batch 8400/8731 loss=1.02476
+mlm epoch 12/20 batch 8500/8731 loss=0.94042
+mlm epoch 12/20 batch 8600/8731 loss=1.03169
+mlm epoch 12/20 batch 8700/8731 loss=1.00156
+mlm: {'epoch': 12, 'train_loss': 1.0005292085627242, 'val_loss': 1.1060154183992728, 'accuracy': 0.47827709156071246, 'macro_f1': 0.4768521235904515}
+mlm epoch 13/20 batch 0/8731 loss=1.01036
+mlm epoch 13/20 batch 100/8731 loss=1.08598
+mlm epoch 13/20 batch 200/8731 loss=1.09178
+mlm epoch 13/20 batch 300/8731 loss=1.01152
+mlm epoch 13/20 batch 400/8731 loss=1.00522
+mlm epoch 13/20 batch 500/8731 loss=0.90358
+mlm epoch 13/20 batch 600/8731 loss=0.98900
+mlm epoch 13/20 batch 700/8731 loss=1.04276
+mlm epoch 13/20 batch 800/8731 loss=1.01694
+mlm epoch 13/20 batch 900/8731 loss=1.01261
+mlm epoch 13/20 batch 1000/8731 loss=1.03562
+mlm epoch 13/20 batch 1100/8731 loss=1.05331
+mlm epoch 13/20 batch 1200/8731 loss=1.06086
+mlm epoch 13/20 batch 1300/8731 loss=1.02369
+mlm epoch 13/20 batch 1400/8731 loss=0.98221
+mlm epoch 13/20 batch 1500/8731 loss=1.08539
+mlm epoch 13/20 batch 1600/8731 loss=1.06372
+mlm epoch 13/20 batch 1700/8731 loss=0.97384
+mlm epoch 13/20 batch 1800/8731 loss=0.99691
+mlm epoch 13/20 batch 1900/8731 loss=0.98394
+mlm epoch 13/20 batch 2000/8731 loss=0.97488
+mlm epoch 13/20 batch 2100/8731 loss=1.04417
+mlm epoch 13/20 batch 2200/8731 loss=0.99945
+mlm epoch 13/20 batch 2300/8731 loss=1.00873
+mlm epoch 13/20 batch 2400/8731 loss=0.96485
+mlm epoch 13/20 batch 2500/8731 loss=0.99769
+mlm epoch 13/20 batch 2600/8731 loss=1.03651
+mlm epoch 13/20 batch 2700/8731 loss=0.96697
+mlm epoch 13/20 batch 2800/8731 loss=0.97325
+mlm epoch 13/20 batch 2900/8731 loss=0.89603
+mlm epoch 13/20 batch 3000/8731 loss=0.99391
+mlm epoch 13/20 batch 3100/8731 loss=1.03144
+mlm epoch 13/20 batch 3200/8731 loss=0.92970
+mlm epoch 13/20 batch 3300/8731 loss=0.97910
+mlm epoch 13/20 batch 3400/8731 loss=0.97683
+mlm epoch 13/20 batch 3500/8731 loss=1.05848
+mlm epoch 13/20 batch 3600/8731 loss=1.02094
+mlm epoch 13/20 batch 3700/8731 loss=0.94498
+mlm epoch 13/20 batch 3800/8731 loss=0.93181
+mlm epoch 13/20 batch 3900/8731 loss=0.96764
+mlm epoch 13/20 batch 4000/8731 loss=1.03215
+mlm epoch 13/20 batch 4100/8731 loss=0.98272
+mlm epoch 13/20 batch 4200/8731 loss=0.99604
+mlm epoch 13/20 batch 4300/8731 loss=1.04837
+mlm epoch 13/20 batch 4400/8731 loss=1.03847
+mlm epoch 13/20 batch 4500/8731 loss=1.00371
+mlm epoch 13/20 batch 4600/8731 loss=1.09181
+mlm epoch 13/20 batch 4700/8731 loss=1.10285
+mlm epoch 13/20 batch 4800/8731 loss=1.01206
+mlm epoch 13/20 batch 4900/8731 loss=0.94570
+mlm epoch 13/20 batch 5000/8731 loss=1.05778
+mlm epoch 13/20 batch 5100/8731 loss=1.00142
+mlm epoch 13/20 batch 5200/8731 loss=0.93699
+mlm epoch 13/20 batch 5300/8731 loss=0.95064
+mlm epoch 13/20 batch 5400/8731 loss=0.86763
+mlm epoch 13/20 batch 5500/8731 loss=0.88051
+mlm epoch 13/20 batch 5600/8731 loss=1.07616
+mlm epoch 13/20 batch 5700/8731 loss=1.01134
+mlm epoch 13/20 batch 5800/8731 loss=0.90358
+mlm epoch 13/20 batch 5900/8731 loss=0.97041
+mlm epoch 13/20 batch 6000/8731 loss=0.95327
+mlm epoch 13/20 batch 6100/8731 loss=0.97920
+mlm epoch 13/20 batch 6200/8731 loss=0.94488
+mlm epoch 13/20 batch 6300/8731 loss=0.98217
+mlm epoch 13/20 batch 6400/8731 loss=0.90862
+mlm epoch 13/20 batch 6500/8731 loss=0.86733
+mlm epoch 13/20 batch 6600/8731 loss=0.90476
+mlm epoch 13/20 batch 6700/8731 loss=0.98213
+mlm epoch 13/20 batch 6800/8731 loss=1.02926
+mlm epoch 13/20 batch 6900/8731 loss=0.99126
+mlm epoch 13/20 batch 7000/8731 loss=1.07345
+mlm epoch 13/20 batch 7100/8731 loss=0.90304
+mlm epoch 13/20 batch 7200/8731 loss=1.03034
+mlm epoch 13/20 batch 7300/8731 loss=1.04674
+mlm epoch 13/20 batch 7400/8731 loss=1.03370
+mlm epoch 13/20 batch 7500/8731 loss=1.06975
+mlm epoch 13/20 batch 7600/8731 loss=0.95049
+mlm epoch 13/20 batch 7700/8731 loss=0.91603
+mlm epoch 13/20 batch 7800/8731 loss=1.03128
+mlm epoch 13/20 batch 7900/8731 loss=0.82128
+mlm epoch 13/20 batch 8000/8731 loss=0.97297
+mlm epoch 13/20 batch 8100/8731 loss=1.01928
+mlm epoch 13/20 batch 8200/8731 loss=1.04698
+mlm epoch 13/20 batch 8300/8731 loss=0.98277
+mlm epoch 13/20 batch 8400/8731 loss=0.96455
+mlm epoch 13/20 batch 8500/8731 loss=0.95678
+mlm epoch 13/20 batch 8600/8731 loss=1.06515
+mlm epoch 13/20 batch 8700/8731 loss=1.01493
+mlm: {'epoch': 13, 'train_loss': 0.9972854935010917, 'val_loss': 1.1021017498314924, 'accuracy': 0.4822165993587133, 'macro_f1': 0.4826732841562787}
+mlm epoch 14/20 batch 0/8731 loss=1.00605
+mlm epoch 14/20 batch 100/8731 loss=1.04125
+mlm epoch 14/20 batch 200/8731 loss=1.00858
+mlm epoch 14/20 batch 300/8731 loss=0.99800
+mlm epoch 14/20 batch 400/8731 loss=0.95993
+mlm epoch 14/20 batch 500/8731 loss=1.04260
+mlm epoch 14/20 batch 600/8731 loss=0.99605
+mlm epoch 14/20 batch 700/8731 loss=1.05235
+mlm epoch 14/20 batch 800/8731 loss=0.93884
+mlm epoch 14/20 batch 900/8731 loss=1.06662
+mlm epoch 14/20 batch 1000/8731 loss=1.02414
+mlm epoch 14/20 batch 1100/8731 loss=1.02822
+mlm epoch 14/20 batch 1200/8731 loss=1.10755
+mlm epoch 14/20 batch 1300/8731 loss=0.92540
+mlm epoch 14/20 batch 1400/8731 loss=0.96007
+mlm epoch 14/20 batch 1500/8731 loss=0.97274
+mlm epoch 14/20 batch 1600/8731 loss=1.02682
+mlm epoch 14/20 batch 1700/8731 loss=0.99057
+mlm epoch 14/20 batch 1800/8731 loss=1.01947
+mlm epoch 14/20 batch 1900/8731 loss=1.07306
+mlm epoch 14/20 batch 2000/8731 loss=0.98381
+mlm epoch 14/20 batch 2100/8731 loss=1.09543
+mlm epoch 14/20 batch 2200/8731 loss=1.01451
+mlm epoch 14/20 batch 2300/8731 loss=1.00657
+mlm epoch 14/20 batch 2400/8731 loss=0.94826
+mlm epoch 14/20 batch 2500/8731 loss=1.02312
+mlm epoch 14/20 batch 2600/8731 loss=0.83576
+mlm epoch 14/20 batch 2700/8731 loss=1.00701
+mlm epoch 14/20 batch 2800/8731 loss=1.04514
+mlm epoch 14/20 batch 2900/8731 loss=1.01194
+mlm epoch 14/20 batch 3000/8731 loss=0.93841
+mlm epoch 14/20 batch 3100/8731 loss=0.97553
+mlm epoch 14/20 batch 3200/8731 loss=0.96698
+mlm epoch 14/20 batch 3300/8731 loss=0.93185
+mlm epoch 14/20 batch 3400/8731 loss=0.98220
+mlm epoch 14/20 batch 3500/8731 loss=0.98210
+mlm epoch 14/20 batch 3600/8731 loss=0.96874
+mlm epoch 14/20 batch 3700/8731 loss=1.03788
+mlm epoch 14/20 batch 3800/8731 loss=0.97871
+mlm epoch 14/20 batch 3900/8731 loss=0.96647
+mlm epoch 14/20 batch 4000/8731 loss=1.00650
+mlm epoch 14/20 batch 4100/8731 loss=0.91429
+mlm epoch 14/20 batch 4200/8731 loss=0.94902
+mlm epoch 14/20 batch 4300/8731 loss=0.97935
+mlm epoch 14/20 batch 4400/8731 loss=1.01427
+mlm epoch 14/20 batch 4500/8731 loss=1.07828
+mlm epoch 14/20 batch 4600/8731 loss=1.04454
+mlm epoch 14/20 batch 4700/8731 loss=0.99931
+mlm epoch 14/20 batch 4800/8731 loss=1.09499
+mlm epoch 14/20 batch 4900/8731 loss=1.01700
+mlm epoch 14/20 batch 5000/8731 loss=0.97244
+mlm epoch 14/20 batch 5100/8731 loss=0.91415
+mlm epoch 14/20 batch 5200/8731 loss=0.98143
+mlm epoch 14/20 batch 5300/8731 loss=0.97956
+mlm epoch 14/20 batch 5400/8731 loss=0.98242
+mlm epoch 14/20 batch 5500/8731 loss=1.02809
+mlm epoch 14/20 batch 5600/8731 loss=0.98761
+mlm epoch 14/20 batch 5700/8731 loss=0.99171
+mlm epoch 14/20 batch 5800/8731 loss=0.93073
+mlm epoch 14/20 batch 5900/8731 loss=0.93354
+mlm epoch 14/20 batch 6000/8731 loss=0.96460
+mlm epoch 14/20 batch 6100/8731 loss=1.00385
+mlm epoch 14/20 batch 6200/8731 loss=0.88855
+mlm epoch 14/20 batch 6300/8731 loss=1.00238
+mlm epoch 14/20 batch 6400/8731 loss=0.96072
+mlm epoch 14/20 batch 6500/8731 loss=0.93387
+mlm epoch 14/20 batch 6600/8731 loss=0.93975
+mlm epoch 14/20 batch 6700/8731 loss=1.10728
+mlm epoch 14/20 batch 6800/8731 loss=0.94137
+mlm epoch 14/20 batch 6900/8731 loss=1.02603
+mlm epoch 14/20 batch 7000/8731 loss=0.96159
+mlm epoch 14/20 batch 7100/8731 loss=0.93878
+mlm epoch 14/20 batch 7200/8731 loss=1.07808
+mlm epoch 14/20 batch 7300/8731 loss=1.05221
+mlm epoch 14/20 batch 7400/8731 loss=1.03213
+mlm epoch 14/20 batch 7500/8731 loss=1.05247
+mlm epoch 14/20 batch 7600/8731 loss=0.99537
+mlm epoch 14/20 batch 7700/8731 loss=0.85500
+mlm epoch 14/20 batch 7800/8731 loss=0.84264
+mlm epoch 14/20 batch 7900/8731 loss=0.97876
+mlm epoch 14/20 batch 8000/8731 loss=1.03882
+mlm epoch 14/20 batch 8100/8731 loss=0.97567
+mlm epoch 14/20 batch 8200/8731 loss=1.01805
+mlm epoch 14/20 batch 8300/8731 loss=1.03671
+mlm epoch 14/20 batch 8400/8731 loss=0.95738
+mlm epoch 14/20 batch 8500/8731 loss=0.89384
+mlm epoch 14/20 batch 8600/8731 loss=0.99436
+mlm epoch 14/20 batch 8700/8731 loss=0.98741
+mlm: {'epoch': 14, 'train_loss': 0.9944925572180752, 'val_loss': 1.1020869329025842, 'accuracy': 0.4828778551140469, 'macro_f1': 0.4832582265609874}
+mlm epoch 15/20 batch 0/8731 loss=1.04167
+mlm epoch 15/20 batch 100/8731 loss=0.98101
+mlm epoch 15/20 batch 200/8731 loss=1.01773
+mlm epoch 15/20 batch 300/8731 loss=0.97598
+mlm epoch 15/20 batch 400/8731 loss=0.90175
+mlm epoch 15/20 batch 500/8731 loss=0.97601
+mlm epoch 15/20 batch 600/8731 loss=0.99281
+mlm epoch 15/20 batch 700/8731 loss=0.97727
+mlm epoch 15/20 batch 800/8731 loss=1.01794
+mlm epoch 15/20 batch 900/8731 loss=1.05644
+mlm epoch 15/20 batch 1000/8731 loss=1.10153
+mlm epoch 15/20 batch 1100/8731 loss=1.05864
+mlm epoch 15/20 batch 1200/8731 loss=0.94799
+mlm epoch 15/20 batch 1300/8731 loss=1.02539
+mlm epoch 15/20 batch 1400/8731 loss=1.02452
+mlm epoch 15/20 batch 1500/8731 loss=1.04167
+mlm epoch 15/20 batch 1600/8731 loss=0.98815
+mlm epoch 15/20 batch 1700/8731 loss=1.02378
+mlm epoch 15/20 batch 1800/8731 loss=1.06459
+mlm epoch 15/20 batch 1900/8731 loss=1.01370
+mlm epoch 15/20 batch 2000/8731 loss=0.94096
+mlm epoch 15/20 batch 2100/8731 loss=0.97647
+mlm epoch 15/20 batch 2200/8731 loss=0.99970
+mlm epoch 15/20 batch 2300/8731 loss=1.05010
+mlm epoch 15/20 batch 2400/8731 loss=1.01482
+mlm epoch 15/20 batch 2500/8731 loss=0.89131
+mlm epoch 15/20 batch 2600/8731 loss=1.01349
+mlm epoch 15/20 batch 2700/8731 loss=1.01246
+mlm epoch 15/20 batch 2800/8731 loss=1.05788
+mlm epoch 15/20 batch 2900/8731 loss=0.94101
+mlm epoch 15/20 batch 3000/8731 loss=1.01595
+mlm epoch 15/20 batch 3100/8731 loss=1.02416
+mlm epoch 15/20 batch 3200/8731 loss=0.97530
+mlm epoch 15/20 batch 3300/8731 loss=0.98063
+mlm epoch 15/20 batch 3400/8731 loss=1.03462
+mlm epoch 15/20 batch 3500/8731 loss=0.85250
+mlm epoch 15/20 batch 3600/8731 loss=1.04383
+mlm epoch 15/20 batch 3700/8731 loss=0.92745
+mlm epoch 15/20 batch 3800/8731 loss=1.04690
+mlm epoch 15/20 batch 3900/8731 loss=1.01646
+mlm epoch 15/20 batch 4000/8731 loss=0.85586
+mlm epoch 15/20 batch 4100/8731 loss=1.08833
+mlm epoch 15/20 batch 4200/8731 loss=0.96125
+mlm epoch 15/20 batch 4300/8731 loss=1.02039
+mlm epoch 15/20 batch 4400/8731 loss=0.91338
+mlm epoch 15/20 batch 4500/8731 loss=0.91333
+mlm epoch 15/20 batch 4600/8731 loss=0.94306
+mlm epoch 15/20 batch 4700/8731 loss=0.93328
+mlm epoch 15/20 batch 4800/8731 loss=1.03837
+mlm epoch 15/20 batch 4900/8731 loss=0.89817
+mlm epoch 15/20 batch 5000/8731 loss=1.04328
+mlm epoch 15/20 batch 5100/8731 loss=0.95940
+mlm epoch 15/20 batch 5200/8731 loss=1.02524
+mlm epoch 15/20 batch 5300/8731 loss=1.00288
+mlm epoch 15/20 batch 5400/8731 loss=1.06572
+mlm epoch 15/20 batch 5500/8731 loss=1.04625
+mlm epoch 15/20 batch 5600/8731 loss=1.10495
+mlm epoch 15/20 batch 5700/8731 loss=0.98567
+mlm epoch 15/20 batch 5800/8731 loss=1.02742
+mlm epoch 15/20 batch 5900/8731 loss=1.04238
+mlm epoch 15/20 batch 6000/8731 loss=0.95538
+mlm epoch 15/20 batch 6100/8731 loss=0.94438
+mlm epoch 15/20 batch 6200/8731 loss=1.06168
+mlm epoch 15/20 batch 6300/8731 loss=0.97674
+mlm epoch 15/20 batch 6400/8731 loss=1.02815
+mlm epoch 15/20 batch 6500/8731 loss=0.84296
+mlm epoch 15/20 batch 6600/8731 loss=0.94309
+mlm epoch 15/20 batch 6700/8731 loss=1.03931
+mlm epoch 15/20 batch 6800/8731 loss=0.96865
+mlm epoch 15/20 batch 6900/8731 loss=1.02023
+mlm epoch 15/20 batch 7000/8731 loss=0.96360
+mlm epoch 15/20 batch 7100/8731 loss=0.98371
+mlm epoch 15/20 batch 7200/8731 loss=0.99463
+mlm epoch 15/20 batch 7300/8731 loss=0.96016
+mlm epoch 15/20 batch 7400/8731 loss=0.99883
+mlm epoch 15/20 batch 7500/8731 loss=1.01128
+mlm epoch 15/20 batch 7600/8731 loss=1.09800
+mlm epoch 15/20 batch 7700/8731 loss=0.98296
+mlm epoch 15/20 batch 7800/8731 loss=1.02611
+mlm epoch 15/20 batch 7900/8731 loss=0.97543
+mlm epoch 15/20 batch 8000/8731 loss=1.00569
+mlm epoch 15/20 batch 8100/8731 loss=0.98290
+mlm epoch 15/20 batch 8200/8731 loss=0.95644
+mlm epoch 15/20 batch 8300/8731 loss=0.95991
+mlm epoch 15/20 batch 8400/8731 loss=0.97658
+mlm epoch 15/20 batch 8500/8731 loss=1.04584
+mlm epoch 15/20 batch 8600/8731 loss=0.98091
+mlm epoch 15/20 batch 8700/8731 loss=0.91515
+mlm: {'epoch': 15, 'train_loss': 0.9910524649235537, 'val_loss': 1.097868011816385, 'accuracy': 0.4843115977252802, 'macro_f1': 0.484259682489585}
+mlm epoch 16/20 batch 0/8731 loss=1.00674
+mlm epoch 16/20 batch 100/8731 loss=0.87817
+mlm epoch 16/20 batch 200/8731 loss=0.99331
+mlm epoch 16/20 batch 300/8731 loss=1.02142
+mlm epoch 16/20 batch 400/8731 loss=0.98807
+mlm epoch 16/20 batch 500/8731 loss=1.07802
+mlm epoch 16/20 batch 600/8731 loss=1.04337
+mlm epoch 16/20 batch 700/8731 loss=0.99364
+mlm epoch 16/20 batch 800/8731 loss=0.96216
+mlm epoch 16/20 batch 900/8731 loss=0.99823
+mlm epoch 16/20 batch 1000/8731 loss=0.98775
+mlm epoch 16/20 batch 1100/8731 loss=1.00508
+mlm epoch 16/20 batch 1200/8731 loss=1.03853
+mlm epoch 16/20 batch 1300/8731 loss=0.91534
+mlm epoch 16/20 batch 1400/8731 loss=0.96792
+mlm epoch 16/20 batch 1500/8731 loss=0.99695
+mlm epoch 16/20 batch 1600/8731 loss=0.86895
+mlm epoch 16/20 batch 1700/8731 loss=0.98278
+mlm epoch 16/20 batch 1800/8731 loss=1.04689
+mlm epoch 16/20 batch 1900/8731 loss=1.08865
+mlm epoch 16/20 batch 2000/8731 loss=1.08846
+mlm epoch 16/20 batch 2100/8731 loss=1.07619
+mlm epoch 16/20 batch 2200/8731 loss=1.06002
+mlm epoch 16/20 batch 2300/8731 loss=0.99460
+mlm epoch 16/20 batch 2400/8731 loss=0.96118
+mlm epoch 16/20 batch 2500/8731 loss=1.01390
+mlm epoch 16/20 batch 2600/8731 loss=0.98919
+mlm epoch 16/20 batch 2700/8731 loss=1.02347
+mlm epoch 16/20 batch 2800/8731 loss=0.89634
+mlm epoch 16/20 batch 2900/8731 loss=1.01773
+mlm epoch 16/20 batch 3000/8731 loss=1.02420
+mlm epoch 16/20 batch 3100/8731 loss=0.79431
+mlm epoch 16/20 batch 3200/8731 loss=1.03787
+mlm epoch 16/20 batch 3300/8731 loss=0.99292
+mlm epoch 16/20 batch 3400/8731 loss=0.97978
+mlm epoch 16/20 batch 3500/8731 loss=0.96369
+mlm epoch 16/20 batch 3600/8731 loss=0.94390
+mlm epoch 16/20 batch 3700/8731 loss=0.97428
+mlm epoch 16/20 batch 3800/8731 loss=0.92226
+mlm epoch 16/20 batch 3900/8731 loss=1.00042
+mlm epoch 16/20 batch 4000/8731 loss=0.89195
+mlm epoch 16/20 batch 4100/8731 loss=0.98285
+mlm epoch 16/20 batch 4200/8731 loss=0.97163
+mlm epoch 16/20 batch 4300/8731 loss=1.02275
+mlm epoch 16/20 batch 4400/8731 loss=1.10024
+mlm epoch 16/20 batch 4500/8731 loss=0.96515
+mlm epoch 16/20 batch 4600/8731 loss=0.87110
+mlm epoch 16/20 batch 4700/8731 loss=0.88882
+mlm epoch 16/20 batch 4800/8731 loss=0.95472
+mlm epoch 16/20 batch 4900/8731 loss=0.91488
+mlm epoch 16/20 batch 5000/8731 loss=1.02386
+mlm epoch 16/20 batch 5100/8731 loss=1.01545
+mlm epoch 16/20 batch 5200/8731 loss=0.87651
+mlm epoch 16/20 batch 5300/8731 loss=0.95890
+mlm epoch 16/20 batch 5400/8731 loss=0.95197
+mlm epoch 16/20 batch 5500/8731 loss=1.04412
+mlm epoch 16/20 batch 5600/8731 loss=1.01156
+mlm epoch 16/20 batch 5700/8731 loss=1.01537
+mlm epoch 16/20 batch 5800/8731 loss=0.95862
+mlm epoch 16/20 batch 5900/8731 loss=1.02900
+mlm epoch 16/20 batch 6000/8731 loss=1.01209
+mlm epoch 16/20 batch 6100/8731 loss=0.98875
+mlm epoch 16/20 batch 6200/8731 loss=0.95663
+mlm epoch 16/20 batch 6300/8731 loss=1.02113
+mlm epoch 16/20 batch 6400/8731 loss=1.01009
+mlm epoch 16/20 batch 6500/8731 loss=1.09585
+mlm epoch 16/20 batch 6600/8731 loss=1.03879
+mlm epoch 16/20 batch 6700/8731 loss=0.83697
+mlm epoch 16/20 batch 6800/8731 loss=0.94414
+mlm epoch 16/20 batch 6900/8731 loss=0.99959
+mlm epoch 16/20 batch 7000/8731 loss=1.04077
+mlm epoch 16/20 batch 7100/8731 loss=1.00664
+mlm epoch 16/20 batch 7200/8731 loss=0.93783
+mlm epoch 16/20 batch 7300/8731 loss=0.96593
+mlm epoch 16/20 batch 7400/8731 loss=1.00538
+mlm epoch 16/20 batch 7500/8731 loss=0.91656
+mlm epoch 16/20 batch 7600/8731 loss=0.87840
+mlm epoch 16/20 batch 7700/8731 loss=1.06241
+mlm epoch 16/20 batch 7800/8731 loss=0.92971
+mlm epoch 16/20 batch 7900/8731 loss=1.03421
+mlm epoch 16/20 batch 8000/8731 loss=0.97502
+mlm epoch 16/20 batch 8100/8731 loss=1.02269
+mlm epoch 16/20 batch 8200/8731 loss=1.03063
+mlm epoch 16/20 batch 8300/8731 loss=0.93945
+mlm epoch 16/20 batch 8400/8731 loss=1.03699
+mlm epoch 16/20 batch 8500/8731 loss=1.01186
+mlm epoch 16/20 batch 8600/8731 loss=0.96687
+mlm epoch 16/20 batch 8700/8731 loss=0.95867
+mlm: {'epoch': 16, 'train_loss': 0.987301415012346, 'val_loss': 1.096140845944457, 'accuracy': 0.48531267763037467, 'macro_f1': 0.48567035122237634}
+mlm epoch 17/20 batch 0/8731 loss=0.98235
+mlm epoch 17/20 batch 100/8731 loss=0.88741
+mlm epoch 17/20 batch 200/8731 loss=0.97585
+mlm epoch 17/20 batch 300/8731 loss=1.02879
+mlm epoch 17/20 batch 400/8731 loss=0.90515
+mlm epoch 17/20 batch 500/8731 loss=0.88212
+mlm epoch 17/20 batch 600/8731 loss=1.01812
+mlm epoch 17/20 batch 700/8731 loss=0.96690
+mlm epoch 17/20 batch 800/8731 loss=0.98542
+mlm epoch 17/20 batch 900/8731 loss=0.94436
+mlm epoch 17/20 batch 1000/8731 loss=0.99388
+mlm epoch 17/20 batch 1100/8731 loss=0.85436
+mlm epoch 17/20 batch 1200/8731 loss=0.97703
+mlm epoch 17/20 batch 1300/8731 loss=0.98917
+mlm epoch 17/20 batch 1400/8731 loss=1.01425
+mlm epoch 17/20 batch 1500/8731 loss=0.91246
+mlm epoch 17/20 batch 1600/8731 loss=0.99278
+mlm epoch 17/20 batch 1700/8731 loss=0.99681
+mlm epoch 17/20 batch 1800/8731 loss=0.80100
+mlm epoch 17/20 batch 1900/8731 loss=0.91407
+mlm epoch 17/20 batch 2000/8731 loss=1.06548
+mlm epoch 17/20 batch 2100/8731 loss=0.90649
+mlm epoch 17/20 batch 2200/8731 loss=1.00890
+mlm epoch 17/20 batch 2300/8731 loss=0.97800
+mlm epoch 17/20 batch 2400/8731 loss=0.97677
+mlm epoch 17/20 batch 2500/8731 loss=0.91208
+mlm epoch 17/20 batch 2600/8731 loss=1.00179
+mlm epoch 17/20 batch 2700/8731 loss=1.03627
+mlm epoch 17/20 batch 2800/8731 loss=0.94960
+mlm epoch 17/20 batch 2900/8731 loss=1.00359
+mlm epoch 17/20 batch 3000/8731 loss=0.91503
+mlm epoch 17/20 batch 3100/8731 loss=1.03135
+mlm epoch 17/20 batch 3200/8731 loss=1.00144
+mlm epoch 17/20 batch 3300/8731 loss=0.99103
+mlm epoch 17/20 batch 3400/8731 loss=1.02886
+mlm epoch 17/20 batch 3500/8731 loss=0.85864
+mlm epoch 17/20 batch 3600/8731 loss=1.00425
+mlm epoch 17/20 batch 3700/8731 loss=1.01465
+mlm epoch 17/20 batch 3800/8731 loss=0.93158
+mlm epoch 17/20 batch 3900/8731 loss=1.03190
+mlm epoch 17/20 batch 4000/8731 loss=1.02782
+mlm epoch 17/20 batch 4100/8731 loss=1.01202
+mlm epoch 17/20 batch 4200/8731 loss=1.03251
+mlm epoch 17/20 batch 4300/8731 loss=0.97096
+mlm epoch 17/20 batch 4400/8731 loss=0.96411
+mlm epoch 17/20 batch 4500/8731 loss=0.99496
+mlm epoch 17/20 batch 4600/8731 loss=1.07215
+mlm epoch 17/20 batch 4700/8731 loss=0.81661
+mlm epoch 17/20 batch 4800/8731 loss=1.09917
+mlm epoch 17/20 batch 4900/8731 loss=1.05808
+mlm epoch 17/20 batch 5000/8731 loss=1.03452
+mlm epoch 17/20 batch 5100/8731 loss=1.10388
+mlm epoch 17/20 batch 5200/8731 loss=0.99454
+mlm epoch 17/20 batch 5300/8731 loss=0.91343
+mlm epoch 17/20 batch 5400/8731 loss=1.03602
+mlm epoch 17/20 batch 5500/8731 loss=1.01775
+mlm epoch 17/20 batch 5600/8731 loss=0.95993
+mlm epoch 17/20 batch 5700/8731 loss=0.98521
+mlm epoch 17/20 batch 5800/8731 loss=1.00864
+mlm epoch 17/20 batch 5900/8731 loss=1.07796
+mlm epoch 17/20 batch 6000/8731 loss=1.03123
+mlm epoch 17/20 batch 6100/8731 loss=0.99879
+mlm epoch 17/20 batch 6200/8731 loss=0.94928
+mlm epoch 17/20 batch 6300/8731 loss=0.95058
+mlm epoch 17/20 batch 6400/8731 loss=0.94501
+mlm epoch 17/20 batch 6500/8731 loss=1.00103
+mlm epoch 17/20 batch 6600/8731 loss=1.13120
+mlm epoch 17/20 batch 6700/8731 loss=1.02318
+mlm epoch 17/20 batch 6800/8731 loss=1.02861
+mlm epoch 17/20 batch 6900/8731 loss=1.00832
+mlm epoch 17/20 batch 7000/8731 loss=1.06035
+mlm epoch 17/20 batch 7100/8731 loss=0.97787
+mlm epoch 17/20 batch 7200/8731 loss=0.96983
+mlm epoch 17/20 batch 7300/8731 loss=1.03146
+mlm epoch 17/20 batch 7400/8731 loss=0.95825
+mlm epoch 17/20 batch 7500/8731 loss=0.96098
+mlm epoch 17/20 batch 7600/8731 loss=1.00373
+mlm epoch 17/20 batch 7700/8731 loss=0.96374
+mlm epoch 17/20 batch 7800/8731 loss=0.99367
+mlm epoch 17/20 batch 7900/8731 loss=0.92663
+mlm epoch 17/20 batch 8000/8731 loss=0.90526
+mlm epoch 17/20 batch 8100/8731 loss=0.80766
+mlm epoch 17/20 batch 8200/8731 loss=1.05008
+mlm epoch 17/20 batch 8300/8731 loss=1.03217
+mlm epoch 17/20 batch 8400/8731 loss=0.92620
+mlm epoch 17/20 batch 8500/8731 loss=0.97684
+mlm epoch 17/20 batch 8600/8731 loss=1.07498
+mlm epoch 17/20 batch 8700/8731 loss=1.06575
+mlm: {'epoch': 17, 'train_loss': 0.9833624662467465, 'val_loss': 1.0937341724177236, 'accuracy': 0.48698114413886545, 'macro_f1': 0.487632562667802}
+mlm epoch 18/20 batch 0/8731 loss=0.92307
+mlm epoch 18/20 batch 100/8731 loss=1.03713
+mlm epoch 18/20 batch 200/8731 loss=0.95271
+mlm epoch 18/20 batch 300/8731 loss=0.90420
+mlm epoch 18/20 batch 400/8731 loss=0.87591
+mlm epoch 18/20 batch 500/8731 loss=1.00209
+mlm epoch 18/20 batch 600/8731 loss=1.01912
+mlm epoch 18/20 batch 700/8731 loss=1.01789
+mlm epoch 18/20 batch 800/8731 loss=0.91904
+mlm epoch 18/20 batch 900/8731 loss=0.98758
+mlm epoch 18/20 batch 1000/8731 loss=1.02096
+mlm epoch 18/20 batch 1100/8731 loss=0.86565
+mlm epoch 18/20 batch 1200/8731 loss=0.97723
+mlm epoch 18/20 batch 1300/8731 loss=0.94396
+mlm epoch 18/20 batch 1400/8731 loss=1.03893
+mlm epoch 18/20 batch 1500/8731 loss=1.00675
+mlm epoch 18/20 batch 1600/8731 loss=1.01841
+mlm epoch 18/20 batch 1700/8731 loss=0.91095
+mlm epoch 18/20 batch 1800/8731 loss=1.02648
+mlm epoch 18/20 batch 1900/8731 loss=1.05656
+mlm epoch 18/20 batch 2000/8731 loss=0.97665
+mlm epoch 18/20 batch 2100/8731 loss=1.06193
+mlm epoch 18/20 batch 2200/8731 loss=0.80528
+mlm epoch 18/20 batch 2300/8731 loss=0.98517
+mlm epoch 18/20 batch 2400/8731 loss=0.99466
+mlm epoch 18/20 batch 2500/8731 loss=0.96405
+mlm epoch 18/20 batch 2600/8731 loss=1.03562
+mlm epoch 18/20 batch 2700/8731 loss=0.99692
+mlm epoch 18/20 batch 2800/8731 loss=0.91974
+mlm epoch 18/20 batch 2900/8731 loss=1.02987
+mlm epoch 18/20 batch 3000/8731 loss=0.97671
+mlm epoch 18/20 batch 3100/8731 loss=0.91729
+mlm epoch 18/20 batch 3200/8731 loss=0.90286
+mlm epoch 18/20 batch 3300/8731 loss=0.77554
+mlm epoch 18/20 batch 3400/8731 loss=0.98143
+mlm epoch 18/20 batch 3500/8731 loss=0.99167
+mlm epoch 18/20 batch 3600/8731 loss=1.04888
+mlm epoch 18/20 batch 3700/8731 loss=0.89184
+mlm epoch 18/20 batch 3800/8731 loss=1.00256
+mlm epoch 18/20 batch 3900/8731 loss=0.99422
+mlm epoch 18/20 batch 4000/8731 loss=0.97157
+mlm epoch 18/20 batch 4100/8731 loss=0.93439
+mlm epoch 18/20 batch 4200/8731 loss=1.06119
+mlm epoch 18/20 batch 4300/8731 loss=1.05435
+mlm epoch 18/20 batch 4400/8731 loss=0.98583
+mlm epoch 18/20 batch 4500/8731 loss=0.93587
+mlm epoch 18/20 batch 4600/8731 loss=1.08367
+mlm epoch 18/20 batch 4700/8731 loss=1.08353
+mlm epoch 18/20 batch 4800/8731 loss=1.01876
+mlm epoch 18/20 batch 4900/8731 loss=1.00136
+mlm epoch 18/20 batch 5000/8731 loss=1.01231
+mlm epoch 18/20 batch 5100/8731 loss=1.02185
+mlm epoch 18/20 batch 5200/8731 loss=1.02773
+mlm epoch 18/20 batch 5300/8731 loss=0.95974
+mlm epoch 18/20 batch 5400/8731 loss=0.93784
+mlm epoch 18/20 batch 5500/8731 loss=0.94602
+mlm epoch 18/20 batch 5600/8731 loss=0.99897
+mlm epoch 18/20 batch 5700/8731 loss=0.94088
+mlm epoch 18/20 batch 5800/8731 loss=1.03307
+mlm epoch 18/20 batch 5900/8731 loss=0.99017
+mlm epoch 18/20 batch 6000/8731 loss=0.92300
+mlm epoch 18/20 batch 6100/8731 loss=0.96328
+mlm epoch 18/20 batch 6200/8731 loss=1.07966
+mlm epoch 18/20 batch 6300/8731 loss=0.86029
+mlm epoch 18/20 batch 6400/8731 loss=0.98864
+mlm epoch 18/20 batch 6500/8731 loss=1.00452
+mlm epoch 18/20 batch 6600/8731 loss=1.01845
+mlm epoch 18/20 batch 6700/8731 loss=0.97516
+mlm epoch 18/20 batch 6800/8731 loss=0.91759
+mlm epoch 18/20 batch 6900/8731 loss=1.02085
+mlm epoch 18/20 batch 7000/8731 loss=1.01129
+mlm epoch 18/20 batch 7100/8731 loss=1.00488
+mlm epoch 18/20 batch 7200/8731 loss=0.98289
+mlm epoch 18/20 batch 7300/8731 loss=0.95327
+mlm epoch 18/20 batch 7400/8731 loss=0.98401
+mlm epoch 18/20 batch 7500/8731 loss=1.01223
+mlm epoch 18/20 batch 7600/8731 loss=0.83936
+mlm epoch 18/20 batch 7700/8731 loss=1.02974
+mlm epoch 18/20 batch 7800/8731 loss=1.00448
+mlm epoch 18/20 batch 7900/8731 loss=0.84397
+mlm epoch 18/20 batch 8000/8731 loss=0.92400
+mlm epoch 18/20 batch 8100/8731 loss=0.97835
+mlm epoch 18/20 batch 8200/8731 loss=0.88560
+mlm epoch 18/20 batch 8300/8731 loss=1.04240
+mlm epoch 18/20 batch 8400/8731 loss=0.84362
+mlm epoch 18/20 batch 8500/8731 loss=0.96482
+mlm epoch 18/20 batch 8600/8731 loss=0.97036
+mlm epoch 18/20 batch 8700/8731 loss=0.96222
+mlm: {'epoch': 18, 'train_loss': 0.9788964909567702, 'val_loss': 1.0907181973794853, 'accuracy': 0.4881468811062152, 'macro_f1': 0.48863801749665564}
+mlm epoch 19/20 batch 0/8731 loss=1.03271
+mlm epoch 19/20 batch 100/8731 loss=1.02636
+mlm epoch 19/20 batch 200/8731 loss=0.97176
+mlm epoch 19/20 batch 300/8731 loss=0.94805
+mlm epoch 19/20 batch 400/8731 loss=0.87449
+mlm epoch 19/20 batch 500/8731 loss=1.02081
+mlm epoch 19/20 batch 600/8731 loss=0.93954
+mlm epoch 19/20 batch 700/8731 loss=1.06648
+mlm epoch 19/20 batch 800/8731 loss=1.04405
+mlm epoch 19/20 batch 900/8731 loss=1.03116
+mlm epoch 19/20 batch 1000/8731 loss=0.99237
+mlm epoch 19/20 batch 1100/8731 loss=1.07913
+mlm epoch 19/20 batch 1200/8731 loss=1.01202
+mlm epoch 19/20 batch 1300/8731 loss=1.01912
+mlm epoch 19/20 batch 1400/8731 loss=0.89068
+mlm epoch 19/20 batch 1500/8731 loss=1.04029
+mlm epoch 19/20 batch 1600/8731 loss=0.83534
+mlm epoch 19/20 batch 1700/8731 loss=0.94505
+mlm epoch 19/20 batch 1800/8731 loss=0.98862
+mlm epoch 19/20 batch 1900/8731 loss=1.03257
+mlm epoch 19/20 batch 2000/8731 loss=0.92622
+mlm epoch 19/20 batch 2100/8731 loss=0.86394
+mlm epoch 19/20 batch 2200/8731 loss=0.97668
+mlm epoch 19/20 batch 2300/8731 loss=1.00077
+mlm epoch 19/20 batch 2400/8731 loss=0.93129
+mlm epoch 19/20 batch 2500/8731 loss=0.93996
+mlm epoch 19/20 batch 2600/8731 loss=0.94369
+mlm epoch 19/20 batch 2700/8731 loss=1.05009
+mlm epoch 19/20 batch 2800/8731 loss=0.92792
+mlm epoch 19/20 batch 2900/8731 loss=0.92811
+mlm epoch 19/20 batch 3000/8731 loss=0.86956
+mlm epoch 19/20 batch 3100/8731 loss=1.10980
+mlm epoch 19/20 batch 3200/8731 loss=0.87406
+mlm epoch 19/20 batch 3300/8731 loss=1.08845
+mlm epoch 19/20 batch 3400/8731 loss=0.98200
+mlm epoch 19/20 batch 3500/8731 loss=0.97757
+mlm epoch 19/20 batch 3600/8731 loss=1.00926
+mlm epoch 19/20 batch 3700/8731 loss=1.06388
+mlm epoch 19/20 batch 3800/8731 loss=0.84776
+mlm epoch 19/20 batch 3900/8731 loss=1.05024
+mlm epoch 19/20 batch 4000/8731 loss=1.10286
+mlm epoch 19/20 batch 4100/8731 loss=0.82097
+mlm epoch 19/20 batch 4200/8731 loss=1.04516
+mlm epoch 19/20 batch 4300/8731 loss=1.06420
+mlm epoch 19/20 batch 4400/8731 loss=0.96189
+mlm epoch 19/20 batch 4500/8731 loss=0.96362
+mlm epoch 19/20 batch 4600/8731 loss=0.94441
+mlm epoch 19/20 batch 4700/8731 loss=0.99132
+mlm epoch 19/20 batch 4800/8731 loss=1.00057
+mlm epoch 19/20 batch 4900/8731 loss=0.94125
+mlm epoch 19/20 batch 5000/8731 loss=0.92273
+mlm epoch 19/20 batch 5100/8731 loss=0.99164
+mlm epoch 19/20 batch 5200/8731 loss=0.97412
+mlm epoch 19/20 batch 5300/8731 loss=0.84766
+mlm epoch 19/20 batch 5400/8731 loss=1.04785
+mlm epoch 19/20 batch 5500/8731 loss=0.95247
+mlm epoch 19/20 batch 5600/8731 loss=0.86829
+mlm epoch 19/20 batch 5700/8731 loss=1.01123
+mlm epoch 19/20 batch 5800/8731 loss=1.02196
+mlm epoch 19/20 batch 5900/8731 loss=1.06329
+mlm epoch 19/20 batch 6000/8731 loss=0.99162
+mlm epoch 19/20 batch 6100/8731 loss=0.93825
+mlm epoch 19/20 batch 6200/8731 loss=0.98101
+mlm epoch 19/20 batch 6300/8731 loss=0.91622
+mlm epoch 19/20 batch 6400/8731 loss=0.88501
+mlm epoch 19/20 batch 6500/8731 loss=0.99258
+mlm epoch 19/20 batch 6600/8731 loss=0.94692
+mlm epoch 19/20 batch 6700/8731 loss=0.90947
+mlm epoch 19/20 batch 6800/8731 loss=0.93375
+mlm epoch 19/20 batch 6900/8731 loss=1.00105
+mlm epoch 19/20 batch 7000/8731 loss=1.06661
+mlm epoch 19/20 batch 7100/8731 loss=0.92388
+mlm epoch 19/20 batch 7200/8731 loss=1.03822
+mlm epoch 19/20 batch 7300/8731 loss=0.99938
+mlm epoch 19/20 batch 7400/8731 loss=1.06756
+mlm epoch 19/20 batch 7500/8731 loss=0.91170
+mlm epoch 19/20 batch 7600/8731 loss=0.93268
+mlm epoch 19/20 batch 7700/8731 loss=0.95986
+mlm epoch 19/20 batch 7800/8731 loss=1.01724
+mlm epoch 19/20 batch 7900/8731 loss=1.05652
+mlm epoch 19/20 batch 8000/8731 loss=1.08812
+mlm epoch 19/20 batch 8100/8731 loss=0.85756
+mlm epoch 19/20 batch 8200/8731 loss=0.92214
+mlm epoch 19/20 batch 8300/8731 loss=0.96536
+mlm epoch 19/20 batch 8400/8731 loss=1.01433
+mlm epoch 19/20 batch 8500/8731 loss=0.91553
+mlm epoch 19/20 batch 8600/8731 loss=0.97638
+mlm epoch 19/20 batch 8700/8731 loss=1.03750
+mlm: {'epoch': 19, 'train_loss': 0.9739017611671874, 'val_loss': 1.0896865501547575, 'accuracy': 0.48915321602393486, 'macro_f1': 0.490017264654682}
+mlm epoch 20/20 batch 0/8731 loss=1.07544
+mlm epoch 20/20 batch 100/8731 loss=0.90765
+mlm epoch 20/20 batch 200/8731 loss=0.91551
+mlm epoch 20/20 batch 300/8731 loss=0.86916
+mlm epoch 20/20 batch 400/8731 loss=0.92619
+mlm epoch 20/20 batch 500/8731 loss=0.91277
+mlm epoch 20/20 batch 600/8731 loss=0.87276
+mlm epoch 20/20 batch 700/8731 loss=0.89233
+mlm epoch 20/20 batch 800/8731 loss=0.98935
+mlm epoch 20/20 batch 900/8731 loss=1.01299
+mlm epoch 20/20 batch 1000/8731 loss=0.92452
+mlm epoch 20/20 batch 1100/8731 loss=0.93445
+mlm epoch 20/20 batch 1200/8731 loss=1.02908
+mlm epoch 20/20 batch 1300/8731 loss=1.00491
+mlm epoch 20/20 batch 1400/8731 loss=1.03778
+mlm epoch 20/20 batch 1500/8731 loss=1.04180
+mlm epoch 20/20 batch 1600/8731 loss=0.90936
+mlm epoch 20/20 batch 1700/8731 loss=0.93460
+mlm epoch 20/20 batch 1800/8731 loss=0.92025
+mlm epoch 20/20 batch 1900/8731 loss=0.95068
+mlm epoch 20/20 batch 2000/8731 loss=0.93990
+mlm epoch 20/20 batch 2100/8731 loss=1.02832
+mlm epoch 20/20 batch 2200/8731 loss=0.97847
+mlm epoch 20/20 batch 2300/8731 loss=0.94782
+mlm epoch 20/20 batch 2400/8731 loss=1.01798
+mlm epoch 20/20 batch 2500/8731 loss=0.96930
+mlm epoch 20/20 batch 2600/8731 loss=0.93363
+mlm epoch 20/20 batch 2700/8731 loss=1.04263
+mlm epoch 20/20 batch 2800/8731 loss=0.98709
+mlm epoch 20/20 batch 2900/8731 loss=0.98312
+mlm epoch 20/20 batch 3000/8731 loss=0.93851
+mlm epoch 20/20 batch 3100/8731 loss=1.01647
+mlm epoch 20/20 batch 3200/8731 loss=0.97832
+mlm epoch 20/20 batch 3300/8731 loss=0.97560
+mlm epoch 20/20 batch 3400/8731 loss=1.04450
+mlm epoch 20/20 batch 3500/8731 loss=0.89302
+mlm epoch 20/20 batch 3600/8731 loss=0.89869
+mlm epoch 20/20 batch 3700/8731 loss=0.98569
+mlm epoch 20/20 batch 3800/8731 loss=1.00516
+mlm epoch 20/20 batch 3900/8731 loss=0.96889
+mlm epoch 20/20 batch 4000/8731 loss=0.87637
+mlm epoch 20/20 batch 4100/8731 loss=1.01707
+mlm epoch 20/20 batch 4200/8731 loss=0.97934
+mlm epoch 20/20 batch 4300/8731 loss=0.99777
+mlm epoch 20/20 batch 4400/8731 loss=1.02200
+mlm epoch 20/20 batch 4500/8731 loss=1.07300
+mlm epoch 20/20 batch 4600/8731 loss=1.04725
+mlm epoch 20/20 batch 4700/8731 loss=0.89332
+mlm epoch 20/20 batch 4800/8731 loss=0.93070
+mlm epoch 20/20 batch 4900/8731 loss=0.89998
+mlm epoch 20/20 batch 5000/8731 loss=1.00029
+mlm epoch 20/20 batch 5100/8731 loss=0.93415
+mlm epoch 20/20 batch 5200/8731 loss=0.93443
+mlm epoch 20/20 batch 5300/8731 loss=0.91046
+mlm epoch 20/20 batch 5400/8731 loss=0.87337
+mlm epoch 20/20 batch 5500/8731 loss=1.05247
+mlm epoch 20/20 batch 5600/8731 loss=0.92655
+mlm epoch 20/20 batch 5700/8731 loss=1.02747
+mlm epoch 20/20 batch 5800/8731 loss=0.85952
+mlm epoch 20/20 batch 5900/8731 loss=0.96173
+mlm epoch 20/20 batch 6000/8731 loss=0.95881
+mlm epoch 20/20 batch 6100/8731 loss=0.92419
+mlm epoch 20/20 batch 6200/8731 loss=1.09691
+mlm epoch 20/20 batch 6300/8731 loss=1.05479
+mlm epoch 20/20 batch 6400/8731 loss=1.01253
+mlm epoch 20/20 batch 6500/8731 loss=0.73766
+mlm epoch 20/20 batch 6600/8731 loss=1.01152
+mlm epoch 20/20 batch 6700/8731 loss=0.91607
+mlm epoch 20/20 batch 6800/8731 loss=1.06184
+mlm epoch 20/20 batch 6900/8731 loss=1.02813
+mlm epoch 20/20 batch 7000/8731 loss=0.99433
+mlm epoch 20/20 batch 7100/8731 loss=0.92186
+mlm epoch 20/20 batch 7200/8731 loss=0.91935
+mlm epoch 20/20 batch 7300/8731 loss=1.06378
+mlm epoch 20/20 batch 7400/8731 loss=1.04238
+mlm epoch 20/20 batch 7500/8731 loss=1.07092
+mlm epoch 20/20 batch 7600/8731 loss=1.02485
+mlm epoch 20/20 batch 7700/8731 loss=0.87378
+mlm epoch 20/20 batch 7800/8731 loss=0.93754
+mlm epoch 20/20 batch 7900/8731 loss=0.86790
+mlm epoch 20/20 batch 8000/8731 loss=1.01167
+mlm epoch 20/20 batch 8100/8731 loss=0.90655
+mlm epoch 20/20 batch 8200/8731 loss=0.93643
+mlm epoch 20/20 batch 8300/8731 loss=0.99832
+mlm epoch 20/20 batch 8400/8731 loss=1.03430
+mlm epoch 20/20 batch 8500/8731 loss=0.99726
+mlm epoch 20/20 batch 8600/8731 loss=0.95046
+mlm epoch 20/20 batch 8700/8731 loss=0.83931
+mlm: {'epoch': 20, 'train_loss': 0.9690597096463771, 'val_loss': 1.0872087136355777, 'accuracy': 0.4904240532437879, 'macro_f1': 0.4910266094745673}
+Held-out masked nucleotide metrics: {'accuracy': 0.48088736328711784, 'macro_f1': 0.4817645665788774}
+Training class counts: [15214, 19707]; class weights: [1.1476600170135498, 0.8860049843788147]
+clinvar epoch 1/20 batch 0/8731 loss=0.69082
+clinvar epoch 1/20 batch 100/8731 loss=0.68534
+clinvar epoch 1/20 batch 200/8731 loss=0.68756
+clinvar epoch 1/20 batch 300/8731 loss=0.68991
+clinvar epoch 1/20 batch 400/8731 loss=0.70077
+clinvar epoch 1/20 batch 500/8731 loss=0.68706
+clinvar epoch 1/20 batch 600/8731 loss=0.70021
+clinvar epoch 1/20 batch 700/8731 loss=0.69302
+clinvar epoch 1/20 batch 800/8731 loss=0.69135
+clinvar epoch 1/20 batch 900/8731 loss=0.67303
+clinvar epoch 1/20 batch 1000/8731 loss=0.68540
+clinvar epoch 1/20 batch 1100/8731 loss=0.65587
+clinvar epoch 1/20 batch 1200/8731 loss=0.72675
+clinvar epoch 1/20 batch 1300/8731 loss=0.68068
+clinvar epoch 1/20 batch 1400/8731 loss=0.59968
+clinvar epoch 1/20 batch 1500/8731 loss=0.62174
+clinvar epoch 1/20 batch 1600/8731 loss=0.76753
+clinvar epoch 1/20 batch 1700/8731 loss=0.61857
+clinvar epoch 1/20 batch 1800/8731 loss=0.83700
+clinvar epoch 1/20 batch 1900/8731 loss=0.51496
+clinvar epoch 1/20 batch 2000/8731 loss=0.52075
+clinvar epoch 1/20 batch 2100/8731 loss=0.70547
+clinvar epoch 1/20 batch 2200/8731 loss=0.59637
+clinvar epoch 1/20 batch 2300/8731 loss=0.77119
+clinvar epoch 1/20 batch 2400/8731 loss=0.28272
+clinvar epoch 1/20 batch 2500/8731 loss=0.31947
+clinvar epoch 1/20 batch 2600/8731 loss=0.44976
+clinvar epoch 1/20 batch 2700/8731 loss=0.51471
+clinvar epoch 1/20 batch 2800/8731 loss=0.42913
+clinvar epoch 1/20 batch 2900/8731 loss=0.39482
+clinvar epoch 1/20 batch 3000/8731 loss=0.65157
+clinvar epoch 1/20 batch 3100/8731 loss=0.66053
+clinvar epoch 1/20 batch 3200/8731 loss=0.40491
+clinvar epoch 1/20 batch 3300/8731 loss=0.85368
+clinvar epoch 1/20 batch 3400/8731 loss=0.45680
+clinvar epoch 1/20 batch 3500/8731 loss=0.26915
+clinvar epoch 1/20 batch 3600/8731 loss=0.31097
+clinvar epoch 1/20 batch 3700/8731 loss=1.03343
+clinvar epoch 1/20 batch 3800/8731 loss=0.49014
+clinvar epoch 1/20 batch 3900/8731 loss=0.70812
+clinvar epoch 1/20 batch 4000/8731 loss=0.54760
+clinvar epoch 1/20 batch 4100/8731 loss=0.41972
+clinvar epoch 1/20 batch 4200/8731 loss=0.65239
+clinvar epoch 1/20 batch 4300/8731 loss=0.32081
+clinvar epoch 1/20 batch 4400/8731 loss=0.42729
+clinvar epoch 1/20 batch 4500/8731 loss=0.45072
+clinvar epoch 1/20 batch 4600/8731 loss=0.51618
+clinvar epoch 1/20 batch 4700/8731 loss=0.96624
+clinvar epoch 1/20 batch 4800/8731 loss=0.73397
+clinvar epoch 1/20 batch 4900/8731 loss=0.37984
+clinvar epoch 1/20 batch 5000/8731 loss=0.14398
+clinvar epoch 1/20 batch 5100/8731 loss=0.62151
+clinvar epoch 1/20 batch 5200/8731 loss=1.03156
+clinvar epoch 1/20 batch 5300/8731 loss=0.98858
+clinvar epoch 1/20 batch 5400/8731 loss=0.25706
+clinvar epoch 1/20 batch 5500/8731 loss=0.51859
+clinvar epoch 1/20 batch 5600/8731 loss=0.55909
+clinvar epoch 1/20 batch 5700/8731 loss=0.24852
+clinvar epoch 1/20 batch 5800/8731 loss=0.56538
+clinvar epoch 1/20 batch 5900/8731 loss=0.81180
+clinvar epoch 1/20 batch 6000/8731 loss=0.79447
+clinvar epoch 1/20 batch 6100/8731 loss=0.24665
+clinvar epoch 1/20 batch 6200/8731 loss=0.31333
+clinvar epoch 1/20 batch 6300/8731 loss=0.24493
+clinvar epoch 1/20 batch 6400/8731 loss=0.59883
+clinvar epoch 1/20 batch 6500/8731 loss=0.67452
+clinvar epoch 1/20 batch 6600/8731 loss=0.12411
+clinvar epoch 1/20 batch 6700/8731 loss=0.39040
+clinvar epoch 1/20 batch 6800/8731 loss=0.63880
+clinvar epoch 1/20 batch 6900/8731 loss=0.30743
+clinvar epoch 1/20 batch 7000/8731 loss=0.56078
+clinvar epoch 1/20 batch 7100/8731 loss=1.05607
+clinvar epoch 1/20 batch 7200/8731 loss=0.32434
+clinvar epoch 1/20 batch 7300/8731 loss=0.37660
+clinvar epoch 1/20 batch 7400/8731 loss=0.18280
+clinvar epoch 1/20 batch 7500/8731 loss=0.42213
+clinvar epoch 1/20 batch 7600/8731 loss=0.44882
+clinvar epoch 1/20 batch 7700/8731 loss=1.14797
+clinvar epoch 1/20 batch 7800/8731 loss=0.27254
+clinvar epoch 1/20 batch 7900/8731 loss=1.06809
+clinvar epoch 1/20 batch 8000/8731 loss=0.19266
+clinvar epoch 1/20 batch 8100/8731 loss=1.25250
+clinvar epoch 1/20 batch 8200/8731 loss=0.83954
+clinvar epoch 1/20 batch 8300/8731 loss=0.64072
+clinvar epoch 1/20 batch 8400/8731 loss=0.38654
+clinvar epoch 1/20 batch 8500/8731 loss=0.98979
+clinvar epoch 1/20 batch 8600/8731 loss=0.26481
+clinvar epoch 1/20 batch 8700/8731 loss=1.06391
+clinvar: {'epoch': 1, 'train_loss': 0.5990575028550903, 'val_loss': 0.6516019842019298, 'val_auroc': 0.7429649237666629, 'val_auprc': 0.7628826892394418}
+clinvar epoch 2/20 batch 0/8731 loss=0.79194
+clinvar epoch 2/20 batch 100/8731 loss=0.47042
+clinvar epoch 2/20 batch 200/8731 loss=0.97531
+clinvar epoch 2/20 batch 300/8731 loss=0.55470
+clinvar epoch 2/20 batch 400/8731 loss=0.68924
+clinvar epoch 2/20 batch 500/8731 loss=0.60636
+clinvar epoch 2/20 batch 600/8731 loss=0.56752
+clinvar epoch 2/20 batch 700/8731 loss=0.45654
+clinvar epoch 2/20 batch 800/8731 loss=1.15595
+clinvar epoch 2/20 batch 900/8731 loss=0.53722
+clinvar epoch 2/20 batch 1000/8731 loss=0.87332
+clinvar epoch 2/20 batch 1100/8731 loss=0.45011
+clinvar epoch 2/20 batch 1200/8731 loss=0.32643
+clinvar epoch 2/20 batch 1300/8731 loss=0.12762
+clinvar epoch 2/20 batch 1400/8731 loss=0.10648
+clinvar epoch 2/20 batch 1500/8731 loss=0.23456
+clinvar epoch 2/20 batch 1600/8731 loss=0.11176
+clinvar epoch 2/20 batch 1700/8731 loss=0.37778
+clinvar epoch 2/20 batch 1800/8731 loss=0.34387
+clinvar epoch 2/20 batch 1900/8731 loss=1.05738
+clinvar epoch 2/20 batch 2000/8731 loss=0.29434
+clinvar epoch 2/20 batch 2100/8731 loss=0.19356
+clinvar epoch 2/20 batch 2200/8731 loss=0.49507
+clinvar epoch 2/20 batch 2300/8731 loss=0.95954
+clinvar epoch 2/20 batch 2400/8731 loss=0.56847
+clinvar epoch 2/20 batch 2500/8731 loss=1.14843
+clinvar epoch 2/20 batch 2600/8731 loss=0.12402
+clinvar epoch 2/20 batch 2700/8731 loss=0.94479
+clinvar epoch 2/20 batch 2800/8731 loss=0.33319
+clinvar epoch 2/20 batch 2900/8731 loss=0.38742
+clinvar epoch 2/20 batch 3000/8731 loss=0.27049
+clinvar epoch 2/20 batch 3100/8731 loss=0.65836
+clinvar epoch 2/20 batch 3200/8731 loss=0.47581
+clinvar epoch 2/20 batch 3300/8731 loss=0.62193
+clinvar epoch 2/20 batch 3400/8731 loss=0.40138
+clinvar epoch 2/20 batch 3500/8731 loss=0.57061
+clinvar epoch 2/20 batch 3600/8731 loss=0.47382
+clinvar epoch 2/20 batch 3700/8731 loss=0.66401
+clinvar epoch 2/20 batch 3800/8731 loss=0.43082
+clinvar epoch 2/20 batch 3900/8731 loss=0.79696
+clinvar epoch 2/20 batch 4000/8731 loss=1.10938
+clinvar epoch 2/20 batch 4100/8731 loss=0.55301
+clinvar epoch 2/20 batch 4200/8731 loss=0.45918
+clinvar epoch 2/20 batch 4300/8731 loss=0.44672
+clinvar epoch 2/20 batch 4400/8731 loss=0.11789
+clinvar epoch 2/20 batch 4500/8731 loss=1.15079
+clinvar epoch 2/20 batch 4600/8731 loss=0.25869
+clinvar epoch 2/20 batch 4700/8731 loss=0.64265
+clinvar epoch 2/20 batch 4800/8731 loss=0.29550
+clinvar epoch 2/20 batch 4900/8731 loss=0.86132
+clinvar epoch 2/20 batch 5000/8731 loss=0.19385
+clinvar epoch 2/20 batch 5100/8731 loss=0.57541
+clinvar epoch 2/20 batch 5200/8731 loss=0.25039
+clinvar epoch 2/20 batch 5300/8731 loss=1.23020
+clinvar epoch 2/20 batch 5400/8731 loss=0.91144
+clinvar epoch 2/20 batch 5500/8731 loss=0.05947
+clinvar epoch 2/20 batch 5600/8731 loss=1.35767
+clinvar epoch 2/20 batch 5700/8731 loss=0.79857
+clinvar epoch 2/20 batch 5800/8731 loss=0.84823
+clinvar epoch 2/20 batch 5900/8731 loss=0.47341
+clinvar epoch 2/20 batch 6000/8731 loss=0.11649
+clinvar epoch 2/20 batch 6100/8731 loss=0.24869
+clinvar epoch 2/20 batch 6200/8731 loss=0.08599
+clinvar epoch 2/20 batch 6300/8731 loss=0.08913
+clinvar epoch 2/20 batch 6400/8731 loss=0.29333
+clinvar epoch 2/20 batch 6500/8731 loss=0.38136
+clinvar epoch 2/20 batch 6600/8731 loss=0.35591
+clinvar epoch 2/20 batch 6700/8731 loss=0.26833
+clinvar epoch 2/20 batch 6800/8731 loss=0.63430
+clinvar epoch 2/20 batch 6900/8731 loss=0.21761
+clinvar epoch 2/20 batch 7000/8731 loss=0.58378
+clinvar epoch 2/20 batch 7100/8731 loss=0.15277
+clinvar epoch 2/20 batch 7200/8731 loss=0.46817
+clinvar epoch 2/20 batch 7300/8731 loss=0.50551
+clinvar epoch 2/20 batch 7400/8731 loss=0.62082
+clinvar epoch 2/20 batch 7500/8731 loss=0.74244
+clinvar epoch 2/20 batch 7600/8731 loss=0.08023
+clinvar epoch 2/20 batch 7700/8731 loss=0.68192
+clinvar epoch 2/20 batch 7800/8731 loss=0.52238
+clinvar epoch 2/20 batch 7900/8731 loss=0.04677
+clinvar epoch 2/20 batch 8000/8731 loss=0.43474
+clinvar epoch 2/20 batch 8100/8731 loss=0.14848
+clinvar epoch 2/20 batch 8200/8731 loss=0.33219
+clinvar epoch 2/20 batch 8300/8731 loss=0.49520
+clinvar epoch 2/20 batch 8400/8731 loss=0.75298
+clinvar epoch 2/20 batch 8500/8731 loss=0.34276
+clinvar epoch 2/20 batch 8600/8731 loss=0.59264
+clinvar epoch 2/20 batch 8700/8731 loss=0.38912
+clinvar: {'epoch': 2, 'train_loss': 0.5377786056144147, 'val_loss': 0.7629503691451222, 'val_auroc': 0.7436054806209453, 'val_auprc': 0.777322209411829}
+clinvar epoch 3/20 batch 0/8731 loss=0.33161
+clinvar epoch 3/20 batch 100/8731 loss=0.24308
+clinvar epoch 3/20 batch 200/8731 loss=0.87289
+clinvar epoch 3/20 batch 300/8731 loss=0.66612
+clinvar epoch 3/20 batch 400/8731 loss=0.16161
+clinvar epoch 3/20 batch 500/8731 loss=0.08478
+clinvar epoch 3/20 batch 600/8731 loss=0.06006
+clinvar epoch 3/20 batch 700/8731 loss=0.37217
+clinvar epoch 3/20 batch 800/8731 loss=1.22967
+clinvar epoch 3/20 batch 900/8731 loss=0.31056
+clinvar epoch 3/20 batch 1000/8731 loss=0.67602
+clinvar epoch 3/20 batch 1100/8731 loss=0.52560
+clinvar epoch 3/20 batch 1200/8731 loss=0.33536
+clinvar epoch 3/20 batch 1300/8731 loss=0.45686
+clinvar epoch 3/20 batch 1400/8731 loss=0.50141
+clinvar epoch 3/20 batch 1500/8731 loss=0.85167
+clinvar epoch 3/20 batch 1600/8731 loss=0.21649
+clinvar epoch 3/20 batch 1700/8731 loss=0.70894
+clinvar epoch 3/20 batch 1800/8731 loss=2.19866
+clinvar epoch 3/20 batch 1900/8731 loss=0.17087
+clinvar epoch 3/20 batch 2000/8731 loss=0.34282
+clinvar epoch 3/20 batch 2100/8731 loss=0.33105
+clinvar epoch 3/20 batch 2200/8731 loss=0.11076
+clinvar epoch 3/20 batch 2300/8731 loss=0.37417
+clinvar epoch 3/20 batch 2400/8731 loss=1.27563
+clinvar epoch 3/20 batch 2500/8731 loss=1.05345
+clinvar epoch 3/20 batch 2600/8731 loss=0.30894
+clinvar epoch 3/20 batch 2700/8731 loss=0.18864
+clinvar epoch 3/20 batch 2800/8731 loss=0.03776
+clinvar epoch 3/20 batch 2900/8731 loss=0.39247
+clinvar epoch 3/20 batch 3000/8731 loss=0.03271
+clinvar epoch 3/20 batch 3100/8731 loss=0.02600
+clinvar epoch 3/20 batch 3200/8731 loss=0.27646
+clinvar epoch 3/20 batch 3300/8731 loss=0.25221
+clinvar epoch 3/20 batch 3400/8731 loss=0.09468
+clinvar epoch 3/20 batch 3500/8731 loss=0.35911
+clinvar epoch 3/20 batch 3600/8731 loss=0.33552
+clinvar epoch 3/20 batch 3700/8731 loss=0.17782
+clinvar epoch 3/20 batch 3800/8731 loss=1.00424
+clinvar epoch 3/20 batch 3900/8731 loss=0.03527
+clinvar epoch 3/20 batch 4000/8731 loss=0.96489
+clinvar epoch 3/20 batch 4100/8731 loss=0.23135
+clinvar epoch 3/20 batch 4200/8731 loss=0.19708
+clinvar epoch 3/20 batch 4300/8731 loss=0.15362
+clinvar epoch 3/20 batch 4400/8731 loss=0.13480
+clinvar epoch 3/20 batch 4500/8731 loss=1.06729
+clinvar epoch 3/20 batch 4600/8731 loss=0.71335
+clinvar epoch 3/20 batch 4700/8731 loss=0.13645
+clinvar epoch 3/20 batch 4800/8731 loss=0.04254
+clinvar epoch 3/20 batch 4900/8731 loss=0.04693
+clinvar epoch 3/20 batch 5000/8731 loss=0.27240
+clinvar epoch 3/20 batch 5100/8731 loss=0.93215
+clinvar epoch 3/20 batch 5200/8731 loss=0.01356
+clinvar epoch 3/20 batch 5300/8731 loss=0.04644
+clinvar epoch 3/20 batch 5400/8731 loss=1.47372
+clinvar epoch 3/20 batch 5500/8731 loss=0.06778
+clinvar epoch 3/20 batch 5600/8731 loss=0.80416
+clinvar epoch 3/20 batch 5700/8731 loss=0.70187
+clinvar epoch 3/20 batch 5800/8731 loss=0.59611
+clinvar epoch 3/20 batch 5900/8731 loss=1.00712
+clinvar epoch 3/20 batch 6000/8731 loss=0.10321
+clinvar epoch 3/20 batch 6100/8731 loss=0.82174
+clinvar epoch 3/20 batch 6200/8731 loss=0.00730
+clinvar epoch 3/20 batch 6300/8731 loss=0.15643
+clinvar epoch 3/20 batch 6400/8731 loss=0.86758
+clinvar epoch 3/20 batch 6500/8731 loss=0.65581
+clinvar epoch 3/20 batch 6600/8731 loss=0.42932
+clinvar epoch 3/20 batch 6700/8731 loss=0.41718
+clinvar epoch 3/20 batch 6800/8731 loss=0.04071
+clinvar epoch 3/20 batch 6900/8731 loss=0.15621
+clinvar epoch 3/20 batch 7000/8731 loss=0.03260
+clinvar epoch 3/20 batch 7100/8731 loss=0.57223
+clinvar epoch 3/20 batch 7200/8731 loss=0.74142
+clinvar epoch 3/20 batch 7300/8731 loss=0.19521
+clinvar epoch 3/20 batch 7400/8731 loss=0.70703
+clinvar epoch 3/20 batch 7500/8731 loss=0.10083
+clinvar epoch 3/20 batch 7600/8731 loss=0.03385
+clinvar epoch 3/20 batch 7700/8731 loss=0.90469
+clinvar epoch 3/20 batch 7800/8731 loss=0.39798
+clinvar epoch 3/20 batch 7900/8731 loss=0.03624
+clinvar epoch 3/20 batch 8000/8731 loss=1.12862
+clinvar epoch 3/20 batch 8100/8731 loss=1.35007
+clinvar epoch 3/20 batch 8200/8731 loss=0.30959
+clinvar epoch 3/20 batch 8300/8731 loss=0.09138
+clinvar epoch 3/20 batch 8400/8731 loss=1.02250
+clinvar epoch 3/20 batch 8500/8731 loss=0.09002
+clinvar epoch 3/20 batch 8600/8731 loss=0.12960
+clinvar epoch 3/20 batch 8700/8731 loss=0.89833
+clinvar: {'epoch': 3, 'train_loss': 0.5233882445780709, 'val_loss': 0.7564807357146949, 'val_auroc': 0.7597080899325324, 'val_auprc': 0.7905896248822472}
+clinvar epoch 4/20 batch 0/8731 loss=0.07937
+clinvar epoch 4/20 batch 100/8731 loss=0.51001
+clinvar epoch 4/20 batch 200/8731 loss=0.12372
+clinvar epoch 4/20 batch 300/8731 loss=0.00888
+clinvar epoch 4/20 batch 400/8731 loss=1.15624
+clinvar epoch 4/20 batch 500/8731 loss=0.01439
+clinvar epoch 4/20 batch 600/8731 loss=0.20789
+clinvar epoch 4/20 batch 700/8731 loss=0.14639
+clinvar epoch 4/20 batch 800/8731 loss=0.15468
+clinvar epoch 4/20 batch 900/8731 loss=0.05920
+clinvar epoch 4/20 batch 1000/8731 loss=0.68375
+clinvar epoch 4/20 batch 1100/8731 loss=0.00551
+clinvar epoch 4/20 batch 1200/8731 loss=0.08672
+clinvar epoch 4/20 batch 1300/8731 loss=0.03191
+clinvar epoch 4/20 batch 1400/8731 loss=0.45375
+clinvar epoch 4/20 batch 1500/8731 loss=0.36530
+clinvar epoch 4/20 batch 1600/8731 loss=0.45781
+clinvar epoch 4/20 batch 1700/8731 loss=0.37685
+clinvar epoch 4/20 batch 1800/8731 loss=0.72887
+clinvar epoch 4/20 batch 1900/8731 loss=0.74815
+clinvar epoch 4/20 batch 2000/8731 loss=0.45006
+clinvar epoch 4/20 batch 2100/8731 loss=0.25817
+clinvar epoch 4/20 batch 2200/8731 loss=0.66441
+clinvar epoch 4/20 batch 2300/8731 loss=0.35902
+clinvar epoch 4/20 batch 2400/8731 loss=0.00987
+clinvar epoch 4/20 batch 2500/8731 loss=1.25905
+clinvar epoch 4/20 batch 2600/8731 loss=1.83917
+clinvar epoch 4/20 batch 2700/8731 loss=0.03230
+clinvar epoch 4/20 batch 2800/8731 loss=2.35761
+clinvar epoch 4/20 batch 2900/8731 loss=0.70288
+clinvar epoch 4/20 batch 3000/8731 loss=2.36320
+clinvar epoch 4/20 batch 3100/8731 loss=0.05631
+clinvar epoch 4/20 batch 3200/8731 loss=1.07933
+clinvar epoch 4/20 batch 3300/8731 loss=0.07712
+clinvar epoch 4/20 batch 3400/8731 loss=0.03794
+clinvar epoch 4/20 batch 3500/8731 loss=0.33304
+clinvar epoch 4/20 batch 3600/8731 loss=0.14040
+clinvar epoch 4/20 batch 3700/8731 loss=0.90685
+clinvar epoch 4/20 batch 3800/8731 loss=0.01661
+clinvar epoch 4/20 batch 3900/8731 loss=0.01549
+clinvar epoch 4/20 batch 4000/8731 loss=0.01352
+clinvar epoch 4/20 batch 4100/8731 loss=0.02322
+clinvar epoch 4/20 batch 4200/8731 loss=0.01293
+clinvar epoch 4/20 batch 4300/8731 loss=0.08412
+clinvar epoch 4/20 batch 4400/8731 loss=0.01837
+clinvar epoch 4/20 batch 4500/8731 loss=0.81414
+clinvar epoch 4/20 batch 4600/8731 loss=0.01610
+clinvar epoch 4/20 batch 4700/8731 loss=1.63442
+clinvar epoch 4/20 batch 4800/8731 loss=1.28859
+clinvar epoch 4/20 batch 4900/8731 loss=0.64251
+clinvar epoch 4/20 batch 5000/8731 loss=0.25131
+clinvar epoch 4/20 batch 5100/8731 loss=0.18953
+clinvar epoch 4/20 batch 5200/8731 loss=0.88555
+clinvar epoch 4/20 batch 5300/8731 loss=0.69543
+clinvar epoch 4/20 batch 5400/8731 loss=0.03299
+clinvar epoch 4/20 batch 5500/8731 loss=0.07148
+clinvar epoch 4/20 batch 5600/8731 loss=0.03037
+clinvar epoch 4/20 batch 5700/8731 loss=0.35789
+clinvar epoch 4/20 batch 5800/8731 loss=0.13506
+clinvar epoch 4/20 batch 5900/8731 loss=0.69106
+clinvar epoch 4/20 batch 6000/8731 loss=0.44841
+clinvar epoch 4/20 batch 6100/8731 loss=0.90705
+clinvar epoch 4/20 batch 6200/8731 loss=0.70756
+clinvar epoch 4/20 batch 6300/8731 loss=0.01477
+clinvar epoch 4/20 batch 6400/8731 loss=0.16559
+clinvar epoch 4/20 batch 6500/8731 loss=0.01417
+clinvar epoch 4/20 batch 6600/8731 loss=0.02026
+clinvar epoch 4/20 batch 6700/8731 loss=0.89954
+clinvar epoch 4/20 batch 6800/8731 loss=0.08165
+clinvar epoch 4/20 batch 6900/8731 loss=0.35502
+clinvar epoch 4/20 batch 7000/8731 loss=1.76780
+clinvar epoch 4/20 batch 7100/8731 loss=0.00829
+clinvar epoch 4/20 batch 7200/8731 loss=0.19137
+clinvar epoch 4/20 batch 7300/8731 loss=0.02320
+clinvar epoch 4/20 batch 7400/8731 loss=0.12716
+clinvar epoch 4/20 batch 7500/8731 loss=0.01101
+clinvar epoch 4/20 batch 7600/8731 loss=0.02826
+clinvar epoch 4/20 batch 7700/8731 loss=0.78948
+clinvar epoch 4/20 batch 7800/8731 loss=0.04889
+clinvar epoch 4/20 batch 7900/8731 loss=1.23940
+clinvar epoch 4/20 batch 8000/8731 loss=0.95667
+clinvar epoch 4/20 batch 8100/8731 loss=0.40230
+clinvar epoch 4/20 batch 8200/8731 loss=0.08683
+clinvar epoch 4/20 batch 8300/8731 loss=1.46541
+clinvar epoch 4/20 batch 8400/8731 loss=0.55114
+clinvar epoch 4/20 batch 8500/8731 loss=0.41553
+clinvar epoch 4/20 batch 8600/8731 loss=1.06086
+clinvar epoch 4/20 batch 8700/8731 loss=0.22334
+clinvar: {'epoch': 4, 'train_loss': 0.49806869184987357, 'val_loss': 0.9092410589489506, 'val_auroc': 0.7532226727661979, 'val_auprc': 0.782197591738055}
+clinvar epoch 5/20 batch 0/8731 loss=1.05211
+clinvar epoch 5/20 batch 100/8731 loss=0.00336
+clinvar epoch 5/20 batch 200/8731 loss=0.00420
+clinvar epoch 5/20 batch 300/8731 loss=0.03302
+clinvar epoch 5/20 batch 400/8731 loss=1.19201
+clinvar epoch 5/20 batch 500/8731 loss=0.16598
+clinvar epoch 5/20 batch 600/8731 loss=0.00805
+clinvar epoch 5/20 batch 700/8731 loss=1.11733
+clinvar epoch 5/20 batch 800/8731 loss=0.63673
+clinvar epoch 5/20 batch 900/8731 loss=0.18823
+clinvar epoch 5/20 batch 1000/8731 loss=0.02553
+clinvar epoch 5/20 batch 1100/8731 loss=0.57414
+clinvar epoch 5/20 batch 1200/8731 loss=0.06326
+clinvar epoch 5/20 batch 1300/8731 loss=0.23757
+clinvar epoch 5/20 batch 1400/8731 loss=0.73132
+clinvar epoch 5/20 batch 1500/8731 loss=0.02857
+clinvar epoch 5/20 batch 1600/8731 loss=0.42960
+clinvar epoch 5/20 batch 1700/8731 loss=0.02121
+clinvar epoch 5/20 batch 1800/8731 loss=1.25093
+clinvar epoch 5/20 batch 1900/8731 loss=1.04847
+clinvar epoch 5/20 batch 2000/8731 loss=0.56577
+clinvar epoch 5/20 batch 2100/8731 loss=0.10621
+clinvar epoch 5/20 batch 2200/8731 loss=0.01443
+clinvar epoch 5/20 batch 2300/8731 loss=0.03014
+clinvar epoch 5/20 batch 2400/8731 loss=0.12804
+clinvar epoch 5/20 batch 2500/8731 loss=1.00518
+clinvar epoch 5/20 batch 2600/8731 loss=1.27296
+clinvar epoch 5/20 batch 2700/8731 loss=0.56466
+clinvar epoch 5/20 batch 2800/8731 loss=0.01886
+clinvar epoch 5/20 batch 2900/8731 loss=2.87996
+clinvar epoch 5/20 batch 3000/8731 loss=1.24793
+clinvar epoch 5/20 batch 3100/8731 loss=0.00509
+clinvar epoch 5/20 batch 3200/8731 loss=1.41360
+clinvar epoch 5/20 batch 3300/8731 loss=0.21810
+clinvar epoch 5/20 batch 3400/8731 loss=0.04015
+clinvar epoch 5/20 batch 3500/8731 loss=0.59433
+clinvar epoch 5/20 batch 3600/8731 loss=0.02209
+clinvar epoch 5/20 batch 3700/8731 loss=0.01058
+clinvar epoch 5/20 batch 3800/8731 loss=0.04387
+clinvar epoch 5/20 batch 3900/8731 loss=0.90068
+clinvar epoch 5/20 batch 4000/8731 loss=0.41066
+clinvar epoch 5/20 batch 4100/8731 loss=0.29117
+clinvar epoch 5/20 batch 4200/8731 loss=0.45064
+clinvar epoch 5/20 batch 4300/8731 loss=0.01407
+clinvar epoch 5/20 batch 4400/8731 loss=0.00402
+clinvar epoch 5/20 batch 4500/8731 loss=1.15433
+clinvar epoch 5/20 batch 4600/8731 loss=0.00662
+clinvar epoch 5/20 batch 4700/8731 loss=0.14150
+clinvar epoch 5/20 batch 4800/8731 loss=0.78557
+clinvar epoch 5/20 batch 4900/8731 loss=1.96527
+clinvar epoch 5/20 batch 5000/8731 loss=0.68695
+clinvar epoch 5/20 batch 5100/8731 loss=0.03685
+clinvar epoch 5/20 batch 5200/8731 loss=1.82378
+clinvar epoch 5/20 batch 5300/8731 loss=1.15032
+clinvar epoch 5/20 batch 5400/8731 loss=0.41143
+clinvar epoch 5/20 batch 5500/8731 loss=0.00210
+clinvar epoch 5/20 batch 5600/8731 loss=1.22054
+clinvar epoch 5/20 batch 5700/8731 loss=3.14327
+clinvar epoch 5/20 batch 5800/8731 loss=0.01664
+clinvar epoch 5/20 batch 5900/8731 loss=1.01019
+clinvar epoch 5/20 batch 6000/8731 loss=0.06967
+clinvar epoch 5/20 batch 6100/8731 loss=0.21865
+clinvar epoch 5/20 batch 6200/8731 loss=2.10760
+clinvar epoch 5/20 batch 6300/8731 loss=1.86391
+clinvar epoch 5/20 batch 6400/8731 loss=0.01648
+clinvar epoch 5/20 batch 6500/8731 loss=0.92199
+clinvar epoch 5/20 batch 6600/8731 loss=0.09874
+clinvar epoch 5/20 batch 6700/8731 loss=0.40613
+clinvar epoch 5/20 batch 6800/8731 loss=0.03293
+clinvar epoch 5/20 batch 6900/8731 loss=0.08644
+clinvar epoch 5/20 batch 7000/8731 loss=0.48143
+clinvar epoch 5/20 batch 7100/8731 loss=0.15152
+clinvar epoch 5/20 batch 7200/8731 loss=0.51823
+clinvar epoch 5/20 batch 7300/8731 loss=0.31209
+clinvar epoch 5/20 batch 7400/8731 loss=0.06912
+clinvar epoch 5/20 batch 7500/8731 loss=1.52532
+clinvar epoch 5/20 batch 7600/8731 loss=0.96977
+clinvar epoch 5/20 batch 7700/8731 loss=0.01551
+clinvar epoch 5/20 batch 7800/8731 loss=0.01010
+clinvar epoch 5/20 batch 7900/8731 loss=1.61653
+clinvar epoch 5/20 batch 8000/8731 loss=0.26059
+clinvar epoch 5/20 batch 8100/8731 loss=0.27144
+clinvar epoch 5/20 batch 8200/8731 loss=0.09045
+clinvar epoch 5/20 batch 8300/8731 loss=0.21315
+clinvar epoch 5/20 batch 8400/8731 loss=0.00414
+clinvar epoch 5/20 batch 8500/8731 loss=2.17896
+clinvar epoch 5/20 batch 8600/8731 loss=0.20646
+clinvar epoch 5/20 batch 8700/8731 loss=0.02637
+clinvar: {'epoch': 5, 'train_loss': 0.47096715876660133, 'val_loss': 1.1123765825020475, 'val_auroc': 0.7487446676735646, 'val_auprc': 0.7816435071250847}
+clinvar epoch 6/20 batch 0/8731 loss=0.00221
+clinvar epoch 6/20 batch 100/8731 loss=1.02073
+clinvar epoch 6/20 batch 200/8731 loss=0.10438
+clinvar epoch 6/20 batch 300/8731 loss=0.00225
+clinvar epoch 6/20 batch 400/8731 loss=0.26548
+clinvar epoch 6/20 batch 500/8731 loss=0.00506
+clinvar epoch 6/20 batch 600/8731 loss=0.00774
+clinvar epoch 6/20 batch 700/8731 loss=0.00313
+clinvar epoch 6/20 batch 800/8731 loss=0.00055
+clinvar epoch 6/20 batch 900/8731 loss=0.54860
+clinvar epoch 6/20 batch 1000/8731 loss=0.02260
+clinvar epoch 6/20 batch 1100/8731 loss=0.37023
+clinvar epoch 6/20 batch 1200/8731 loss=0.05367
+clinvar epoch 6/20 batch 1300/8731 loss=0.65091
+clinvar epoch 6/20 batch 1400/8731 loss=0.00089
+clinvar epoch 6/20 batch 1500/8731 loss=0.18314
+clinvar epoch 6/20 batch 1600/8731 loss=0.29120
+clinvar epoch 6/20 batch 1700/8731 loss=0.01253
+clinvar epoch 6/20 batch 1800/8731 loss=0.05130
+clinvar epoch 6/20 batch 1900/8731 loss=0.03995
+clinvar epoch 6/20 batch 2000/8731 loss=0.00452
+clinvar epoch 6/20 batch 2100/8731 loss=0.00820
+clinvar epoch 6/20 batch 2200/8731 loss=0.03806
+clinvar epoch 6/20 batch 2300/8731 loss=1.19809
+clinvar epoch 6/20 batch 2400/8731 loss=1.94739
+clinvar epoch 6/20 batch 2500/8731 loss=0.01462
+clinvar epoch 6/20 batch 2600/8731 loss=0.53173
+clinvar epoch 6/20 batch 2700/8731 loss=1.06310
+clinvar epoch 6/20 batch 2800/8731 loss=1.40096
+clinvar epoch 6/20 batch 2900/8731 loss=0.03488
+clinvar epoch 6/20 batch 3000/8731 loss=0.08522
+clinvar epoch 6/20 batch 3100/8731 loss=0.00262
+clinvar epoch 6/20 batch 3200/8731 loss=0.04738
+clinvar epoch 6/20 batch 3300/8731 loss=0.16873
+clinvar epoch 6/20 batch 3400/8731 loss=0.00419
+clinvar epoch 6/20 batch 3500/8731 loss=2.11640
+clinvar epoch 6/20 batch 3600/8731 loss=0.44405
+clinvar epoch 6/20 batch 3700/8731 loss=0.00865
+clinvar epoch 6/20 batch 3800/8731 loss=0.23821
+clinvar epoch 6/20 batch 3900/8731 loss=0.67464
+clinvar epoch 6/20 batch 4000/8731 loss=1.64359
+clinvar epoch 6/20 batch 4100/8731 loss=0.76602
+clinvar epoch 6/20 batch 4200/8731 loss=0.45585
+clinvar epoch 6/20 batch 4300/8731 loss=0.02188
+clinvar epoch 6/20 batch 4400/8731 loss=0.28861
+clinvar epoch 6/20 batch 4500/8731 loss=0.52195
+clinvar epoch 6/20 batch 4600/8731 loss=0.00041
+clinvar epoch 6/20 batch 4700/8731 loss=0.04160
+clinvar epoch 6/20 batch 4800/8731 loss=0.01506
+clinvar epoch 6/20 batch 4900/8731 loss=0.00981
+clinvar epoch 6/20 batch 5000/8731 loss=0.01711
+clinvar epoch 6/20 batch 5100/8731 loss=1.22157
+clinvar epoch 6/20 batch 5200/8731 loss=0.95404
+clinvar epoch 6/20 batch 5300/8731 loss=0.33305
+clinvar epoch 6/20 batch 5400/8731 loss=0.00275
+clinvar epoch 6/20 batch 5500/8731 loss=0.60166
+clinvar epoch 6/20 batch 5600/8731 loss=0.01615
+clinvar epoch 6/20 batch 5700/8731 loss=0.10912
+clinvar epoch 6/20 batch 5800/8731 loss=0.00285
+clinvar epoch 6/20 batch 5900/8731 loss=0.74033
+clinvar epoch 6/20 batch 6000/8731 loss=2.24664
+clinvar epoch 6/20 batch 6100/8731 loss=0.32229
+clinvar epoch 6/20 batch 6200/8731 loss=0.39909
+clinvar epoch 6/20 batch 6300/8731 loss=1.51205
+clinvar epoch 6/20 batch 6400/8731 loss=0.00833
+clinvar epoch 6/20 batch 6500/8731 loss=0.54665
+clinvar epoch 6/20 batch 6600/8731 loss=0.60292
+clinvar epoch 6/20 batch 6700/8731 loss=0.01984
+clinvar epoch 6/20 batch 6800/8731 loss=1.69737
+clinvar epoch 6/20 batch 6900/8731 loss=0.12041
+clinvar epoch 6/20 batch 7000/8731 loss=0.00393
+clinvar epoch 6/20 batch 7100/8731 loss=0.01223
+clinvar epoch 6/20 batch 7200/8731 loss=0.06508
+clinvar epoch 6/20 batch 7300/8731 loss=0.08827
+clinvar epoch 6/20 batch 7400/8731 loss=1.14895
+clinvar epoch 6/20 batch 7500/8731 loss=0.11086
+clinvar epoch 6/20 batch 7600/8731 loss=0.07336
+clinvar epoch 6/20 batch 7700/8731 loss=0.11445
+clinvar epoch 6/20 batch 7800/8731 loss=0.29909
+clinvar epoch 6/20 batch 7900/8731 loss=0.04360
+clinvar epoch 6/20 batch 8000/8731 loss=0.00316
+clinvar epoch 6/20 batch 8100/8731 loss=0.28593
+clinvar epoch 6/20 batch 8200/8731 loss=0.00847
+clinvar epoch 6/20 batch 8300/8731 loss=0.25360
+clinvar epoch 6/20 batch 8400/8731 loss=0.18060
+clinvar epoch 6/20 batch 8500/8731 loss=1.12069
+clinvar epoch 6/20 batch 8600/8731 loss=0.50203
+clinvar epoch 6/20 batch 8700/8731 loss=0.60368
+clinvar: {'epoch': 6, 'train_loss': 0.44092591800595415, 'val_loss': 1.2009795332363513, 'val_auroc': 0.722003039551292, 'val_auprc': 0.7573369952868947}
+Saved ClinVar confusion matrix: /cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/kmeans_glrb_4040907/clinvar_confusion_matrix.png
+Saved ClinVar AUROC curve: /cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/kmeans_glrb_4040907/clinvar_auroc_roc_curve.png
+Saved ClinVar AUPRC curve: /cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/kmeans_glrb_4040907/clinvar_auprc_precision_recall_curve.png
+{
+  "masked_nucleotide": {
+    "accuracy": 0.48088736328711784,
+    "macro_f1": 0.4817645665788774
+  },
+  "clinvar": {
+    "val": {
+      "random_forest": {
+        "roc_auc": 0.7577017091141163,
+        "auroc": 0.7577017091141163,
+        "auprc": 0.7905055920508147,
+        "accuracy": 0.6760032318879612,
+        "f1": 0.6849960722702279
+      },
+      "neural_head": {
+        "roc_auc": 0.7429649237666629,
+        "auroc": 0.7429649237666629,
+        "auprc": 0.7628826892394418,
+        "accuracy": 0.6883921357392944,
+        "f1": 0.7185599610800292
+      }
+    },
+    "test": {
+      "random_forest": {
+        "roc_auc": 0.7471560926406959,
+        "auroc": 0.7471560926406959,
+        "auprc": 0.7008264349019746,
+        "accuracy": 0.6846758349705304,
+        "f1": 0.6306098964326813
+      },
+      "neural_head": {
+        "roc_auc": 0.7577859387717747,
+        "auroc": 0.7577859387717747,
+        "auprc": 0.7034979194334644,
+        "accuracy": 0.7102161100196464,
+        "f1": 0.6949327817993796
+      }
+    }
+  },
+  "args": {
+    "dataset_dir": "/cta/users/rad.jar83/datasets/datasets_by_task/variant_effect_prediction/glrb/variant_effect_pathogenic_clinvar",
+    "tokens_dir": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/Kmeans",
+    "token_mode": "kmeans",
+    "checkpoint_dir": "/cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/kmeans_glrb_4040907",
+    "clusters": 256,
+    "mlm_epochs": 20,
+    "epochs": 20,
+    "mlm_lr": 0.0006,
+    "lr": 5e-05,
+    "mask_rate": 0.15,
+    "val_frac": 0.1,
+    "batch_size": 4,
+    "d_model": 256,
+    "n_layer": 4,
+    "d_inner": 1024,
+    "patience": 5,
+    "seed": 42,
+    "device": "cuda",
+    "n_estimators": 100,
+    "num_workers": 0,
+    "prepare_only": false
+  },
+  "rf_config": {
+    "n_estimators": 100,
+    "max_features": "sqrt",
+    "max_depth": null,
+    "min_samples_split": 5,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced"
+  },
+  "model_config": {
+    "length": 2048,
+    "clusters": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "d_inner": 1024,
+    "token_mode": "kmeans"
+  },
+  "splits": {
+    "train": 34921,
+    "val": 3713,
+    "test": 1018
+  },
+  "annotation_coverage": {
+    "train": 1.0,
+    "val": 1.0,
+    "test": 1.0
+  },
+  "dropped_train_test_overlap": 0,
+  "evaluation_protocol": "Fixed 15% fully masked reference tokens; no original cluster/base at scored positions"
+}
