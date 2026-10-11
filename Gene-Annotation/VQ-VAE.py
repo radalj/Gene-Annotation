@@ -88,8 +88,12 @@ def get_numerical_columns(df):
 class TrainingHistory:
     """Track and visualize training history for VQ-VAE."""
     
-    def __init__(self, save_dir="training_history_vqvae"):
-        self.save_dir = Path(save_dir)
+    def __init__(self, save_dir=None):
+        repo_root = Path(__file__).resolve().parent
+        save_dir = Path(save_dir) if save_dir is not None else Path("training_history") / "VQVAE"
+        if not save_dir.is_absolute():
+            save_dir = repo_root / save_dir
+        self.save_dir = save_dir
         self.save_dir.mkdir(parents=True, exist_ok=True)
         
         # History tracking
@@ -711,7 +715,7 @@ def train_vqvae_chunked(
     )
     
     # History tracking
-    history = TrainingHistory(history_save_dir or "training_history_vqvae")
+    history = TrainingHistory(history_save_dir)
     history.num_embeddings = num_embeddings
     
     chunk_count = 0
@@ -866,7 +870,8 @@ def tune_vqvae_hyperparameters_chunked(train_chunks, val_chunks, search_space=No
                 device=device,
                 eval_frequency=10,
                 nucleotide_type=nucleotide_type,
-                history_save_dir=f"training_history_vqvae/tuning_{nucleotide_type or 'all'}_{trial_index}",
+                history_save_dir=(Path(__file__).resolve().parent / "training_history" / "VQVAE"
+                                  / f"tuning_{nucleotide_type or 'all'}_{trial_index}"),
             )
             
             # Evaluate on validation chunks (only need numerical for loss)
@@ -1745,7 +1750,7 @@ def train_vqvae_all_nucleotides_chunked(input_path, train_chunks, args):
                     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
                         optimizer, mode='min', factor=0.5, patience=5, min_lr=1e-6
                     )
-                    history_dir = Path(__file__).resolve().parent / 'training_history_vqvae' / base
+                    history_dir = Path(__file__).resolve().parent / 'training_history' / 'VQVAE' / base
                     history = TrainingHistory(history_dir)
                     history.num_embeddings = args.num_embeddings
                     train_states[base] = {
@@ -1957,7 +1962,7 @@ def train_vqvae_for_nucleotide(input_path, nucleotide_type, train_chunks, val_ch
             hidden_dim=hidden_dim,
             commitment_cost=commitment_cost,
         ).to(device)
-        history_dir = Path(__file__).resolve().parent / 'training_history_vqvae' / nucleotide_type
+        history_dir = Path(__file__).resolve().parent / 'training_history' / 'VQVAE' / nucleotide_type
         try:
             model, history = train_vqvae_chunked(
                 model, train_chunks, num_embeddings=num_embeddings,
