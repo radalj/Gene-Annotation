@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=hyena_vqvae_glrb
+#SBATCH --job-name=hyena_glrb
 #SBATCH --account=cuda
-#SBATCH --output=hyena_vqvae_glrb_%j.out
-#SBATCH --error=hyena_vqvae_glrb_%j.err
+#SBATCH --output=hyena_glrb_%j.out
+#SBATCH --error=hyena_glrb_%j.err
 #SBATCH --time=72:00:00
 #SBATCH --mem=125G
 #SBATCH --partition=cuda
 #SBATCH --qos=cuda
 #SBATCH --gres=gpu:1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=1
 
 # Genome-wide nucleotide pretraining followed by ClinVar fine-tuning.
 # Use sbatch --array=0-2 to run base_only, vqvae and kmeans with common settings.
@@ -40,17 +40,31 @@ if [[ -z "${TOKEN_MODE:-}" && -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
     esac
 fi
 TOKEN_MODE="${TOKEN_MODE:-vqvae}"
-GENOME_PATH="${GENOME_PATH:-$HOME/Gene-Annotation/Gene-Annotation/reconstructed_genome_from_tokens}"
+GENOME_PATH="${GENOME_PATH:-$HOME/datasets/reference/hg38.fa}"
+PRETRAIN_LENGTH="${PRETRAIN_LENGTH:-32768}"
 case "$TOKEN_MODE" in
     vqvae) DEFAULT_TOKENS_DIR="$HOME/Gene-Annotation/Gene-Annotation/tokens/VQVAE" ;;
     kmeans) DEFAULT_TOKENS_DIR="$HOME/Gene-Annotation/Gene-Annotation/tokens/Kmeans" ;;
     base_only) DEFAULT_TOKENS_DIR="" ;;
     *) echo "TOKEN_MODE must be vqvae, kmeans, or base_only" >&2; exit 1 ;;
 esac
+# Slurm reads #SBATCH lines before shell variables are set. Write the actual
+# training output to mode-specific files after the array task selects its mode.
+LOG_DIR="${SLURM_SUBMIT_DIR:-$SCRIPT_DIR}"
+RUN_ID="${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}"
+if [[ -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
+    RUN_ID="${RUN_ID}_${SLURM_ARRAY_TASK_ID}"
+fi
+LOG_STEM="$LOG_DIR/hyena_${TOKEN_MODE}_glrb_${RUN_ID}"
+exec > >(tee "$LOG_STEM.out") 2> >(tee "$LOG_STEM.err" >&2)
+if [[ -n "${SLURM_JOB_ID:-}" ]] && command -v scontrol >/dev/null 2>&1; then
+    scontrol update "JobId=$SLURM_JOB_ID" "JobName=hyena_${TOKEN_MODE}_glrb" >/dev/null 2>&1 || true
+fi
+printf 'Mode-specific logs: %s.out and %s.err\n' "$LOG_STEM" "$LOG_STEM"
 TOKENS_DIR="${TOKENS_DIR:-$DEFAULT_TOKENS_DIR}"
 CHECKPOINT_DIR="${CHECKPOINT_DIR:-$HYENA_DIR/rf_tokenized_checkpoints/${TOKEN_MODE}_glrb_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}}"
 if [[ -n "${GENOME_CACHE_ROOT:-}" ]]; then
-    GENOME_CACHE="$GENOME_CACHE_ROOT/$TOKEN_MODE"
+    GENOME_CACHE="$GENOME_CACHE_ROOT/$TOKEN_MODE/length_${PRETRAIN_LENGTH}"
 else
     GENOME_CACHE="${GENOME_CACHE:-$CHECKPOINT_DIR/genome_data}"
 fi
@@ -88,22 +102,63 @@ PYTHON="${HYENA_PYTHON:-$VQVAE_VENV/bin/python}"
 [[ -x "$PYTHON" ]] || { echo "Python executable not found: $PYTHON" >&2; exit 1; }
 export PIP_REQUIRE_VIRTUALENV=true
 
-# Reuse the CUDA-enabled PyTorch build used by VQ-VAE token generation.
-# CUDA 11.8 wheels run on the cluster's CUDA 12.8 module and support V100.
-if ! "$PYTHON" - <<'PYTORCH'
-import torch
-if torch.version.cuda is None:
-    raise SystemExit("PyTorch is CPU-only")
-if torch.cuda.is_available() and torch.cuda.get_device_capability() == (7, 0):
-    if "sm_70" not in torch.cuda.get_arch_list():
-        raise SystemExit("PyTorch wheel does not support the allocated V100")
+# Ensure that the installed PyTorch wheel supports the ALLOCATED GPU.
+# In particular, NVIDIA Blackwell (sm_120) needs a CUDA 12.8-enabled wheel.
+# Simply detecting the GPU or calling torch.cuda.synchronize() is not enough.
+check_torch_gpu() {
+    "$PYTHON" - <<'PYTORCH'
+import sys
+try:
+    import torch
+    import torchvision
+    from torchvision.ops import StochasticDepth
+
+    print(f"Python: {sys.executable}")
+    print(f"PyTorch: {torch.__version__}; torchvision: {torchvision.__version__}")
+    print(f"PyTorch CUDA build: {torch.version.cuda}")
+    if torch.version.cuda is None or not torch.cuda.is_available():
+        raise RuntimeError("No CUDA-enabled PyTorch / CUDA GPU is available")
+
+    major, minor = torch.cuda.get_device_capability(0)
+    gpu_arch = f"sm_{major}{minor}"
+    wheel_arches = torch.cuda.get_arch_list()
+    print(f"Allocated GPU: {torch.cuda.get_device_name(0)} ({gpu_arch})")
+    print(f"Wheel architectures: {wheel_arches}")
+    if gpu_arch not in wheel_arches:
+        raise RuntimeError(f"PyTorch does not contain CUDA kernels for {gpu_arch}")
+
+    # Exercise real GPU kernels, including the operations used in genome_pretraining.py.
+    x = torch.arange(1000, device="cuda", dtype=torch.long)
+    z = ((x - 3) // 9).masked_fill(x < 3, -100)
+    assert z[0].item() == -100
+    a = torch.randn(64, 64, device="cuda", requires_grad=True)
+    (a @ a).square().mean().backward()
+    torch.cuda.synchronize()
+    print("PyTorch/torchvision GPU test PASSED")
+except Exception as exc:
+    print(f"PyTorch/torchvision GPU test FAILED: {exc}", file=sys.stderr)
+    sys.exit(1)
 PYTORCH
-then
-    echo "Installing VQ-VAE-compatible CUDA PyTorch and torchvision."
-    "$PYTHON" -m pip install --upgrade pip
-    "$PYTHON" -m pip install --upgrade \
-        "torch==2.7.1" "torchvision==0.22.1" \
-        --index-url https://download.pytorch.org/whl/cu118
+}
+
+if check_torch_gpu; then
+    echo "Compatible PyTorch and torchvision already installed; skipping installation."
+else
+    # PyTorch 2.7.1 + torchvision 0.22.1 have matching official cu128 wheels.
+    # If compute nodes cannot reach the wheel server, install these packages
+    # into $VQVAE_VENV on the LOGIN node and then resubmit.
+    echo "Installing PyTorch 2.7.1 and torchvision 0.22.1 (CUDA 12.8)..."
+    if ! "$PYTHON" -m pip install --force-reinstall \
+        'torch==2.7.1' 'torchvision==0.22.1' \
+        --index-url https://download.pytorch.org/whl/cu128; then
+        echo "ERROR: CUDA 12.8 PyTorch installation failed." >&2
+        echo "If compute nodes have no internet access, install in $VQVAE_VENV from a login node, then resubmit." >&2
+        exit 1
+    fi
+    if ! check_torch_gpu; then
+        echo "ERROR: PyTorch installation completed, but CUDA kernels still cannot execute on this GPU." >&2
+        exit 1
+    fi
 fi
 
 HYENA_REQUIREMENTS=(
@@ -130,20 +185,14 @@ PYDEPS
 if ! check_training_dependencies; then
     echo "Installing missing or incompatible HyenaDNA training dependencies."
     "$PYTHON" -m pip install "${HYENA_REQUIREMENTS[@]}"
-    # torchvision must match the VQ-VAE PyTorch CUDA wheel.
-    "$PYTHON" -m pip install "torchvision==0.22.1" \
-        --index-url https://download.pytorch.org/whl/cu118
+    # Do not reinstall a CUDA 11.8 torchvision wheel here: doing so could
+    # silently pull torch back to an incompatible CUDA build on Blackwell.
     check_training_dependencies
 fi
 
-"$PYTHON" - <<'PYGPU'
-import sys, torch
-print(f"Python: {sys.executable}; torch {torch.__version__}; CUDA build {torch.version.cuda}")
-if not torch.cuda.is_available():
-    raise SystemExit("CUDA is unavailable; check the Slurm GPU allocation and NVIDIA driver")
-torch.cuda.synchronize()
-print(f"GPU check passed: {torch.cuda.get_device_name(0)}")
-PYGPU
+# Dependency installation should not have changed the PyTorch CUDA build.
+check_torch_gpu || { echo "ERROR: CUDA compatibility was lost after installing dependencies." >&2; exit 1; }
+
 
 printf 'Genome: %s\nClinVar: %s\nToken mode: %s\nAnnotation tokens: %s\nOutput: %s\n' \
     "$GENOME_PATH" "$DATASET_DIR" "$TOKEN_MODE" "$TOKENS_DIR" "$CHECKPOINT_DIR"
@@ -162,9 +211,10 @@ mkdir -p "$CHECKPOINT_DIR"
     --batch_size "${BATCH_SIZE:-4}" \
     --pretrain_epochs "${PRETRAIN_EPOCHS:-1}" \
     --pretrain_steps "${PRETRAIN_STEPS:-0}" \
-    --pretrain_length "${PRETRAIN_LENGTH:-2048}" \
+    --pretrain_length "$PRETRAIN_LENGTH" \
+    --pretrain_batch_size "${PRETRAIN_BATCH_SIZE:-1}" \
     --pretrain_lr "${PRETRAIN_LR:-0.0006}" \
-    --grad_accum_steps "${GRAD_ACCUM_STEPS:-16}" \
+    --grad_accum_steps "${GRAD_ACCUM_STEPS:-64}" \
     --pretrain_eval_every "${PRETRAIN_EVAL_EVERY:-1000}" \
     --pretrain_eval_windows "${PRETRAIN_EVAL_WINDOWS:-2048}" \
     --weight_decay "${WEIGHT_DECAY:-0.1}" \

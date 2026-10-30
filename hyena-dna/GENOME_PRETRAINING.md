@@ -79,9 +79,9 @@ at every annotated position instead.
 | --- | --- |
 | Model | 4 layers, width 256, MLP width 1024 |
 | Seed | 42 |
-| Genome context | 2048 input bases, one following target base |
+| Genome context | 32768 input bases, one following target base (Small model maximum) |
 | Genome budget | 1 complete shuffled pass over eligible training windows |
-| Genome microbatch / accumulation | 4 / 16 (effective batch 64) |
+| Genome microbatch / accumulation | 1 / 64 (effective batch 64) |
 | Genome LR | 6e-4 |
 | ClinVar batch / maximum epochs / LR | 4 / 20 / 5e-5 |
 | Optimizer | AdamW, betas 0.9 and 0.999 |
@@ -90,8 +90,8 @@ at every annotated position instead.
 | Embedding / residual dropout | 0.1 / 0 |
 | ClinVar selection / patience | Validation AUPRC / 5 epochs |
 
-Set `PRETRAIN_EPOCHS`, `PRETRAIN_LENGTH`, `PRETRAIN_LR`, `GRAD_ACCUM_STEPS`,
-`BATCH_SIZE`, `EPOCHS`, `FINETUNE_LR`, and `SEED` before submitting the array
+Set `PRETRAIN_EPOCHS`, `PRETRAIN_LENGTH`, `PRETRAIN_BATCH_SIZE`, `PRETRAIN_LR`,
+`GRAD_ACCUM_STEPS`, `BATCH_SIZE`, `EPOCHS`, `FINETUNE_LR`, and `SEED` before submitting the array
 to change settings equally. `PRETRAIN_STEPS=0` uses complete epochs; a positive
 value caps optimizer updates and can stop before all genome windows are seen.
 One epoch is a default budget, not a claim of convergence. Inspect

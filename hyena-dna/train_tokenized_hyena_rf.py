@@ -348,11 +348,15 @@ def main():
                     help='Use VQ-VAE, K-means, or base-only tokens for a matched ablation')
     ap.add_argument('--checkpoint_dir', required=True)
     ap.add_argument('--clusters', type=int, default=256)
-    ap.add_argument('--pretrain_epochs', type=int, default=1, help='Complete shuffled passes over eligible genome windows')
+    ap.add_argument('--pretrain_epochs', type=int, default=3, help='Complete shuffled passes over eligible genome windows')
     ap.add_argument('--pretrain_steps', type=int, default=0, help='Optional optimizer-step cap; 0 runs complete epochs')
-    ap.add_argument('--pretrain_length', type=int, default=2048)
+    ap.add_argument('--pretrain_length', type=int, default=32768,
+                    help='Genome context in bases (up to the Small model limit of 32768)')
+    ap.add_argument('--pretrain_batch_size', type=int, default=1,
+                    help='Genome microbatch; keep small for long contexts')
     ap.add_argument('--pretrain_lr', type=float, default=6e-4)
-    ap.add_argument('--grad_accum_steps', type=int, default=16, help='Pretraining accumulation; batch 4 gives effective batch 64')
+    ap.add_argument('--grad_accum_steps', type=int, default=64,
+                    help='Genome accumulation; batch 1 gives effective batch 64')
     ap.add_argument('--pretrain_eval_every', type=int, default=1000, help='Genome validation interval in optimizer steps')
     ap.add_argument('--pretrain_eval_windows', type=int, default=2048, help='Fixed validation/test window cap; 0 evaluates all')
     ap.add_argument('--genome_block_size', type=int, default=1048576)
@@ -363,7 +367,7 @@ def main():
     ap.add_argument('--warmup_fraction', type=float, default=.1)
     ap.add_argument('--grad_clip', type=float, default=1.)
     ap.add_argument('--epochs', type=int, default=20)
-    ap.add_argument('--lr', type=float, default=5e-5)
+    ap.add_argument('--lr', type=float, default=1e-5)
     ap.add_argument('--val_frac', type=float, default=.1)
     ap.add_argument('--batch_size', type=int, default=4)
     ap.add_argument('--d_model', type=int, default=256, help='Small width')
@@ -381,7 +385,8 @@ def main():
             and args.genome_val_frac + args.genome_test_frac < 1 and 0 <= args.max_unknown_fraction < 1
             and 0 < args.warmup_fraction < 1 and args.weight_decay >= 0):
         ap.error('Invalid validation/test fractions, unknown fraction, warmup fraction, or weight decay')
-    if min(args.clusters, args.pretrain_epochs, args.epochs, args.batch_size, args.patience, args.n_estimators,
+    if min(args.clusters, args.pretrain_epochs, args.epochs, args.batch_size, args.pretrain_batch_size,
+           args.patience, args.n_estimators,
            args.pretrain_lr, args.lr, args.d_model, args.n_layer, args.d_inner, args.pretrain_length,
            args.grad_accum_steps, args.pretrain_eval_every, args.grad_clip) <= 0 or args.clusters > 16000:
         ap.error('Training parameters must be positive; clusters must fit uint16 vocabulary')

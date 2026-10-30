@@ -94,10 +94,11 @@ def evaluate_next_token(model, loader, device):
 
 
 def evaluation_loader(dataset, args, offset):
+    batch_size = getattr(args, 'pretrain_batch_size', args.batch_size)
     if args.pretrain_eval_windows and len(dataset) > args.pretrain_eval_windows:
         indices = np.random.default_rng(args.seed + offset).choice(len(dataset), args.pretrain_eval_windows, replace=False)
         dataset = Subset(dataset, np.sort(indices).tolist())
-    return DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
+    return DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=args.num_workers,
                       generator=torch.Generator().manual_seed(args.seed + offset))
 
 
@@ -105,7 +106,8 @@ def pretrain_genome(model, directory, manifest, args, output):
     output = Path(output)
     datasets = {split: GenomeWindows(directory, manifest, split) for split in ('train', 'val', 'test')}
     val_loader = evaluation_loader(datasets['val'], args, 100000)
-    batches = math.ceil(len(datasets['train']) / args.batch_size)
+    batch_size = getattr(args, 'pretrain_batch_size', args.batch_size)
+    batches = math.ceil(len(datasets['train']) / batch_size)
     total_steps = math.ceil(batches / args.grad_accum_steps) * args.pretrain_epochs
     if args.pretrain_steps:
         total_steps = min(total_steps, args.pretrain_steps)
@@ -134,10 +136,11 @@ def pretrain_genome(model, directory, manifest, args, output):
         model.train()
 
     print(f'Genome pretraining: {len(datasets["train"]):,} windows; {total_steps:,} optimizer steps; '
-          f'effective batch {args.batch_size * args.grad_accum_steps}', flush=True)
+          f'microbatch {batch_size}; effective batch {batch_size * args.grad_accum_steps}; '
+          f'context {args.pretrain_length:,} bases', flush=True)
     optimizer.zero_grad(set_to_none=True)
     for epoch in range(args.pretrain_epochs):
-        loader = DataLoader(datasets['train'], batch_size=args.batch_size, shuffle=True,
+        loader = DataLoader(datasets['train'], batch_size=batch_size, shuffle=True,
                             num_workers=args.num_workers,
                             generator=torch.Generator().manual_seed(args.seed + epoch))
         model.train()

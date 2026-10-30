@@ -77,8 +77,12 @@ def read_windows(dataset_dir):
         raise ValueError('Expected a saved train/test DatasetDict')
     frames = {}
     columns = ['ref_forward_sequence', 'alt_forward_sequence', 'chromosome', 'position', 'label']
-    for name in ('train', 'test'):
+    for name in ('train', 'val', 'test'):
+        if name not in saved:
+            continue
         frame = saved[name].select_columns(columns).to_pandas()
+        if frame.empty:
+            raise ValueError(f'{name}: split is empty')
         frame['source_row'] = np.arange(len(frame))
         frame['chromosome'] = frame.chromosome.map(chrom_name)
         pos = pd.to_numeric(frame.position, errors='raise')
@@ -106,6 +110,22 @@ def read_windows(dataset_dir):
 
 def split_windows(frames, val_frac, seed):
     """Preserve benchmark test membership; prevent nucleotide overlap leakage."""
+    if 'val' in frames:
+        # Prepared ClinVar releases assign whole genomic blocks to all three
+        # splits. Check the actual intervals before trusting that assignment.
+        for left_name, right_name in (('train', 'val'), ('train', 'test'), ('val', 'test')):
+            for chrom in set(frames[left_name].chromosome) & set(frames[right_name].chromosome):
+                left = frames[left_name].loc[frames[left_name].chromosome == chrom]
+                right = frames[right_name].loc[frames[right_name].chromosome == chrom]
+                right = right.sort_values('start')
+                starts = right.start.to_numpy(dtype=np.int64)
+                ends = np.maximum.accumulate(right.end.to_numpy(dtype=np.int64))
+                indexes = np.searchsorted(starts, left.end.to_numpy(dtype=np.int64), side='left') - 1
+                valid = indexes >= 0
+                if np.any(ends[indexes[valid]] > left.start.to_numpy(dtype=np.int64)[valid]):
+                    raise ValueError(f'Overlapping chr{chrom} windows in {left_name} and {right_name}')
+        print('Using supplied train/val/test splits; verified no cross-split window overlap.', flush=True)
+        return frames, 0
     train, test = frames['train'].copy(), frames['test'].copy()
     test_regions = {chrom: Regions(list(zip(group.start, group.end)))
                     for chrom, group in test.groupby('chromosome')}
