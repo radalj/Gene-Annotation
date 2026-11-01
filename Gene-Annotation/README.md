@@ -1,4 +1,4 @@
-# Gene Annotation: CADD PCA and token pipeline
+# Gene Annotation: CADD features and token pipeline
 
 This guide describes the **current CADD Parquet workflow**. The project also contains older TSV, cleaned-data, and genome-reconstruction scripts; those are listed near the end and are not prerequisites for this workflow.
 
@@ -29,7 +29,67 @@ The input to this repository's current workflow is an **already prepared** direc
 - `Ref` must be present for the four nucleotide-specific models and token generators. It may contain A/C/G/T letters or the encoded values `0=A`, `1=C`, `2=G`, `3=T`. Other categorical columns may be absent; their evaluation is skipped when unavailable.
 - PCA output chunks contain `PC1`, `PC2`, ... plus retained metadata and available categorical columns. Training and token generation must use the **same** PCA dataset and feature order.
 
-## Run the current workflow
+`config.py` has task-specific feature lists. `CLINVAR_NUMERICAL_COLS` and
+`CLINVAR_CATEGORICAL_COLS` preserve the existing pathogenicity workflow;
+`CLINVAR_CADD_COLUMN_REFERENCE` is a historical reference, not the complete
+Parquet schema. `SCREEN_NUMERICAL_COLS` contains 15 conservation and background
+selection features present in the three CADD Parquet headers supplied for
+the SCREEN cCRE class task. It excludes CADD chromatin, accessibility, TF
+binding, TSS-distance, and composite score fields that could reveal SCREEN
+classes. SCREEN readers request the 15 configured columns plus `Ref` directly
+from each Parquet file, and fail if any required column is absent. Other numeric
+columns are never auto-selected for SCREEN.
+
+`GC` and `CpG` are excluded because their centered windows include future bases
+during causal language model pretraining. The remaining annotations still need
+review against the prediction target and annotation-token placement.
+
+### SCREEN workflow without PCA
+
+SCREEN training uses the original `$HOME/datasets/cadd/*.parquet` files and all
+15 selected features, without PCA. Both trainers standardize using statistics
+fitted only on their training chunks. VQ-VAE saves its scaler in each checkpoint;
+the predictor restores it for inference. K-means saves and restores its per-base
+scalers. Scaling retains all 15 feature names and dimensions.
+
+After syncing the updated code to the cluster, submit directly from `scripts/`:
+
+```bash
+cd "$HOME/Gene-Annotation/Gene-Annotation/scripts"
+export FEATURE_PROFILE=screen
+sbatch kmeans_runner.sh
+sbatch vq_vae_runner.sh
+```
+
+After the corresponding training job succeeds and all four codebooks exist:
+
+```bash
+export FEATURE_PROFILE=screen
+sbatch generate_tokens_kmeans.sh
+sbatch generate_tokens_vqvae.sh
+```
+
+There is no `data_compressor.sh` step for SCREEN. Use `CADD_DATA_DIR` to override
+the source directory for all four jobs. SCREEN codebooks are saved under
+`models/Kmeans/screen/` and `models/VQVAE/screen/`; token outputs are under
+`tokens/Kmeans/screen/` and `tokens/VQVAE/screen/`. Token generation checks the
+saved profile and feature order against `config.py`; changing the list requires
+retraining codebooks. `CADD_MODEL_PREFIX` overrides the input-directory basename
+used to find saved model filenames when inference uses a different directory.
+Training histories, evaluation metrics, and plots also use `screen/` subfolders.
+Keep any custom `KMEANS_MODEL_DIR`, `VQVAE_MODEL_DIR`, `KMEANS_TOKEN_DIR`, and
+`VQVAE_TOKEN_DIR` overrides separate from existing ClinVar output directories.
+
+The default `FEATURE_PROFILE=clinvar` continues to use the existing PCA workflow
+described below. Direct Python training and prediction accept
+`--feature-profile screen`; this setting rejects `--pca`.
+
+The current codebook split shuffles Parquet chunks with seed 42, using 70% for
+training and 15% for validation. It does not enforce a chromosome split or align
+with downstream SCREEN splits. A held-out chromosome evaluation still requires
+matching those splits before fitting scalers and codebooks.
+
+## Run the ClinVar PCA workflow
 
 Submit from the `scripts` directory because the training launchers use paths relative to the SLURM submission directory. The VQ-VAE token launcher also supports submission from the repository root:
 
@@ -94,6 +154,8 @@ K-means and VQ-VAE produce separate token streams: the same pair in the two stre
 
 | Environment variable | Used by | Default |
 | --- | --- | --- |
+| `FEATURE_PROFILE` | Both training jobs and both token generators | `clinvar`; set `screen` for 15 features without PCA |
+| `CADD_DATA_DIR` | Both training jobs and both token generators | SCREEN: `$HOME/datasets/cadd`; ClinVar: `$HOME/datasets/cadd_pca` |
 | `CADD_PCA_DIR` | Both training jobs and both token generators | `$HOME/datasets/cadd_pca` |
 | `GENE_ANNOTATION_DIR` | Both token generators and K-means validation | K-means: `$HOME/Gene-Annotation/Gene-Annotation`; VQ-VAE: project resolved from submission directory |
 | `KMEANS_MODEL_DIR` | K-means token generation | `<project>/models/Kmeans` |
@@ -110,7 +172,7 @@ sbatch generate_tokens_kmeans.sh
 sbatch validate_tokens.sh
 ```
 
-`scripts/data_compressor.sh` has fixed input and output paths; edit that launcher or call `data_pca_runner.py` directly to change them. The Python programs expose more options with `--help`. In particular, `predict_minibatch_kmeans_chunks.py --model-prefix` selects models trained from a directory with a different basename. The K-means predictor selects the latest matching timestamped model for each base. The VQ-VAE launcher expects the four exact checkpoint filenames shown in the stage table; update it if the training parameters or input directory name change.
+`scripts/data_compressor.sh` uses `CADD_INPUT_DIR` and `CADD_PCA_OUTPUT_DIR` to override paths for the ClinVar PCA workflow. The Python programs expose more options with `--help`. `predict_minibatch_kmeans_chunks.py --model-prefix` selects models trained from a directory with a different basename. The K-means predictor selects the latest matching timestamped model for each base. Both token launchers derive model filenames from the input-directory basename, or `CADD_MODEL_PREFIX` when supplied.
 
 ## Other project files
 

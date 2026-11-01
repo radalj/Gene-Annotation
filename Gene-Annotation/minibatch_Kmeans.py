@@ -3,7 +3,7 @@ MiniBatch K-means Clustering - Optimized with Dynamic Batching
 Supports both single TSV file and chunked parquet data
 Memory-efficient: batches chunks until reaching target size
 Shows entropy-based progress tracking
-Uses config.NUMERICAL_COLS for training and config.CATEGORICAL_COLS for evaluation
+Uses config.CLINVAR_NUMERICAL_COLS for training and config.CLINVAR_CATEGORICAL_COLS for evaluation
 ALWAYS EXCLUDES positional columns (#Chrom, Pos, Ref, Alt) from training features.
 Supports PCA mode: uses PC1, PC2, ... columns as features.
 """
@@ -26,6 +26,7 @@ import evaluate
 import argparse
 import sys
 import config
+from feature_profiles import read_profile_parquet, screen_columns, profile_output_path
 import matplotlib
 matplotlib.use('Agg')  # Use non-interactive backend
 import matplotlib.pyplot as plt
@@ -49,6 +50,8 @@ EXCLUDED_COLS = {'#Chrom', 'Pos', 'Ref', 'Alt'}
 # GLOBAL FLAG: PCA mode (use PC1, PC2, ... as features)
 # ----------------------------------------------------------------------
 PCA_MODE = False
+FEATURE_PROFILE = 'clinvar'
+MODEL_OUTPUT_DIR = None
 ENCODED_REF_CODES = {0: 'A', 1: 'C', 2: 'G', 3: 'T'}
 
 
@@ -75,7 +78,7 @@ class TrainingHistory:
     
     def __init__(self, save_dir="training_history"):
         repo_root = Path(__file__).resolve().parent
-        save_dir = repo_root / save_dir / "kmeans"
+        save_dir = profile_output_path(repo_root / save_dir / "kmeans", FEATURE_PROFILE)
         self.save_dir = Path(save_dir)
         self.save_dir.mkdir(parents=True, exist_ok=True)
         
@@ -387,6 +390,8 @@ class MiniBatchKMeansClusterer:
         ALWAYS excludes columns in EXCLUDED_COLS.
         If PCA_MODE is True, uses PC columns as features.
         """
+        if FEATURE_PROFILE == 'screen':
+            numerical_cols = screen_columns(df.columns)
         if numerical_cols is None:
             if PCA_MODE:
                 # Use PC1, PC2, ... columns
@@ -603,6 +608,7 @@ class MiniBatchKMeansClusterer:
             save_path.parent.mkdir(parents=True, exist_ok=True)
 
             model_specification = dict(MODEL_SPECIFICATION)
+            model_specification['feature_profile'] = FEATURE_PROFILE
             model_specification['training_data'] = (
                 'CADD PCA parquet chunks' if PCA_MODE else 'configured input data'
             )
@@ -723,6 +729,8 @@ def get_numerical_columns(df):
     If PCA_MODE is True, return columns starting with 'PC' (PC1, PC2, ...).
     Otherwise, use the original logic: exclude EXCLUDED_COLS and non-numeric.
     """
+    if FEATURE_PROFILE == 'screen':
+        return screen_columns(df.columns)
     if PCA_MODE:
         # In PCA mode, use PC columns as numerical features
         pc_cols = [col for col in df.columns if col.startswith('PC')]
@@ -754,7 +762,7 @@ def read_chunk(filepath, include_categorical=True, nucleotide_type=None):
     Returns:
         tuple: (X_numerical, cat_data, numerical_cols, categorical_cols)
     """
-    df = pd.read_parquet(filepath)
+    df = read_profile_parquet(filepath, FEATURE_PROFILE)
     if nucleotide_type is not None:
         if 'Ref' not in df.columns:
             raise ValueError(f"{filepath} has no 'Ref' column for nucleotide-specific training")
@@ -763,13 +771,13 @@ def read_chunk(filepath, include_categorical=True, nucleotide_type=None):
     # Determine numerical columns (respecting PCA_MODE)
     numerical_cols = get_numerical_columns(df)
     
-    # If PCA_MODE is True, we ignore config.NUMERICAL_COLS; otherwise we might still use config.
+    # If PCA_MODE is True, we ignore config.CLINVAR_NUMERICAL_COLS; otherwise we might still use config.
     # But we already have numerical_cols from get_numerical_columns.
     # For non-PCA mode, we could additionally filter by config, but we already exclude excluded cols.
     
     # If no numerical columns found, try to use config as fallback (for non-PCA)
-    if not numerical_cols and not PCA_MODE and hasattr(config, 'NUMERICAL_COLS'):
-        numerical_cols = [col for col in config.NUMERICAL_COLS if col in df.columns]
+    if not numerical_cols and not PCA_MODE and hasattr(config, 'CLINVAR_NUMERICAL_COLS'):
+        numerical_cols = [col for col in config.CLINVAR_NUMERICAL_COLS if col in df.columns]
         numerical_cols = [col for col in numerical_cols if col not in EXCLUDED_COLS and not col.startswith('#')]
     
     # If still empty, auto-detect (already done in get_numerical_columns, but fallback)
@@ -782,13 +790,13 @@ def read_chunk(filepath, include_categorical=True, nucleotide_type=None):
     
     # Get categorical columns from config (if any)
     categorical_cols = []
-    if hasattr(config, 'CATEGORICAL_COLS'):
-        categorical_cols = [col for col in config.CATEGORICAL_COLS if col in df.columns]
+    if hasattr(config, 'CLINVAR_CATEGORICAL_COLS'):
+        categorical_cols = [col for col in config.CLINVAR_CATEGORICAL_COLS if col in df.columns]
         # Exclude excluded and metadata
         categorical_cols = [col for col in categorical_cols if col not in EXCLUDED_COLS and col not in ['#Chrom', 'Pos'] and not col.startswith('#')]
     
     # Auto-detect additional categorical columns (exclude forbidden ones and numerical ones)
-    if include_categorical:
+    if include_categorical and FEATURE_PROFILE != 'screen':
         for col in df.columns:
             if col in EXCLUDED_COLS or col in ['#Chrom', 'Pos'] or col.startswith('#'):
                 continue
@@ -941,7 +949,7 @@ def train_nucleotide_kmeans_chunked(train_chunks, num_clusters=32,
     for chunk_index, filepath in enumerate(train_chunks):
         if max_batches is not None and chunk_index >= max_batches:
             break
-        df = pd.read_parquet(filepath)
+        df = read_profile_parquet(filepath, FEATURE_PROFILE)
         if 'Ref' not in df.columns:
             raise ValueError(f"{filepath} has no 'Ref' column for nucleotide-specific training")
         cols = get_numerical_columns(df)
@@ -1002,7 +1010,7 @@ def train_nucleotide_kmeans_chunked(train_chunks, num_clusters=32,
     print("\nTraining the four models in one routed streaming pass...")
     training_chunks = train_chunks if max_batches is None else train_chunks[:max_batches]
     for chunk_index, filepath in enumerate(training_chunks, start=1):
-        df = pd.read_parquet(filepath)
+        df = read_profile_parquet(filepath, FEATURE_PROFILE)
         refs = normalize_reference_bases(df['Ref']).to_numpy()
         X = np.nan_to_num(
             df.loc[:, numerical_cols].to_numpy(), nan=0.0, posinf=0.0, neginf=0.0
@@ -1010,9 +1018,9 @@ def train_nucleotide_kmeans_chunked(train_chunks, num_clusters=32,
         for base, clusterer in models.items():
             rows = np.flatnonzero(refs == base)
             if len(rows):
-                scaled = clusterer.scaler.transform(X[rows])
-                pending[base].append(scaled)
-                pending_sizes[base] += len(scaled)
+                # fit() applies the frozen scaler once to these raw features.
+                pending[base].append(X[rows])
+                pending_sizes[base] += len(rows)
                 update_model(base)
         if chunk_index % 10 == 0 or chunk_index == len(training_chunks):
             print(f"  Routed {chunk_index}/{len(training_chunks)} chunks")
@@ -1165,8 +1173,8 @@ def tune_kmeans_hyperparameters_single(train_df, val_df, search_space=None, max_
     numerical_cols = []
     if PCA_MODE:
         numerical_cols = [col for col in train_df.columns if col.startswith('PC')]
-    elif hasattr(config, 'NUMERICAL_COLS'):
-        numerical_cols = [col for col in config.NUMERICAL_COLS if col in train_df.columns]
+    elif hasattr(config, 'CLINVAR_NUMERICAL_COLS'):
+        numerical_cols = [col for col in config.CLINVAR_NUMERICAL_COLS if col in train_df.columns]
         numerical_cols = [col for col in numerical_cols if col not in EXCLUDED_COLS and not col.startswith('#')]
     
     if not numerical_cols:
@@ -1365,7 +1373,7 @@ def evaluate_on_test_chunked(test_chunks, clusterer, sample_size=100000, nucleot
     print(f"Cluster sizes - Min: {metrics_summary['min_cluster_size']}, Max: {metrics_summary['max_cluster_size']}, Avg: {metrics_summary['avg_cluster_size']:.1f}")
     
     # Save metrics to file
-    eval_dir = Path(__file__).resolve().parent / "evaluation_results" / "kmeans"
+    eval_dir = profile_output_path(Path(__file__).resolve().parent / "evaluation_results" / "kmeans", FEATURE_PROFILE)
     eval_dir.mkdir(parents=True, exist_ok=True)
     
     metrics_file = eval_dir / "test_metrics_chunked.json"
@@ -1410,7 +1418,7 @@ def evaluate_on_test_chunked(test_chunks, clusterer, sample_size=100000, nucleot
                 print(f"Average entropy: {results['mean_entropy'].mean():.4f}")
             
             # Save results plot
-            plot_dir = Path(__file__).resolve().parent / "visualizations" / "kmeans_evaluation"
+            plot_dir = profile_output_path(Path(__file__).resolve().parent / "visualizations" / "kmeans_evaluation", FEATURE_PROFILE)
             plot_dir.mkdir(parents=True, exist_ok=True)
             
             plt.figure(figsize=(12, 6))
@@ -1466,7 +1474,7 @@ def evaluate_nucleotide_models_chunked(test_chunks, models, sample_size=100000):
     sampled = {base: 0 for base in models}
     print("\nEvaluating all nucleotide models in one routed test pass...")
     for filepath in test_chunks:
-        df = pd.read_parquet(filepath)
+        df = read_profile_parquet(filepath, FEATURE_PROFILE)
         refs = normalize_reference_bases(df['Ref']).to_numpy()
         numerical_cols = get_numerical_columns(df)
         X = np.nan_to_num(
@@ -1502,8 +1510,8 @@ def evaluate_on_test_single(test_df, clusterer):
     numerical_cols = []
     if PCA_MODE:
         numerical_cols = [col for col in test_df.columns if col.startswith('PC')]
-    elif hasattr(config, 'NUMERICAL_COLS'):
-        numerical_cols = [col for col in config.NUMERICAL_COLS if col in test_df.columns]
+    elif hasattr(config, 'CLINVAR_NUMERICAL_COLS'):
+        numerical_cols = [col for col in config.CLINVAR_NUMERICAL_COLS if col in test_df.columns]
         numerical_cols = [col for col in numerical_cols if col not in EXCLUDED_COLS and not col.startswith('#')]
     
     if not numerical_cols:
@@ -1515,8 +1523,8 @@ def evaluate_on_test_single(test_df, clusterer):
     
     # Get categorical columns
     categorical_cols = []
-    if hasattr(config, 'CATEGORICAL_COLS'):
-        categorical_cols = [col for col in config.CATEGORICAL_COLS if col in test_df.columns]
+    if hasattr(config, 'CLINVAR_CATEGORICAL_COLS'):
+        categorical_cols = [col for col in config.CLINVAR_CATEGORICAL_COLS if col in test_df.columns]
     
     # Extract data
     X_test = test_df[numerical_cols].values
@@ -1561,7 +1569,7 @@ def evaluate_on_test_single(test_df, clusterer):
     print(f"Cluster sizes - Min: {metrics['min_cluster_size']}, Max: {metrics['max_cluster_size']}, Avg: {metrics['avg_cluster_size']:.1f}")
     
     # Save metrics
-    eval_dir = Path(__file__).resolve().parent / "evaluation_results"
+    eval_dir = profile_output_path(Path(__file__).resolve().parent / "evaluation_results", FEATURE_PROFILE)
     eval_dir.mkdir(parents=True, exist_ok=True)
     
     metrics_file = eval_dir / "test_metrics_single.json"
@@ -1637,7 +1645,7 @@ def visualize_clusters_umap(data, clusters, categorical_cols=None, cat_data=None
         return
     
     # Create visualization directory
-    vis_dir = Path(__file__).resolve().parent / "visualizations" / "kmeans_evaluation"
+    vis_dir = profile_output_path(Path(__file__).resolve().parent / "visualizations" / "kmeans_evaluation", FEATURE_PROFILE)
     vis_dir.mkdir(parents=True, exist_ok=True)
     
     # Plot clusters
@@ -1715,7 +1723,9 @@ def visualize_clusters_umap(data, clusters, categorical_cols=None, cat_data=None
 def get_model_path(data_dir_or_file, num_clusters=None, mode='chunked', nucleotide_type=None):
     """Generate a model save path based on input."""
     repo_root = Path(__file__).resolve().parent
-    model_dir = repo_root / "models" / "Kmeans"
+    model_dir = MODEL_OUTPUT_DIR or repo_root / "models" / "Kmeans"
+    if MODEL_OUTPUT_DIR is None and FEATURE_PROFILE == 'screen':
+        model_dir = model_dir / 'screen'
     model_dir.mkdir(parents=True, exist_ok=True)
     
     if mode == 'chunked':
@@ -1801,11 +1811,17 @@ def main():
     parser.add_argument('--test-sample-size', type=int, default=100000, help='Samples for test evaluation')
     # ---- NEW ARGUMENT ----
     parser.add_argument('--pca', action='store_true', help='Use PCA mode: PC1, PC2, ... as features')
+    parser.add_argument('--feature-profile', choices=('clinvar', 'screen'), default='clinvar')
+    parser.add_argument('--model-dir', type=Path, help='Directory for saved codebooks')
     args = parser.parse_args()
     
     # Set global PCA_MODE
-    global PCA_MODE
+    global PCA_MODE, FEATURE_PROFILE, MODEL_OUTPUT_DIR
     PCA_MODE = args.pca
+    FEATURE_PROFILE = args.feature_profile
+    MODEL_OUTPUT_DIR = args.model_dir
+    if FEATURE_PROFILE == 'screen' and PCA_MODE:
+        parser.error('SCREEN uses its configured features directly; omit --pca')
 
     if args.target_batch_size <= 0:
         parser.error("--target-batch-size must be positive")
@@ -1815,6 +1831,8 @@ def main():
         parser.error("--metric-sample-size must be at least 2")
     
     input_path = Path(args.input_path).expanduser()
+    if FEATURE_PROFILE == 'screen' and not input_path.is_dir():
+        parser.error('SCREEN input must be a directory of CADD Parquet chunks')
     
     if not input_path.exists():
         print(f"Error: Path {input_path} not found.")
@@ -1825,6 +1843,9 @@ def main():
     print("="*70)
     print(f"Input: {input_path}")
     print(f"PCA Mode: {'ON' if PCA_MODE else 'OFF'}")
+    print(f"Feature profile: {FEATURE_PROFILE}")
+    if FEATURE_PROFILE == 'screen':
+        print(f"Features ({len(config.SCREEN_NUMERICAL_COLS)}): {config.SCREEN_NUMERICAL_COLS}")
     print(f"Num clusters: {args.num_clusters}")
     print(f"Target batch size: {args.target_batch_size:,} samples")
     print(f"Max iterations: {args.max_iter}")

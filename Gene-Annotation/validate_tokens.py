@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+from feature_profiles import profile_output_path
 
 
 BASES = "ATGC"
@@ -19,6 +20,7 @@ def main() -> None:
         default=Path(__file__).resolve().parent / "tokens" / "VQVAE",
         help="Directory containing VQ-VAE token Parquet files",
     )
+    parser.add_argument('--feature-profile', choices=('clinvar', 'screen'), default='clinvar')
     args = parser.parse_args()
     files = sorted(args.token_dir.glob("*.parquet"))
     if not files:
@@ -44,7 +46,9 @@ def main() -> None:
         counts = [pair_counts[(base, cluster_id)] for cluster_id in range(1, CLUSTERS_PER_BASE + 1)]
         print(f"{base}: {sum(counts):,} rows; {sum(count > 0 for count in counts)} / {CLUSTERS_PER_BASE} clusters used")
 
-    out_dir = Path(__file__).resolve().parent / "evaluation_results" / "vqvae"
+    out_dir = profile_output_path(
+        Path(__file__).resolve().parent / "evaluation_results" / "vqvae", args.feature_profile
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     usage = pd.DataFrame(
         (base, cluster_id, pair_counts[(base, cluster_id)])

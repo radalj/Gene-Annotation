@@ -66,7 +66,7 @@ def normalize_and_shuffle_parallel(data_dir='full_data', stats_dir='stats', outp
         df_first = pd.read_parquet(first_file)
         # Exclude preserved columns from categorical processing
         all_cols = [col for col in df_first.columns if col not in PRESERVE_COLS]
-        categorical_cols = [col for col in all_cols if col not in config.NUMERICAL_COLS]
+        categorical_cols = [col for col in all_cols if col not in config.CLINVAR_NUMERICAL_COLS]
         print(f"Found {len(categorical_cols)} categorical columns: {categorical_cols[:5]}{'...' if len(categorical_cols) > 5 else ''}")
         print(f"Preserved columns: {[col for col in PRESERVE_COLS if col in df_first.columns]}")
         del df_first
@@ -108,7 +108,7 @@ def normalize_and_shuffle_parallel(data_dir='full_data', stats_dir='stats', outp
     with Pool(processes=num_workers) as pool:
         process_func = partial(
             process_and_save_chunk_with_tracking,
-            numerical_cols=config.NUMERICAL_COLS,
+            numerical_cols=config.CLINVAR_NUMERICAL_COLS,
             categorical_cols=categorical_cols,
             categorical_mappings=categorical_mappings,
             mean=mean,
@@ -248,7 +248,7 @@ def normalize_and_shuffle_parallel(data_dir='full_data', stats_dir='stats', outp
         'total_rows': total_rows,
         'num_chunks': num_output_chunks,
         'chunk_size': chunk_size,
-        'numerical_columns': config.NUMERICAL_COLS,
+        'numerical_columns': config.CLINVAR_NUMERICAL_COLS,
         'categorical_columns': categorical_cols,
         'preserved_columns': PRESERVE_COLS,
         'shuffle_seed': shuffle_seed,
@@ -260,10 +260,10 @@ def normalize_and_shuffle_parallel(data_dir='full_data', stats_dir='stats', outp
     
     # Save summaries
     summary_df = pd.DataFrame({
-        'column': config.NUMERICAL_COLS,
-        'original_mean': [mean.get(col, 0) for col in config.NUMERICAL_COLS],
-        'original_std': [std.get(col, 1) for col in config.NUMERICAL_COLS],
-        'count': [n.get(col, 0) for col in config.NUMERICAL_COLS]
+        'column': config.CLINVAR_NUMERICAL_COLS,
+        'original_mean': [mean.get(col, 0) for col in config.CLINVAR_NUMERICAL_COLS],
+        'original_std': [std.get(col, 1) for col in config.CLINVAR_NUMERICAL_COLS],
+        'count': [n.get(col, 0) for col in config.CLINVAR_NUMERICAL_COLS]
     })
     summary_df.to_csv(f'{output_dir}/normalization_summary.csv', index=False)
     
@@ -276,7 +276,7 @@ def normalize_and_shuffle_parallel(data_dir='full_data', stats_dir='stats', outp
     
     print(f"\n✓ Cleaning complete!")
     print(f"  - Total rows: {total_rows:,}")
-    print(f"  - Numerical columns: {len(config.NUMERICAL_COLS)}")
+    print(f"  - Numerical columns: {len(config.CLINVAR_NUMERICAL_COLS)}")
     print(f"  - Categorical columns: {len(categorical_cols)}")
     print(f"  - Preserved columns: {PRESERVE_COLS}")
     print(f"  - Output chunks: {num_output_chunks}")

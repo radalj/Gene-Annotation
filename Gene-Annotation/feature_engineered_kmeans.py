@@ -530,7 +530,7 @@ def prepare_pca_data(filepath, train_ratio=0.8, random_state=42):
     group_cols = ['#Chrom', 'Pos']
     group_cols_exist = [col for col in group_cols if col in df.columns]
     
-    categorical_cols = [col for col in config.CATEGORICAL_COLS if col in df.columns]
+    categorical_cols = [col for col in config.CLINVAR_CATEGORICAL_COLS if col in df.columns]
     
     other_cols = [col for col in df.columns if col not in pca_cols and col not in group_cols_exist]
     if other_cols:

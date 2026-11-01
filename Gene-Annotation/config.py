@@ -1,4 +1,7 @@
-CADD_COLUMNS = [
+# Historical CADD column reference for the ClinVar pipeline. This is not a
+# complete or verified schema of the Parquet files on the cluster. Feature
+# selection is controlled by the task-specific lists below.
+CLINVAR_CADD_COLUMN_REFERENCE = [
     "Chrom", "Pos", "Ref", "Alt", "Type", "Length", "AnnoType", "Consequence",
     "ConsScore", "ConsDetail", "GC", "CpG", "motifECount", "motifEName",
     "motifEHIPos", "motifEScoreChng", "oAA", "nAA", "GeneID", "FeatureID",
@@ -33,7 +36,9 @@ CADD_COLUMNS = [
     "Roulette-MR", "Roulette-AR", "RawScore", "PHRED"
 ]
 
-NUMERICAL_COLS = [
+# Features used by the existing ClinVar/pathogenicity CADD PCA workflow.
+# Keep this selection unchanged when reproducing the current ClinVar tokens.
+CLINVAR_NUMERICAL_COLS = [
     "motifECount", "motifEHIPos", "motifEScoreChng",
     "cDNApos", "relcDNApos", "CDSpos", "relCDSpos", "protPos",
     "relProtPos", "Dst2Splice", "minDistTSS", "minDistTSE",
@@ -62,8 +67,26 @@ NUMERICAL_COLS = [
     "Roulette-MR", "Roulette-AR", "Pos"
 ]
 
-CATEGORICAL_COLS = [
+CLINVAR_CATEGORICAL_COLS = [
     "Consequence", "AnnoType", "ConsDetail", "SIFTcat", "PolyPhenCat",
     "Domain", "Dst2SplType", "EnsembleRegulatoryFeature", "Roulette-FILTER",
-    "Ref", "#Chrom", 
+    "Ref", "#Chrom",
 ]
+
+# Input features for the SCREEN cCRE class task. SCREEN classes are
+# defined from accessibility, histone marks, TF binding, and TSS proximity, so
+# this list intentionally excludes those CADD feature families. It also omits
+# CADD's composite pathogenicity scores and gene/consequence categories.
+# GC and CpG are excluded because their centered windows include future bases
+# during causal language model pretraining. The remaining annotations still
+# require review against the prediction target and annotation-token placement.
+# All 15 names appear in the three CADD Parquet headers supplied by the user.
+# SCREEN trainers use these columns directly without PCA. Missing columns
+# raise an error; other numeric columns are never auto-selected for SCREEN.
+SCREEN_NUMERICAL_COLS = [
+    "priPhCons", "mamPhCons", "verPhCons",
+    "priPhyloP", "mamPhyloP", "verPhyloP",
+    "bStatistic", "GerpRS", "GerpRSpval", "GerpN", "GerpS",
+    "ZooPriPhyloP", "ZooVerPhyloP", "ZooRoCC", "ZooUCE",
+]
+SCREEN_CATEGORICAL_COLS = []

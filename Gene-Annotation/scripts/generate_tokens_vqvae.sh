@@ -98,13 +98,13 @@ echo "======================="
 # ============================================================
 # Paths
 # ============================================================
-INPUT_DIR="${CADD_PCA_DIR:-$HOME/datasets/cadd_pca}"
-MODEL_DIR="${VQVAE_MODEL_DIR:-$PROJECT_DIR/models/VQVAE}"
-MODEL_A="$MODEL_DIR/cadd_pca_A_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
-MODEL_T="$MODEL_DIR/cadd_pca_T_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
-MODEL_C="$MODEL_DIR/cadd_pca_C_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
-MODEL_G="$MODEL_DIR/cadd_pca_G_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
-OUTPUT_DIR="${VQVAE_TOKEN_DIR:-$PROJECT_DIR/tokens/VQVAE}"
+source "$PROJECT_DIR/scripts/feature_profile.sh"
+MODEL_DIR="$VQVAE_MODEL_PATH"
+MODEL_A="$MODEL_DIR/${MODEL_PREFIX}_A_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
+MODEL_T="$MODEL_DIR/${MODEL_PREFIX}_T_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
+MODEL_C="$MODEL_DIR/${MODEL_PREFIX}_C_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
+MODEL_G="$MODEL_DIR/${MODEL_PREFIX}_G_pathogenic_downstream_vqvae_256emb_64dim_chunked.pt"
+OUTPUT_DIR="$VQVAE_TOKEN_PATH"
 
 echo "Input path: $INPUT_DIR"
 echo "Model directory: $MODEL_DIR"
@@ -119,7 +119,7 @@ done
 echo "======================="
 
 # ============================================================
-# RUN TOKEN GENERATION (GPU inference, PCA features)
+# RUN TOKEN GENERATION (GPU inference, matching training features)
 # ============================================================
 status=0
 python -u "$PROJECT_DIR/predict_vqvae.py" \
@@ -131,7 +131,8 @@ python -u "$PROJECT_DIR/predict_vqvae.py" \
     --model-g "$MODEL_G" \
     --device cuda \
     --log-every 1 \
-    --pca \
+    "${FEATURE_ARGS[@]}" \
+    --pattern "$INPUT_PATTERN" \
     --compression "snappy" || status=$?
 
 if [ $status -eq 0 ]; then

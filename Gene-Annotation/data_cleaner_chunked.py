@@ -68,7 +68,7 @@ total_rows = 0
 # First, determine which columns to keep
 # Read a small sample to get column names
 sample_df = pd.read_csv(input_path, sep='\t', nrows=5)
-feature_cols = [col for col in sample_df.columns if col in config.NUMERICAL_COLS or col in config.CATEGORICAL_COLS]
+feature_cols = [col for col in sample_df.columns if col in config.CLINVAR_NUMERICAL_COLS or col in config.CLINVAR_CATEGORICAL_COLS]
 
 print(f"Processing {len(feature_cols)} feature columns")
 
@@ -81,7 +81,7 @@ for chunk_idx, chunk in enumerate(pd.read_csv(input_path, sep='\t', chunksize=ch
     chunk = chunk.replace('NA', np.nan)
     
     # Force numeric columns to numeric dtype
-    for col in config.NUMERICAL_COLS:
+    for col in config.CLINVAR_NUMERICAL_COLS:
         if col in chunk.columns:
             chunk[col] = pd.to_numeric(chunk[col], errors='coerce')
     
@@ -112,7 +112,7 @@ df[GROUP_COLS] = group_data
 print("Checking for zero-variance columns...")
 cols_to_drop = []
 for col in df.columns:
-    if col in config.NUMERICAL_COLS and col not in GROUP_COLS:
+    if col in config.CLINVAR_NUMERICAL_COLS and col not in GROUP_COLS:
         if df[col].std() == 0:
             cols_to_drop.append(col)
             print(f"Dropping column '{col}' because it has std=0.")
@@ -126,7 +126,7 @@ print(f"Unique variants: {df.groupby(GROUP_COLS).ngroups}")
 # Normalize numerical columns (z-score standardization)
 print("\nNormalizing numerical columns...")
 for col in df.columns:
-    if col in config.NUMERICAL_COLS and col not in GROUP_COLS:
+    if col in config.CLINVAR_NUMERICAL_COLS and col not in GROUP_COLS:
         mean = df[col].mean()
         std = df[col].std()
         if std > 0:
@@ -141,9 +141,9 @@ for col in df.columns:
     if col in GROUP_COLS:
         continue
     
-    if col in config.NUMERICAL_COLS:
+    if col in config.CLINVAR_NUMERICAL_COLS:
         agg_dict[col] = 'mean'
-    elif col in config.CATEGORICAL_COLS:
+    elif col in config.CLINVAR_CATEGORICAL_COLS:
         def mode_aggregator(series):
             values = [x for x in series if pd.notna(x)]
             if not values:
@@ -173,7 +173,7 @@ for col in df.columns:
     col_clean = col.replace('(', '').replace(')', '').strip()
     default_val = default_values.get(col_clean)
     
-    if col in config.NUMERICAL_COLS:
+    if col in config.CLINVAR_NUMERICAL_COLS:
         if df[col].isna().any():
             if default_val is not None and not pd.isna(default_val):
                 default_missing += df[col].isna().sum()
@@ -184,7 +184,7 @@ for col in df.columns:
                 df[col] = df[col].fillna(mean_val)
                 print(f"Filled NaN in '{col}' with mean: {mean_val:.4f}")
     
-    elif col in config.CATEGORICAL_COLS:
+    elif col in config.CLINVAR_CATEGORICAL_COLS:
         if df[col].isna().any():
             mode_val = df[col].mode()
             if len(mode_val) > 0:
@@ -199,7 +199,7 @@ print(f"Default values used for filling percentage: {default_missing / total_cel
 # Encode categorical columns to integers
 print("\nEncoding categorical columns...")
 for col in df.columns:
-    if col in config.CATEGORICAL_COLS and col not in GROUP_COLS and col != 'Ref':
+    if col in config.CLINVAR_CATEGORICAL_COLS and col not in GROUP_COLS and col != 'Ref':
         df[col] = df[col].astype('category').cat.codes
         print(f"Encoded '{col}' to categorical codes")
 

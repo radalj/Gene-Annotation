@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 from joblib import Parallel, delayed
+from feature_profiles import numeric_features, validate_screen_checkpoint
 
 DEFAULT_PATTERN = "*.parquet"
 LOG_EVERY = 10
@@ -44,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("output_dir", type=Path, help="Directory for output parquet files")
     parser.add_argument("--model-prefix", default=None,
                         help="Training input name in model filenames (default: input directory name)")
+    parser.add_argument('--feature-profile', choices=('clinvar', 'screen'), default='clinvar')
     parser.add_argument("--pattern", default=DEFAULT_PATTERN, help=f"Input parquet glob (default: {DEFAULT_PATTERN!r})")
     parser.add_argument("--cluster-column", default="cluster_id", help="Name of the output cluster-ID column")
     parser.add_argument("--compression", default="snappy", help="Parquet compression codec")
@@ -93,10 +95,7 @@ def process_chunk(source_path: Path, model_data: dict, cluster_column: str, keep
             if not len(rows):
                 continue
             model = nucleotide_models[base]
-            model_features = df.loc[rows, model["numerical_cols"]].to_numpy(
-                dtype=np.float64, copy=True
-            )
-            model_features = np.nan_to_num(model_features, nan=0.0, posinf=0.0, neginf=0.0)
+            model_features = numeric_features(df.loc[rows], model['numerical_cols'], dtype=np.float64)
             kmeans = model["kmeans"]
             kmeans.cluster_centers_ = kmeans.cluster_centers_.astype(np.float64)
             mean = np.asarray(model["scaler_mean"], dtype=np.float64)
@@ -111,8 +110,7 @@ def process_chunk(source_path: Path, model_data: dict, cluster_column: str, keep
         df[cluster_column] = tokens
     else:
         # Prepare features -- NaN/inf are imputed to 0, never dropped, so row count never changes here.
-        features = df.loc[:, feature_columns].to_numpy(dtype=np.float64, copy=True)
-        features = np.nan_to_num(features, nan=0.0, posinf=0.0, neginf=0.0)
+        features = numeric_features(df, feature_columns, dtype=np.float64)
         kmeans = model_data["kmeans"]
         kmeans.cluster_centers_ = kmeans.cluster_centers_.astype(np.float64)
         scaler_mean = np.asarray(model_data["scaler_mean"], dtype=np.float64)
@@ -216,6 +214,11 @@ def main() -> int:
     else:
         with open(model_path, "rb") as f:
             model_data = pickle.load(f)
+
+    if args.feature_profile == 'screen':
+        checkpoints = model_data.values() if model_path.is_dir() else [model_data]
+        for checkpoint in checkpoints:
+            validate_screen_checkpoint(checkpoint)
 
     source_files = sorted(input_dir.glob(args.pattern))
     if args.max_chunks is not None:

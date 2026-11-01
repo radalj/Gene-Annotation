@@ -33,8 +33,6 @@ warnings.filterwarnings('ignore')
 
 try:
     import config
-    NUMERICAL_COLS   = list(getattr(config, 'NUMERICAL_COLS',   []))
-    CATEGORICAL_COLS = list(getattr(config, 'CATEGORICAL_COLS', []))
 except ImportError:
     sys.exit("ERROR: Could not import config.py — make sure it is on your PYTHONPATH.")
 
@@ -46,7 +44,7 @@ METADATA_COLS = ['#Chrom', 'Pos', 'Ref']
 # FILE READING
 # -----------------------------------------------------------------------
 
-def load_file(filepath):
+def load_file(filepath, numerical_cols, categorical_cols):
     """
     Read one Parquet file and return:
         X        – float32 numeric feature array (metadata excluded)
@@ -54,16 +52,15 @@ def load_file(filepath):
         cat_data – int32 numpy array of encoded categoricals (or None)
         cat_cols – list of categorical column names
         """
-    requested_cols = dict.fromkeys(NUMERICAL_COLS + CATEGORICAL_COLS + METADATA_COLS)
+    requested_cols = dict.fromkeys(numerical_cols + categorical_cols + METADATA_COLS)
     available_cols = set(pq.ParquetFile(filepath).schema.names)
     needed_cols = [col for col in requested_cols if col in available_cols]
     table = pq.read_table(filepath, columns=needed_cols)
     df = table.to_pandas()
     # --- numerical features ---
-    # Pos is listed in config.NUMERICAL_COLS for other workflows, but is genomic
-    # metadata and must not drive PCA. Keep it in meta for the output instead.
+    # Genomic coordinates are metadata and must not drive PCA.
     num_cols_present = [
-        c for c in NUMERICAL_COLS
+        c for c in numerical_cols
         if c in df.columns and c not in METADATA_COLS
     ]
     if not num_cols_present:
@@ -85,7 +82,7 @@ def load_file(filepath):
     meta = df[meta_present].copy() if meta_present else None
 
     # --- categoricals ---
-    cat_cols_present = [c for c in CATEGORICAL_COLS if c in df.columns
+    cat_cols_present = [c for c in categorical_cols if c in df.columns
                         and c not in METADATA_COLS]
     cat_data = None
     if cat_cols_present:
@@ -107,13 +104,13 @@ def load_file(filepath):
 # PARALLEL TRANSFORM WORKER
 # -----------------------------------------------------------------------
 
-def transform_and_save(filepath, scaler, pca, output_dir):
+def transform_and_save(filepath, scaler, pca, output_dir, numerical_cols, categorical_cols):
     """
     Fix dtypes + scale + PCA transform + save — all in one pass.
     Returns (filename, status, error_msg).
     """
     try:
-        X, meta, cat_data, cat_cols = load_file(filepath)
+        X, meta, cat_data, cat_cols = load_file(filepath, numerical_cols, categorical_cols)
 
         if X is None or len(X) == 0:
             return (filepath.name, "skipped", None)
@@ -157,7 +154,13 @@ def main():
     parser.add_argument("--save-model",          action="store_true")
     parser.add_argument("--random-seed",         type=int,   default=42)
     parser.add_argument("--workers",             type=int,   default=None)
+    parser.add_argument("--feature-profile", choices=("clinvar", "screen"), default="clinvar",
+                        help="Task-specific CADD columns; default preserves the existing ClinVar workflow")
     args = parser.parse_args()
+    numerical_cols = list(getattr(config, f'{args.feature_profile.upper()}_NUMERICAL_COLS'))
+    categorical_cols = list(getattr(config, f'{args.feature_profile.upper()}_CATEGORICAL_COLS'))
+    if not numerical_cols:
+        sys.exit(f'No numerical columns configured for {args.feature_profile}')
 
     if not (0.0 < args.variance_threshold <= 1.0):
         sys.exit("--variance-threshold must be between 0 and 1.")
@@ -176,9 +179,31 @@ def main():
     if not parquet_files:
         sys.exit(f"No *.parquet files found in {input_dir}")
 
+    if args.feature_profile == 'screen':
+        required_cols = list(dict.fromkeys(numerical_cols + categorical_cols + METADATA_COLS))
+        schema_errors = []
+        for fp in parquet_files:
+            schema = set(pq.ParquetFile(fp).schema.names)
+            missing = [col for col in required_cols if col not in schema]
+            if missing:
+                schema_errors.append((fp.name, missing))
+        if schema_errors:
+            preview = '; '.join(f'{name}: {missing}' for name, missing in schema_errors[:5])
+            sys.exit(f'SCREEN columns missing in {len(schema_errors)} Parquet files: {preview}')
+        print(f'Validated SCREEN columns in all {len(parquet_files)} Parquet schemas.')
+    else:
+        first_schema = set(pq.ParquetFile(parquet_files[0]).schema.names)
+        present = [col for col in numerical_cols if col in first_schema]
+        missing = [col for col in numerical_cols if col not in first_schema]
+        if not present:
+            sys.exit(f'No {args.feature_profile} numerical columns are present in {parquet_files[0]}')
+        if missing:
+            print(f'Configured {args.feature_profile} columns absent from first Parquet: {missing}')
+
     print(f"Found {len(parquet_files)} Parquet files.")
-    print(f"config.NUMERICAL_COLS   : {len(NUMERICAL_COLS)} columns")
-    print(f"config.CATEGORICAL_COLS : {len(CATEGORICAL_COLS)} columns")
+    print(f"Feature profile           : {args.feature_profile}")
+    print(f"Numerical columns         : {len(numerical_cols)}")
+    print(f"Categorical columns       : {len(categorical_cols)}")
     print(f"Workers for transform   : {args.workers}")
 
     random.seed(args.random_seed)
@@ -191,7 +216,7 @@ def main():
     print(f"\n--- FITTING on {n_sample} sample files ---")
     X_list = []
     for fp in sample_files:
-        X, _, _, _ = load_file(fp)
+        X, _, _, _ = load_file(fp, numerical_cols, categorical_cols)
         if X is not None and len(X) > 0:
             X_list.append(X)
         gc.collect()
@@ -234,7 +259,9 @@ def main():
     if args.save_model:
         model_path = output_dir / "pca_model.pkl"
         with open(model_path, 'wb') as f:
-            pickle.dump({'scaler': scaler, 'pca': pca_full}, f)
+            pickle.dump({'scaler': scaler, 'pca': pca_full,
+                         'feature_profile': args.feature_profile,
+                         'numerical_cols': numerical_cols}, f)
         print(f"Model saved to {model_path}")
 
     # ------------------------------------------------------------------
@@ -246,7 +273,8 @@ def main():
 
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(transform_and_save, fp, scaler, pca_full, output_dir): fp
+            executor.submit(transform_and_save, fp, scaler, pca_full, output_dir,
+                            numerical_cols, categorical_cols): fp
             for fp in parquet_files
         }
         for future in as_completed(futures):
@@ -274,13 +302,14 @@ def main():
     summary = {
         "input_dir":                  str(input_dir),
         "output_dir":                 str(output_dir),
+        "feature_profile":            args.feature_profile,
         "n_sample_files":             n_sample,
         "variance_threshold":         args.variance_threshold,
         "n_components":               n_components,
         "total_explained_variance":   total_var,
         "explained_variance_ratio":   pca_full.explained_variance_ratio_.tolist(),
-        "numerical_cols":             [c for c in NUMERICAL_COLS if c not in METADATA_COLS],
-        "categorical_cols":           CATEGORICAL_COLS,
+        "numerical_cols":             numerical_cols,
+        "categorical_cols":           categorical_cols,
         "metadata_cols":              METADATA_COLS,
         "workers":                    args.workers,
         "successful_transforms":      success_count,
@@ -290,6 +319,8 @@ def main():
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)
     print(f"Summary saved to {summary_path}")
+    if failed_count:
+        sys.exit(f'{failed_count} Parquet chunks failed transformation; inspect the errors above')
     print("\nDone!")
 
 

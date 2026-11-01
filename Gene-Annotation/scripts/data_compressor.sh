@@ -40,10 +40,22 @@ module load python/3.9 2>/dev/null
 
 echo "Running PCA..."
 
-python "$PCA_RUNNER" "$HOME/datasets/cadd" \
+FEATURE_PROFILE="${FEATURE_PROFILE:-clinvar}"
+case "$FEATURE_PROFILE" in
+    clinvar) DEFAULT_PCA_OUTPUT="$HOME/datasets/cadd_pca" ;;
+    screen)
+        echo 'SCREEN uses its 15 features without PCA. Submit kmeans_runner.sh or vq_vae_runner.sh with FEATURE_PROFILE=screen.' >&2
+        exit 2 ;;
+    *) echo "FEATURE_PROFILE must be clinvar or screen" >&2; exit 2 ;;
+esac
+CADD_INPUT_DIR="${CADD_INPUT_DIR:-$HOME/datasets/cadd}"
+CADD_PCA_OUTPUT_DIR="${CADD_PCA_OUTPUT_DIR:-$DEFAULT_PCA_OUTPUT}"
+
+python "$PCA_RUNNER" "$CADD_INPUT_DIR" \
+    --feature-profile "$FEATURE_PROFILE" \
     --variance-threshold 0.90 \
     --sample-files 10 \
-    --output-dir "$HOME/datasets/cadd_pca" \
+    --output-dir "$CADD_PCA_OUTPUT_DIR" \
     --save-model
 
 status=$?

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 One-time conversion: re-save Parquet files with proper numeric dtypes.
-Uses config.NUMERICAL_COLS as the authoritative list of columns to cast to float32.
+Uses config.CLINVAR_NUMERICAL_COLS as the authoritative list of columns to cast to float32.
 Missing values ("NA", ".", etc.) are replaced with 0.
 
 Usage:
@@ -19,11 +19,11 @@ import gc
 
 try:
     import config
-    NUMERICAL_COLS = config.NUMERICAL_COLS
+    NUMERICAL_COLS = config.CLINVAR_NUMERICAL_COLS
 except ImportError:
     sys.exit("ERROR: Could not import config. Make sure config.py is on your PYTHONPATH.")
 except AttributeError:
-    sys.exit("ERROR: config.py exists but has no NUMERICAL_COLS attribute.")
+    sys.exit("ERROR: config.py exists but has no CLINVAR_NUMERICAL_COLS attribute.")
 
 NA_STRINGS = {"NA", "na", "N/A", "n/a", ".", "", "nan", "NaN", "None", "none"}
 
@@ -73,7 +73,7 @@ def main():
         sys.exit(f"No .parquet files in {input_dir}")
 
     print(f"Found {len(files)} files.")
-    print(f"config.NUMERICAL_COLS has {len(NUMERICAL_COLS)} columns.\n")
+    print(f"config.CLINVAR_NUMERICAL_COLS has {len(NUMERICAL_COLS)} columns.\n")
 
     # Preview against first file
     df_peek = pd.read_parquet(files[0])

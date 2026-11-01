@@ -19,7 +19,8 @@ module load python/3.12 2>/dev/null || module load python/3.11 2>/dev/null || mo
 
 # Validate nucleotide/cluster pairs produced by the current VQ-VAE token run.
 PROJECT_DIR="${GENE_ANNOTATION_DIR:-$HOME/Gene-Annotation/Gene-Annotation}"
-TOKEN_DIR="${VQVAE_TOKEN_DIR:-$PROJECT_DIR/tokens/VQVAE}"
-python -u "$PROJECT_DIR/validate_tokens.py" "$TOKEN_DIR"
+source "$PROJECT_DIR/scripts/feature_profile.sh"
+TOKEN_DIR="$VQVAE_TOKEN_PATH"
+python -u "$PROJECT_DIR/validate_tokens.py" "$TOKEN_DIR" --feature-profile "$FEATURE_PROFILE"
 
 echo "Token validation completed at $(date)"

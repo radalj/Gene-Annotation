@@ -110,14 +110,15 @@ echo "======================="
 # ============================================================
 # Paths
 # ============================================================
-# CADD PCA parquet chunks (override with CADD_PCA_DIR if stored elsewhere).
-INPUT_PATH="${CADD_PCA_DIR:-$HOME/datasets/cadd_pca}"
+source "$PROJECT_DIR/scripts/feature_profile.sh"
+INPUT_PATH="$INPUT_DIR"
 echo "Input path: $INPUT_PATH"
 echo "Training one pathogenic downstream model for each Ref base (A/T/G/C)."
 echo "======================="
 
 python -u "$PROJECT_DIR/VQ-VAE.py" "$INPUT_PATH" \
-    --pca \
+    "${FEATURE_ARGS[@]}" \
+    --model-dir "$VQVAE_MODEL_PATH" \
     --no-autotune \
     --num-embeddings 256 \
     --embedding-dim 64 \

@@ -20,9 +20,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 import torch
 import torch.nn as nn
 import config
+from feature_profiles import numeric_features, validate_screen_checkpoint
 
 DEFAULT_PATTERN = "*.parquet"
 LOG_EVERY = 10
@@ -40,6 +42,8 @@ class VQVAE(nn.Module):
         self.embedding_dim = embedding_dim
         self.num_embeddings = num_embeddings
         self.commitment_cost = commitment_cost
+        self.input_mean = None
+        self.input_scale = None
 
         self.encoder = nn.Sequential(
             nn.Linear(input_dim, hidden_dim * 2),
@@ -96,6 +100,8 @@ class VQVAE(nn.Module):
             for start in range(0, n, batch_size):
                 end = min(start + batch_size, n)
                 batch = x[start:end].to(device)
+                if self.input_mean is not None:
+                    batch = (batch - self.input_mean) / self.input_scale
                 z_e = self.encoder(batch)
                 _, _, indices = self.quantize(z_e)
                 all_indices.append(indices.cpu())
@@ -128,6 +134,16 @@ def load_vqvae(model_path: Path, device: torch.device) -> tuple[VQVAE, dict]:
     if model.feature_columns is not None and len(model.feature_columns) != input_dim:
         raise ValueError(f"{model_path}: saved feature count does not match input_dim={input_dim}")
     model.to(device)
+    scaler = checkpoint.get('feature_scaler')
+    if scaler is not None:
+        mean = np.asarray(scaler['mean'], dtype=np.float32)
+        scale = np.asarray(scaler['scale'], dtype=np.float32)
+        if (mean.shape != (input_dim,) or scale.shape != (input_dim,)
+                or not np.isfinite(mean).all() or not np.isfinite(scale).all()
+                or (scale <= 0).any()):
+            raise ValueError(f'{model_path}: invalid saved feature scaler')
+        model.input_mean = torch.as_tensor(mean, device=device)
+        model.input_scale = torch.as_tensor(scale, device=device)
     model.eval()
     return model, checkpoint
 
@@ -140,7 +156,7 @@ def get_numerical_columns(df: pd.DataFrame, pca_mode: bool, excluded_cols: set[s
         return pc_cols
 
     numerical_cols = [
-        col for col in config.NUMERICAL_COLS
+        col for col in config.CLINVAR_NUMERICAL_COLS
         if col in df.columns and col not in excluded_cols and not col.startswith("#")
     ]
     if numerical_cols:
@@ -177,6 +193,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto",
                         help="Inference device; cuda requires a working CUDA-enabled PyTorch installation")
     parser.add_argument("--pca", action="store_true", help="Use PCA mode: PC1, PC2, ... as features (must match training)")
+    parser.add_argument('--feature-profile', choices=('clinvar', 'screen'), default='clinvar')
     parser.add_argument("--exclude-cols", nargs="*", default=["Pos", "#Chrom", "Chrom"],
                         help="Columns never treated as numerical features")
     parser.add_argument("--keep-columns", nargs="*", default=[],
@@ -189,15 +206,19 @@ def process_chunk(source_path: Path, model: VQVAE | dict[str, VQVAE], token_colu
                    output_dir: Path, compression: str, pca_mode: bool, excluded_cols: set[str],
                    batch_size: int) -> tuple[str, int]:
     """Process a single chunk and write output file directly. Guarantees len(out) == len(in)."""
-    df = pd.read_parquet(source_path)
-    n_in = len(df)
-    input_index = df.index.copy()
-
     models = list(model.values()) if isinstance(model, dict) else [model]
     saved_columns = [getattr(item, "feature_columns", None) for item in models]
     known_columns = [cols for cols in saved_columns if cols is not None]
     if known_columns and any(cols != known_columns[0] for cols in known_columns):
         raise ValueError("Nucleotide checkpoints have different training feature orders")
+    read_columns = None
+    if known_columns:
+        available = set(pq.ParquetFile(source_path).schema_arrow.names)
+        requested = dict.fromkeys([*known_columns[0], 'Ref', '#Chrom', 'Chrom', 'Pos', *keep_cols])
+        read_columns = [col for col in requested if col in available]
+    df = pd.read_parquet(source_path, columns=read_columns)
+    n_in = len(df)
+    input_index = df.index.copy()
     feature_columns = known_columns[0] if known_columns else get_numerical_columns(df, pca_mode, excluded_cols)
     if not feature_columns:
         raise ValueError(f"{source_path.name}: no numerical feature columns found")
@@ -210,8 +231,7 @@ def process_chunk(source_path: Path, model: VQVAE | dict[str, VQVAE], token_colu
             raise ValueError(f"{source_path.name}: {len(feature_columns)} features, model expects {expected}")
 
     # Prepare features -- NaN/inf are imputed to 0, never dropped, so row count never changes here.
-    features = df.loc[:, feature_columns].to_numpy(dtype=np.float32, copy=True)
-    features = np.nan_to_num(features, nan=0.0, posinf=0.0, neginf=0.0)
+    features = numeric_features(df, feature_columns)
 
     if isinstance(model, dict):
         if "Ref" not in df.columns:
@@ -277,6 +297,8 @@ def process_chunk(source_path: Path, model: VQVAE | dict[str, VQVAE], token_colu
 
 def main() -> int:
     args = parse_args()
+    if args.feature_profile == 'screen' and args.pca:
+        raise ValueError('SCREEN prediction uses the 15 configured features; omit --pca')
     if args.batch_size < 1 or args.log_every < 1:
         raise ValueError("--batch-size and --log-every must be positive")
     if args.max_chunks is not None and args.max_chunks < 1:
@@ -327,6 +349,10 @@ def main() -> int:
     for base, path in model_paths.items():
         loaded_model, checkpoint = load_vqvae(path, device)
         specification = checkpoint.get("model_specification", {})
+        if args.feature_profile == 'screen':
+            validate_screen_checkpoint(checkpoint)
+            if checkpoint.get('feature_scaler') is None:
+                raise ValueError(f'{path}: SCREEN checkpoint is missing its training feature scaler')
         if len(model_paths) == 4 and specification.get("nucleotide_type", base) != base:
             raise ValueError(f"{path}: checkpoint was not trained for Ref={base}")
         feature_mode = specification.get("feature_mode")

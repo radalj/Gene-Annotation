@@ -17,12 +17,18 @@ export PYTHONUNBUFFERED=1
 
 module load python/3.12 2>/dev/null || module load python/3.11 2>/dev/null || module load python/3.10 2>/dev/null
 
-# CADD PCA parquet chunks (override with CADD_PCA_DIR if stored elsewhere).
-INPUT_DIR="${CADD_PCA_DIR:-$HOME/datasets/cadd_pca}"
+SUBMIT_DIR="${SLURM_SUBMIT_DIR:-$PWD}"
+if [ -f "$SUBMIT_DIR/minibatch_Kmeans.py" ]; then
+    PROJECT_DIR="$SUBMIT_DIR"
+else
+    PROJECT_DIR="$(cd "$SUBMIT_DIR/.." && pwd)"
+fi
+source "$PROJECT_DIR/scripts/feature_profile.sh"
 
 # Run with optimized parameters
-python ../minibatch_Kmeans.py "$INPUT_DIR" \
-    --pca \
+python "$PROJECT_DIR/minibatch_Kmeans.py" "$INPUT_DIR" \
+    "${FEATURE_ARGS[@]}" \
+    --model-dir "$KMEANS_MODEL_PATH" \
     --num-clusters 256 \
     --target-batch-size 2000000 \
     --max-iter 50 \

@@ -155,7 +155,7 @@ def compute_stats_parallel(data_dir='full_data', output_dir='stats', num_workers
     
     with Pool(processes=num_workers) as pool:
         # Create partial function with fixed parameters
-        process_func = partial(process_file_chunk, numerical_cols=config.NUMERICAL_COLS)
+        process_func = partial(process_file_chunk, numerical_cols=config.CLINVAR_NUMERICAL_COLS)
         
         # Process chunks in parallel with progress indicator
         results = []
@@ -172,7 +172,7 @@ def compute_stats_parallel(data_dir='full_data', output_dir='stats', num_workers
     
     # Calculate final standard deviation
     std = {}
-    for col in config.NUMERICAL_COLS:
+    for col in config.CLINVAR_NUMERICAL_COLS:
         n = merged_stats['n'][col]
         if n > 1:
             std[col] = np.sqrt(merged_stats['M2'][col] / n)  # population std
@@ -196,10 +196,10 @@ def compute_stats_parallel(data_dir='full_data', output_dir='stats', num_workers
     
     # Save as CSV for easy viewing
     stats_df = pd.DataFrame({
-        'column': config.NUMERICAL_COLS,
-        'count': [merged_stats['n'][col] for col in config.NUMERICAL_COLS],
-        'mean': [merged_stats['mean'][col] for col in config.NUMERICAL_COLS],
-        'std': [std[col] for col in config.NUMERICAL_COLS]
+        'column': config.CLINVAR_NUMERICAL_COLS,
+        'count': [merged_stats['n'][col] for col in config.CLINVAR_NUMERICAL_COLS],
+        'mean': [merged_stats['mean'][col] for col in config.CLINVAR_NUMERICAL_COLS],
+        'std': [std[col] for col in config.CLINVAR_NUMERICAL_COLS]
     })
     stats_df.to_csv(f'{output_dir}/stats_summary.csv', index=False)
     
@@ -241,9 +241,9 @@ def compute_stats_incremental(data_dir='full_data', output_dir='stats'):
     print(f"Found {len(parquet_files)} parquet files")
     
     # Initialize statistics dictionaries
-    n = {col: 0 for col in config.NUMERICAL_COLS}
-    mean = {col: 0.0 for col in config.NUMERICAL_COLS}
-    M2 = {col: 0.0 for col in config.NUMERICAL_COLS}  # sum of squared differences
+    n = {col: 0 for col in config.CLINVAR_NUMERICAL_COLS}
+    mean = {col: 0.0 for col in config.CLINVAR_NUMERICAL_COLS}
+    M2 = {col: 0.0 for col in config.CLINVAR_NUMERICAL_COLS}  # sum of squared differences
     
     processed_files = 0
     total_rows = 0
@@ -253,13 +253,13 @@ def compute_stats_incremental(data_dir='full_data', output_dir='stats'):
         
         try:
             # Read only numerical columns to save memory
-            df = pd.read_parquet(file_path, columns=config.NUMERICAL_COLS)
+            df = pd.read_parquet(file_path, columns=config.CLINVAR_NUMERICAL_COLS)
             
             # Convert to float32 to save memory
             df = df.astype(np.float32)
             
             # Process each column
-            for col in config.NUMERICAL_COLS:
+            for col in config.CLINVAR_NUMERICAL_COLS:
                 # Get non-null values
                 values = df[col].dropna().values
                 
@@ -300,7 +300,7 @@ def compute_stats_incremental(data_dir='full_data', output_dir='stats'):
     
     # Calculate final standard deviation
     std = {}
-    for col in config.NUMERICAL_COLS:
+    for col in config.CLINVAR_NUMERICAL_COLS:
         if n[col] > 1:
             std[col] = np.sqrt(M2[col] / n[col])  # population std
             # For sample std use: np.sqrt(M2[col] / (n[col] - 1))
@@ -323,10 +323,10 @@ def compute_stats_incremental(data_dir='full_data', output_dir='stats'):
     
     # Save as CSV for easy viewing
     stats_df = pd.DataFrame({
-        'column': config.NUMERICAL_COLS,
-        'count': [n[col] for col in config.NUMERICAL_COLS],
-        'mean': [mean[col] for col in config.NUMERICAL_COLS],
-        'std': [std[col] for col in config.NUMERICAL_COLS]
+        'column': config.CLINVAR_NUMERICAL_COLS,
+        'count': [n[col] for col in config.CLINVAR_NUMERICAL_COLS],
+        'mean': [mean[col] for col in config.CLINVAR_NUMERICAL_COLS],
+        'std': [std[col] for col in config.CLINVAR_NUMERICAL_COLS]
     })
     stats_df.to_csv(f'{output_dir}/stats_summary.csv', index=False)
     

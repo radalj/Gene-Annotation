@@ -2,7 +2,7 @@
 VQ-VAE with Numerical Data - Supports both single TSV and chunked parquet processing
 Memory-efficient: processes chunks one at a time
 Shows real-time training progress with stats and plots
-Uses config.NUMERICAL_COLS for training features and config.CATEGORICAL_COLS for evaluation
+Uses config.CLINVAR_NUMERICAL_COLS for training features and config.CLINVAR_CATEGORICAL_COLS for evaluation
 """
 
 from pathlib import Path
@@ -21,6 +21,7 @@ import os
 import gc
 import sys
 import config
+from feature_profiles import read_profile_parquet, screen_columns, validate_screen_checkpoint, profile_output_path
 import matplotlib.pyplot as plt
 import umap
 from sklearn.preprocessing import StandardScaler
@@ -39,6 +40,9 @@ EXCLUDED_COLS = {'#Chrom', 'Pos', 'Ref', 'Alt'}
 # GLOBAL FLAG: PCA mode (use PC1, PC2, ... as features)
 # ----------------------------------------------------------------------
 PCA_MODE = False
+FEATURE_PROFILE = 'clinvar'
+MODEL_OUTPUT_DIR = None
+SCREEN_SCALER = None
 ENCODED_REF_CODES = {0: 'A', 1: 'C', 2: 'G', 3: 'T'}
 MODEL_SPECIFICATION = {
     'model_role': 'pathogenic_downstream',
@@ -46,6 +50,30 @@ MODEL_SPECIFICATION = {
     'training_data': 'CADD PCA parquet chunks',
     'feature_mode': 'pca_components',
 }
+
+
+def feature_scaler_state():
+    if SCREEN_SCALER is None:
+        return None
+    return {'mean': SCREEN_SCALER.mean_.tolist(), 'scale': SCREEN_SCALER.scale_.tolist()}
+
+
+def read_input_frame(filepath, columns=None):
+    return read_profile_parquet(filepath, FEATURE_PROFILE, columns=columns, scaler=SCREEN_SCALER)
+
+
+def fit_screen_scaler(train_chunks):
+    """Use training chunks only; freeze statistics for validation and inference."""
+    scaler = StandardScaler()
+    print('Fitting SCREEN StandardScaler on training chunks only (no PCA)...', flush=True)
+    for filepath in train_chunks:
+        frame = read_profile_parquet(filepath, 'screen')
+        if len(frame):
+            scaler.partial_fit(frame[config.SCREEN_NUMERICAL_COLS].to_numpy())
+        del frame
+    if not hasattr(scaler, 'mean_'):
+        raise ValueError('No rows available for SCREEN scaler fitting')
+    return scaler
 
 
 def normalize_reference_bases(values):
@@ -61,17 +89,19 @@ def get_numerical_columns(df):
     """
     Return list of numerical columns based on PCA_MODE.
     If PCA_MODE is True, return columns starting with 'PC' (PC1, PC2, ...).
-    Otherwise, use config.NUMERICAL_COLS (falling back to auto-detected numeric
+    Otherwise, use config.CLINVAR_NUMERICAL_COLS (falling back to auto-detected numeric
     columns) while ALWAYS excluding EXCLUDED_COLS / positional columns.
     """
+    if FEATURE_PROFILE == 'screen':
+        return screen_columns(df.columns)
     if PCA_MODE:
         pc_cols = [col for col in df.columns if col.startswith('PC') and col not in EXCLUDED_COLS]
         pc_cols = [col for col in pc_cols if pd.api.types.is_numeric_dtype(df[col])]
         return pc_cols
 
     numerical_cols = []
-    if hasattr(config, 'NUMERICAL_COLS'):
-        numerical_cols = [col for col in config.NUMERICAL_COLS if col in df.columns]
+    if hasattr(config, 'CLINVAR_NUMERICAL_COLS'):
+        numerical_cols = [col for col in config.CLINVAR_NUMERICAL_COLS if col in df.columns]
         numerical_cols = [col for col in numerical_cols if col not in EXCLUDED_COLS and not col.startswith('#')]
 
     if not numerical_cols:
@@ -90,7 +120,8 @@ class TrainingHistory:
     
     def __init__(self, save_dir=None):
         repo_root = Path(__file__).resolve().parent
-        save_dir = Path(save_dir) if save_dir is not None else Path("training_history") / "VQVAE"
+        save_dir = (Path(save_dir) if save_dir is not None else
+                    profile_output_path(Path("training_history") / "VQVAE", FEATURE_PROFILE))
         if not save_dir.is_absolute():
             save_dir = repo_root / save_dir
         self.save_dir = save_dir
@@ -494,21 +525,21 @@ def read_chunk(filepath, include_categorical=True, nucleotide_type=None):
     Returns:
         tuple: (X_numerical, cat_data, numerical_cols, categorical_cols)
     """
-    df = pd.read_parquet(filepath)
+    df = read_input_frame(filepath)
     if nucleotide_type is not None:
         if 'Ref' not in df.columns:
             raise ValueError(f"{filepath} has no 'Ref' column for nucleotide-specific training")
         df = df.loc[normalize_reference_bases(df['Ref']) == nucleotide_type]
     
-    # Get numerical columns (PCA-aware, falls back to config.NUMERICAL_COLS / auto-detect)
+    # Get numerical columns (PCA-aware, falls back to config.CLINVAR_NUMERICAL_COLS / auto-detect)
     numerical_cols = get_numerical_columns(df)
     
     # Get categorical columns from config
     categorical_cols = []
-    if include_categorical:
-        if hasattr(config, 'CATEGORICAL_COLS'):
+    if include_categorical and FEATURE_PROFILE != 'screen':
+        if hasattr(config, 'CLINVAR_CATEGORICAL_COLS'):
             categorical_cols = [
-                col for col in config.CATEGORICAL_COLS
+                col for col in config.CLINVAR_CATEGORICAL_COLS
                 if col in df.columns and col not in EXCLUDED_COLS
             ]
         
@@ -870,7 +901,7 @@ def tune_vqvae_hyperparameters_chunked(train_chunks, val_chunks, search_space=No
                 device=device,
                 eval_frequency=10,
                 nucleotide_type=nucleotide_type,
-                history_save_dir=(Path(__file__).resolve().parent / "training_history" / "VQVAE"
+                history_save_dir=(profile_output_path(Path(__file__).resolve().parent / "training_history" / "VQVAE", FEATURE_PROFILE)
                                   / f"tuning_{nucleotide_type or 'all'}_{trial_index}"),
             )
             
@@ -1052,7 +1083,7 @@ def evaluate_on_test_chunked(test_chunks, model, categorical_cols_config=None, b
     print(f"Used Codes: {used_codes} / {model.num_embeddings}")
     
     # Save metrics to file
-    eval_dir = Path(__file__).resolve().parent / "evaluation_results" / "vqvae"
+    eval_dir = profile_output_path(Path(__file__).resolve().parent / "evaluation_results" / "vqvae", FEATURE_PROFILE)
     eval_dir.mkdir(parents=True, exist_ok=True)
     
     base_suffix = f"_{nucleotide_type}" if nucleotide_type else ""
@@ -1098,7 +1129,7 @@ def evaluate_on_test_chunked(test_chunks, model, categorical_cols_config=None, b
                 print(f"Average entropy: {results['mean_entropy'].mean():.4f}")
             
             # Save results plot
-            plot_dir = Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation"
+            plot_dir = profile_output_path(Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation", FEATURE_PROFILE)
             plot_dir.mkdir(parents=True, exist_ok=True)
             
             plt.figure(figsize=(12, 6))
@@ -1159,7 +1190,7 @@ def train_vqvae_single(train_df, val_df, num_embeddings=64, embedding_dim=32, hi
     """
     device = device or torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
-    # Get numerical columns (PCA-aware, falls back to config.NUMERICAL_COLS / auto-detect)
+    # Get numerical columns (PCA-aware, falls back to config.CLINVAR_NUMERICAL_COLS / auto-detect)
     numerical_cols = get_numerical_columns(train_df)
     
     print(f"Training on {len(numerical_cols)} numerical features")
@@ -1262,7 +1293,7 @@ def tune_vqvae_hyperparameters_single(train_df, val_df, search_space=None, max_t
     
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
-    # Get numerical columns (PCA-aware, falls back to config.NUMERICAL_COLS / auto-detect)
+    # Get numerical columns (PCA-aware, falls back to config.CLINVAR_NUMERICAL_COLS / auto-detect)
     numerical_cols = get_numerical_columns(train_df)
     
     # Extract data
@@ -1382,7 +1413,7 @@ def evaluate_on_test_single(test_df, model, numerical_cols, categorical_cols_con
     # Get categorical columns
     requested_cols = categorical_cols_config
     if requested_cols is None:
-        requested_cols = getattr(config, 'CATEGORICAL_COLS', [])
+        requested_cols = getattr(config, 'CLINVAR_CATEGORICAL_COLS', [])
     categorical_cols = [
         col for col in requested_cols
         if col in test_df.columns and col not in EXCLUDED_COLS
@@ -1412,7 +1443,7 @@ def evaluate_on_test_single(test_df, model, numerical_cols, categorical_cols_con
     print(f"Average Reconstruction Loss: {recon_val:.6f}")
     
     # Save metrics
-    eval_dir = Path(__file__).resolve().parent / "evaluation_results" / "vqvae"
+    eval_dir = profile_output_path(Path(__file__).resolve().parent / "evaluation_results" / "vqvae", FEATURE_PROFILE)
     eval_dir.mkdir(parents=True, exist_ok=True)
     
     base_suffix = f"_{nucleotide_type}" if nucleotide_type else ""
@@ -1450,7 +1481,7 @@ def evaluate_on_test_single(test_df, model, numerical_cols, categorical_cols_con
                 print(f"Average entropy: {results['mean_entropy'].mean():.4f}")
             
             # Save results plot
-            plot_dir = Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation"
+            plot_dir = profile_output_path(Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation", FEATURE_PROFILE)
             plot_dir.mkdir(parents=True, exist_ok=True)
             
             plt.figure(figsize=(12, 6))
@@ -1515,7 +1546,7 @@ def visualize_clusters_umap(data, clusters, categorical_cols=None, cat_data=None
         return
     
     # Create visualization directory
-    vis_dir = Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation"
+    vis_dir = profile_output_path(Path(__file__).resolve().parent / "visualizations" / "vqvae_evaluation", FEATURE_PROFILE)
     vis_dir.mkdir(parents=True, exist_ok=True)
     
     # Plot clusters
@@ -1596,7 +1627,9 @@ def visualize_clusters_umap(data, clusters, categorical_cols=None, cat_data=None
 def get_model_path(input_path, num_embeddings=None, embedding_dim=None, mode='chunked', nucleotide_type=None):
     """Generate a model save path based on input and parameters."""
     repo_root = Path(__file__).resolve().parent
-    model_dir = repo_root / "models" / "VQVAE"
+    model_dir = MODEL_OUTPUT_DIR or repo_root / "models" / "VQVAE"
+    if MODEL_OUTPUT_DIR is None and FEATURE_PROFILE == 'screen':
+        model_dir = model_dir / 'screen'
     model_dir.mkdir(parents=True, exist_ok=True)
     
     if mode == 'chunked':
@@ -1626,6 +1659,10 @@ def load_model_safe(model_file, input_dim, device):
         # Fallback to weights_only=False (allows numpy arrays)
         checkpoint = torch.load(model_file, map_location='cpu', weights_only=False)
     
+    if FEATURE_PROFILE == 'screen':
+        validate_screen_checkpoint(checkpoint)
+        if checkpoint.get('feature_scaler') != feature_scaler_state():
+            raise ValueError('Checkpoint scaler differs from current training data; retrain the codebook')
     return checkpoint
 
 
@@ -1701,7 +1738,7 @@ def train_vqvae_all_nucleotides_chunked(input_path, train_chunks, args):
         # The first file establishes the feature set. Later reads request only
         # Ref and those features, avoiding I/O for unused categorical columns.
         read_cols = None if numerical_cols is None else ['Ref', *numerical_cols]
-        df = pd.read_parquet(filepath, columns=read_cols)
+        df = read_input_frame(filepath, columns=read_cols)
         if 'Ref' not in df.columns:
             raise ValueError(f"{filepath} has no 'Ref' column for nucleotide-specific training")
 
@@ -1750,7 +1787,10 @@ def train_vqvae_all_nucleotides_chunked(input_path, train_chunks, args):
                     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
                         optimizer, mode='min', factor=0.5, patience=5, min_lr=1e-6
                     )
-                    history_dir = Path(__file__).resolve().parent / 'training_history' / 'VQVAE' / base
+                    history_dir = Path(__file__).resolve().parent / 'training_history' / 'VQVAE'
+                    if FEATURE_PROFILE == 'screen':
+                        history_dir = history_dir / 'screen'
+                    history_dir = history_dir / base
                     history = TrainingHistory(history_dir)
                     history.num_embeddings = args.num_embeddings
                     train_states[base] = {
@@ -1866,6 +1906,7 @@ def train_vqvae_all_nucleotides_chunked(input_path, train_chunks, args):
             'input_dim': len(numerical_cols),
             'numerical_cols': numerical_cols,
             'model_specification': model_specification,
+            'feature_scaler': feature_scaler_state(),
             'training_samples': state['samples'],
         }
         torch.save(checkpoint, state['model_path'])
@@ -1962,7 +2003,9 @@ def train_vqvae_for_nucleotide(input_path, nucleotide_type, train_chunks, val_ch
             hidden_dim=hidden_dim,
             commitment_cost=commitment_cost,
         ).to(device)
-        history_dir = Path(__file__).resolve().parent / 'training_history' / 'VQVAE' / nucleotide_type
+        history_dir = profile_output_path(
+            Path(__file__).resolve().parent / 'training_history' / 'VQVAE', FEATURE_PROFILE
+        ) / nucleotide_type
         try:
             model, history = train_vqvae_chunked(
                 model, train_chunks, num_embeddings=num_embeddings,
@@ -1992,6 +2035,7 @@ def train_vqvae_for_nucleotide(input_path, nucleotide_type, train_chunks, val_ch
             'input_dim': input_dim,
             'numerical_cols': numerical_cols,
             'model_specification': model_specification,
+            'feature_scaler': feature_scaler_state(),
             'training_samples': history.samples_processed[-1] if history.samples_processed else 0,
         }
         torch.save(checkpoint, model_path)
@@ -2091,6 +2135,7 @@ def train_vqvae_single_for_nucleotide(input_path, nucleotide_type, train_df, val
             'state_dict': model.state_dict(), 'best_params': best_params,
             'input_dim': input_dim, 'numerical_cols': numerical_cols,
             'model_specification': model_specification,
+            'feature_scaler': feature_scaler_state(),
         }, model_path)
         with open(model_path.with_suffix('.metadata.json'), 'w') as metadata_file:
             json.dump({**model_specification, 'best_params': best_params}, metadata_file, indent=2)
@@ -2128,6 +2173,8 @@ def main():
     parser.add_argument('--max-chunks', type=int, default=None, help='Maximum number of chunks to use (chunked mode)')
     parser.add_argument('--random-state', type=int, default=42, help='Random seed for shuffling/reproducibility')
     parser.add_argument('--pca', action='store_true', help='Use PCA mode: PC1, PC2, ... as features')
+    parser.add_argument('--feature-profile', choices=('clinvar', 'screen'), default='clinvar')
+    parser.add_argument('--model-dir', type=Path, help='Directory for saved codebooks')
     args = parser.parse_args()
     if args.batch_size < 2:
         parser.error('--batch-size must be at least 2 for BatchNorm training')
@@ -2137,10 +2184,18 @@ def main():
         parser.error('--eval-frequency must be positive')
     
     # Set global PCA_MODE
-    global PCA_MODE
+    global PCA_MODE, FEATURE_PROFILE, MODEL_OUTPUT_DIR, SCREEN_SCALER
     PCA_MODE = args.pca
+    FEATURE_PROFILE = args.feature_profile
+    MODEL_SPECIFICATION['feature_profile'] = FEATURE_PROFILE
+    MODEL_OUTPUT_DIR = args.model_dir
+    SCREEN_SCALER = None
+    if FEATURE_PROFILE == 'screen' and PCA_MODE:
+        parser.error('SCREEN uses its configured features directly; omit --pca')
     
     input_path = Path(args.input_path).expanduser()
+    if FEATURE_PROFILE == 'screen' and not input_path.is_dir():
+        parser.error('SCREEN input must be a directory of CADD Parquet chunks')
     
     if not input_path.exists():
         print(f"Error: Path {input_path} not found.")
@@ -2151,6 +2206,9 @@ def main():
     print("="*70)
     print(f"Input: {input_path}")
     print(f"PCA Mode: {'ON' if PCA_MODE else 'OFF'}")
+    print(f"Feature profile: {FEATURE_PROFILE}")
+    if FEATURE_PROFILE == 'screen':
+        print(f"Features ({len(config.SCREEN_NUMERICAL_COLS)}): {config.SCREEN_NUMERICAL_COLS}")
     print(f"Num embeddings: {args.num_embeddings}")
     print(f"Embedding dim: {args.embedding_dim}")
     print(f"Hidden dim: {args.hidden_dim}")
@@ -2190,6 +2248,9 @@ def main():
             print("Error: No training chunks available.")
             sys.exit(1)
         
+        if FEATURE_PROFILE == 'screen':
+            SCREEN_SCALER = fit_screen_scaler(train_chunks)
+
         if args.no_autotune or not val_chunks:
             models = train_vqvae_all_nucleotides_chunked(input_path, train_chunks, args)
             for nucleotide_type, model in models.items():
