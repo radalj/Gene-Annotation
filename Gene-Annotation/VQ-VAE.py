@@ -1560,7 +1560,7 @@ def visualize_clusters_umap(data, clusters, categorical_cols=None, cat_data=None
     # Plot clusters
     unique_clusters = np.unique(clusters)
     n_clusters = len(unique_clusters)
-    cmap = plt.cm.get_cmap('tab20')
+    cmap = plt.get_cmap('tab20')
     colors = [cmap(i % 20) for i in range(n_clusters)]
     
     for i, cluster_id in enumerate(unique_clusters):

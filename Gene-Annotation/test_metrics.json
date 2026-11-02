@@ -1,0 +1,7 @@
+{
+  "silhouette": -0.0008094383239743058,
+  "calinski_harabasz": 248.30442750117106,
+  "davies_bouldin": 2.4682855139562774,
+  "used_clusters": 16,
+  "cluster_sizes": {
+    
