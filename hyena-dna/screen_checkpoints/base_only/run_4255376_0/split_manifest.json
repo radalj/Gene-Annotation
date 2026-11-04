@@ -1,0 +1,61 @@
+{
+  "classes": [
+    "PLS",
+    "pELS",
+    "dELS",
+    "CA-CTCF",
+    "CA-H3K4me3",
+    "CA-TF",
+    "CA",
+    "TF"
+  ],
+  "splits": {
+    "train": {
+      "rows": 2133485,
+      "class_counts": {
+        "dELS": 1331927,
+        "pELS": 229490,
+        "CA": 221688,
+        "CA-CTCF": 113530,
+        "TF": 97561,
+        "CA-H3K4me3": 71670,
+        "PLS": 43813,
+        "CA-TF": 23806
+      },
+      "regions_sha256": "9fb0a169d8b0aa796b1e9dc34b5c140cf6a3e0fc2c774d31539484ed692fefa3"
+    },
+    "val": {
+      "rows": 117372,
+      "class_counts": {
+        "dELS": 72770,
+        "CA": 14674,
+        "pELS": 10258,
+        "CA-CTCF": 7609,
+        "CA-H3K4me3": 4498,
+        "TF": 4252,
+        "PLS": 1926,
+        "CA-TF": 1385
+      },
+      "regions_sha256": "7d7b743073b72fa1e5bd475e3bfefc9177e41fa29a4d7e74c81657d0ec9177bd"
+    },
+    "test": {
+      "rows": 97951,
+      "class_counts": {
+        "dELS": 64486,
+        "pELS": 9711,
+        "CA": 9616,
+        "CA-CTCF": 4892,
+        "TF": 3471,
+        "CA-H3K4me3": 3072,
+        "PLS": 1792,
+        "CA-TF": 911
+      },
+      "regions_sha256": "47dda70457148d203001f2b98385b9ed05cd578eea583b47a66860556b063a13"
+    }
+  },
+  "coordinates": "zero-based half-open BED; fixed centered windows",
+  "genome_pretraining_excluded_chromosomes": [
+    "8",
+    "9"
+  ]
+}
