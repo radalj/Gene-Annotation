@@ -1,0 +1,26 @@
+{
+  "objective": "causal next-nucleotide prediction",
+  "genome_test": {
+    "nll": 1.167374016110147,
+    "perplexity": 3.2135428371433257,
+    "accuracy": 0.45747281192393785,
+    "macro_f1": 0.429877547772473,
+    "n_targets": 23330816
+  },
+  "total_optimizer_steps": 1207,
+  "total_seen_windows": 77188,
+  "total_seen_targets": 2529155828,
+  "best_checkpoint_progress": {
+    "epoch": 1,
+    "optimizer_step": 1207,
+    "seen_windows": 77188,
+    "seen_targets": 2529155828,
+    "train_loss": 1.1531262966589138,
+    "val_nll": 1.161512883208087,
+    "val_perplexity": 3.1947629250307292,
+    "val_accuracy": 0.45867529541287194,
+    "val_macro_f1": 0.4454198587743526,
+    "val_n_targets": 29458432
+  },
+  "genome_manifest": "/cta/users/rad.jar83/Gene-Annotation/hyena-dna/screen_checkpoints/kmeans/run_4256767_single/genome_data/manifest.json"
+}

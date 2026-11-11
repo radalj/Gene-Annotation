@@ -1,0 +1,65 @@
+{
+  "args": {
+    "screen_bed": "/cta/users/rad.jar83/datasets/screen_ccre_grch38_registry_v4/GRCh38-cCREs.all.bed",
+    "genome_path": "/cta/users/rad.jar83/datasets/reference/hg38.fa",
+    "tokens_dir": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/Kmeans/screen",
+    "token_mode": "kmeans",
+    "checkpoint_dir": "/cta/users/rad.jar83/Gene-Annotation/hyena-dna/screen_checkpoints/kmeans/run_4256767_single",
+    "val_chromosomes": [
+      "8"
+    ],
+    "test_chromosomes": [
+      "9"
+    ],
+    "length": 512,
+    "clusters": 256,
+    "seed": 42,
+    "device": "cuda",
+    "batch_size": 16,
+    "num_workers": 0,
+    "epochs": 20,
+    "patience": 5,
+    "lr": 5e-05,
+    "d_model": 256,
+    "n_layer": 4,
+    "d_inner": 1024,
+    "weight_decay": 0.1,
+    "warmup_fraction": 0.1,
+    "grad_clip": 1.0,
+    "pretrain_epochs": 1,
+    "pretrain_steps": 0,
+    "pretrain_length": 32768,
+    "pretrain_batch_size": 1,
+    "pretrain_lr": 0.0006,
+    "grad_accum_steps": 64,
+    "pretrain_eval_every": 1000,
+    "pretrain_eval_windows": 2048,
+    "genome_block_size": 1048576,
+    "genome_val_frac": 0.01,
+    "genome_test_frac": 0.01,
+    "max_unknown_fraction": 0.1,
+    "annotation_conflicts": "missing",
+    "prepare_only": false
+  },
+  "model_config": {
+    "length": 32768,
+    "clusters": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "d_inner": 1024,
+    "token_mode": "kmeans",
+    "pretraining_objective": "causal_next_nucleotide"
+  },
+  "classes": [
+    "PLS",
+    "pELS",
+    "dELS",
+    "CA-CTCF",
+    "CA-H3K4me3",
+    "CA-TF",
+    "CA",
+    "TF"
+  ],
+  "initial_state_sha256": "bd14fe987d31b4bc4f1974a793f5829ea47789850435c3961b6f3beefc0839ef",
+  "caution": "Existing annotation codebooks used random chunk splits; their held-out chromosome independence is not established. Causal safety of annotation sources also needs audit."
+}
