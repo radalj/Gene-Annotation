@@ -1,0 +1,26 @@
+[
+  {
+    "epoch": 1,
+    "optimizer_step": 1000,
+    "seen_windows": 64000,
+    "seen_targets": 2097034430,
+    "train_loss": 1.2173023278537758,
+    "val_nll": 1.1599119757783825,
+    "val_perplexity": 3.189652497080402,
+    "val_accuracy": 0.4596169273367978,
+    "val_macro_f1": 0.446315849868449,
+    "val_n_targets": 29458432
+  },
+  {
+    "epoch": 1,
+    "optimizer_step": 1207,
+    "seen_windows": 77188,
+    "seen_targets": 2529155828,
+    "train_loss": 1.147862893783435,
+    "val_nll": 1.1573474255366638,
+    "val_perplexity": 3.181482953078573,
+    "val_accuracy": 0.4610434458969167,
+    "val_macro_f1": 0.4476715738269883,
+    "val_n_targets": 29458432
+  }
+]

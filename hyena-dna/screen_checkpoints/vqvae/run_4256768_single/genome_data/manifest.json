@@ -1,0 +1,1486 @@
+{
+  "settings": {
+    "format_version": 2,
+    "fasta": [
+      {
+        "path": "/cta/users/rad.jar83/datasets/reference/hg38.fa",
+        "size": 3273481150,
+        "mtime_ns": 1389849252000000000
+      }
+    ],
+    "tokens": [
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_01.parquet",
+        "size": 73684466,
+        "mtime_ns": 1793604130000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_02.parquet",
+        "size": 73676738,
+        "mtime_ns": 1793604195000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_03.parquet",
+        "size": 72860837,
+        "mtime_ns": 1793604277000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_04.parquet",
+        "size": 72006838,
+        "mtime_ns": 1793604360000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_05.parquet",
+        "size": 73674546,
+        "mtime_ns": 1793604444000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_06.parquet",
+        "size": 73634267,
+        "mtime_ns": 1793604528000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_07.parquet",
+        "size": 73663207,
+        "mtime_ns": 1793604611000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_08.parquet",
+        "size": 73580040,
+        "mtime_ns": 1793604726000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_09.parquet",
+        "size": 73683825,
+        "mtime_ns": 1793604837000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr10_10.parquet",
+        "size": 73712627,
+        "mtime_ns": 1793604953000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_01.parquet",
+        "size": 74305898,
+        "mtime_ns": 1793605036000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_02.parquet",
+        "size": 74287196,
+        "mtime_ns": 1793605155000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_03.parquet",
+        "size": 74325985,
+        "mtime_ns": 1793605267000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_04.parquet",
+        "size": 70716026,
+        "mtime_ns": 1793605322000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_05.parquet",
+        "size": 73347224,
+        "mtime_ns": 1793605416000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_06.parquet",
+        "size": 74284257,
+        "mtime_ns": 1793605511000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_07.parquet",
+        "size": 74301372,
+        "mtime_ns": 1793605567000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_08.parquet",
+        "size": 74314758,
+        "mtime_ns": 1793605664000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_09.parquet",
+        "size": 74333130,
+        "mtime_ns": 1793605720000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr11_10.parquet",
+        "size": 74339817,
+        "mtime_ns": 1793605819000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_01.parquet",
+        "size": 73568720,
+        "mtime_ns": 1793605874000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_02.parquet",
+        "size": 73569953,
+        "mtime_ns": 1793605929000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_03.parquet",
+        "size": 70646942,
+        "mtime_ns": 1793606032000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_04.parquet",
+        "size": 73478812,
+        "mtime_ns": 1793606142000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_05.parquet",
+        "size": 73452966,
+        "mtime_ns": 1793606245000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_06.parquet",
+        "size": 73600807,
+        "mtime_ns": 1793606301000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_07.parquet",
+        "size": 73572323,
+        "mtime_ns": 1793606383000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_08.parquet",
+        "size": 73619004,
+        "mtime_ns": 1793606439000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_09.parquet",
+        "size": 73574099,
+        "mtime_ns": 1793606495000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr12_10.parquet",
+        "size": 73597782,
+        "mtime_ns": 1793606588000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_01.parquet",
+        "size": 52336419,
+        "mtime_ns": 1793606623000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_02.parquet",
+        "size": 54307980,
+        "mtime_ns": 1793606658000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_03.parquet",
+        "size": 54294750,
+        "mtime_ns": 1793606693000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_04.parquet",
+        "size": 54272796,
+        "mtime_ns": 1793606728000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_05.parquet",
+        "size": 54281627,
+        "mtime_ns": 1793606763000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_06.parquet",
+        "size": 54316325,
+        "mtime_ns": 1793606798000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_07.parquet",
+        "size": 54281206,
+        "mtime_ns": 1793606832000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_08.parquet",
+        "size": 54307266,
+        "mtime_ns": 1793606867000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_09.parquet",
+        "size": 54309833,
+        "mtime_ns": 1793606903000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr13_10.parquet",
+        "size": 54310327,
+        "mtime_ns": 1793606969000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_01.parquet",
+        "size": 48134974,
+        "mtime_ns": 1793607025000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_02.parquet",
+        "size": 50105209,
+        "mtime_ns": 1793607080000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_03.parquet",
+        "size": 50068821,
+        "mtime_ns": 1793607137000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_04.parquet",
+        "size": 50064263,
+        "mtime_ns": 1793607194000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_05.parquet",
+        "size": 50089882,
+        "mtime_ns": 1793607248000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_06.parquet",
+        "size": 50078922,
+        "mtime_ns": 1793607305000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_07.parquet",
+        "size": 50125494,
+        "mtime_ns": 1793607362000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_08.parquet",
+        "size": 50131471,
+        "mtime_ns": 1793607417000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_09.parquet",
+        "size": 50142922,
+        "mtime_ns": 1793607473000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr14_10.parquet",
+        "size": 50105983,
+        "mtime_ns": 1793607530000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_01.parquet",
+        "size": 44162465,
+        "mtime_ns": 1793607575000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_02.parquet",
+        "size": 46861492,
+        "mtime_ns": 1793607620000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_03.parquet",
+        "size": 46828226,
+        "mtime_ns": 1793607665000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_04.parquet",
+        "size": 46746111,
+        "mtime_ns": 1793607710000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_05.parquet",
+        "size": 46841890,
+        "mtime_ns": 1793607753000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_06.parquet",
+        "size": 46880229,
+        "mtime_ns": 1793607798000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_07.parquet",
+        "size": 46855339,
+        "mtime_ns": 1793607842000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_08.parquet",
+        "size": 46846753,
+        "mtime_ns": 1793607885000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_09.parquet",
+        "size": 46866128,
+        "mtime_ns": 1793607929000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr15_10.parquet",
+        "size": 46899362,
+        "mtime_ns": 1793607974000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_01.parquet",
+        "size": 45249741,
+        "mtime_ns": 1793608015000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_02.parquet",
+        "size": 45244064,
+        "mtime_ns": 1793608057000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_03.parquet",
+        "size": 45221803,
+        "mtime_ns": 1793608098000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_04.parquet",
+        "size": 45019731,
+        "mtime_ns": 1793608140000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_05.parquet",
+        "size": 42803067,
+        "mtime_ns": 1793608182000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_06.parquet",
+        "size": 45254279,
+        "mtime_ns": 1793608224000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_07.parquet",
+        "size": 45236945,
+        "mtime_ns": 1793608266000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_08.parquet",
+        "size": 45098351,
+        "mtime_ns": 1793608308000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_09.parquet",
+        "size": 45243035,
+        "mtime_ns": 1793608350000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr16_10.parquet",
+        "size": 45255089,
+        "mtime_ns": 1793608392000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_01.parquet",
+        "size": 45773708,
+        "mtime_ns": 1793608435000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_02.parquet",
+        "size": 45833758,
+        "mtime_ns": 1793608480000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_03.parquet",
+        "size": 43594627,
+        "mtime_ns": 1793608522000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_04.parquet",
+        "size": 44291110,
+        "mtime_ns": 1793608565000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_05.parquet",
+        "size": 45712926,
+        "mtime_ns": 1793608600000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_06.parquet",
+        "size": 45751610,
+        "mtime_ns": 1793608625000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_07.parquet",
+        "size": 45802819,
+        "mtime_ns": 1793608651000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_08.parquet",
+        "size": 45787310,
+        "mtime_ns": 1793608677000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_09.parquet",
+        "size": 45849520,
+        "mtime_ns": 1793608703000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr17_10.parquet",
+        "size": 45843436,
+        "mtime_ns": 1793608728000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_01.parquet",
+        "size": 44317438,
+        "mtime_ns": 1793608752000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_02.parquet",
+        "size": 43795781,
+        "mtime_ns": 1793608777000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_03.parquet",
+        "size": 40010902,
+        "mtime_ns": 1793608801000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_04.parquet",
+        "size": 44335856,
+        "mtime_ns": 1793608826000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_05.parquet",
+        "size": 44321781,
+        "mtime_ns": 1793608850000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_06.parquet",
+        "size": 44335861,
+        "mtime_ns": 1793608874000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_07.parquet",
+        "size": 44345285,
+        "mtime_ns": 1793608898000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_08.parquet",
+        "size": 44355311,
+        "mtime_ns": 1793608922000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_09.parquet",
+        "size": 44346884,
+        "mtime_ns": 1793608946000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr18_10.parquet",
+        "size": 44342120,
+        "mtime_ns": 1793608970000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_01.parquet",
+        "size": 32404545,
+        "mtime_ns": 1793608982000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_02.parquet",
+        "size": 32362133,
+        "mtime_ns": 1793608994000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_03.parquet",
+        "size": 32383186,
+        "mtime_ns": 1793609007000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_04.parquet",
+        "size": 32135229,
+        "mtime_ns": 1793609019000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_05.parquet",
+        "size": 29433061,
+        "mtime_ns": 1793609031000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_06.parquet",
+        "size": 32378339,
+        "mtime_ns": 1793609044000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_07.parquet",
+        "size": 32302698,
+        "mtime_ns": 1793609056000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_08.parquet",
+        "size": 32315395,
+        "mtime_ns": 1793609068000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_09.parquet",
+        "size": 32334550,
+        "mtime_ns": 1793609080000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr19_10.parquet",
+        "size": 32364606,
+        "mtime_ns": 1793609093000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_01.parquet",
+        "size": 127276418,
+        "mtime_ns": 1793609175000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_02.parquet",
+        "size": 127087749,
+        "mtime_ns": 1793609281000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_03.parquet",
+        "size": 127183831,
+        "mtime_ns": 1793609406000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_04.parquet",
+        "size": 127213687,
+        "mtime_ns": 1793609543000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_05.parquet",
+        "size": 127163064,
+        "mtime_ns": 1793609674000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_06.parquet",
+        "size": 124079355,
+        "mtime_ns": 1793609804000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_07.parquet",
+        "size": 127127760,
+        "mtime_ns": 1793609939000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_08.parquet",
+        "size": 127254040,
+        "mtime_ns": 1793610078000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_09.parquet",
+        "size": 127291141,
+        "mtime_ns": 1793610210000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr1_10.parquet",
+        "size": 127227488,
+        "mtime_ns": 1793610378000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_01.parquet",
+        "size": 35489735,
+        "mtime_ns": 1793610392000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_02.parquet",
+        "size": 35515894,
+        "mtime_ns": 1793610405000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_03.parquet",
+        "size": 35509437,
+        "mtime_ns": 1793610419000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_04.parquet",
+        "size": 35494515,
+        "mtime_ns": 1793610432000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_05.parquet",
+        "size": 32688950,
+        "mtime_ns": 1793610446000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_06.parquet",
+        "size": 35435344,
+        "mtime_ns": 1793610459000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_07.parquet",
+        "size": 35519356,
+        "mtime_ns": 1793610473000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_08.parquet",
+        "size": 35512122,
+        "mtime_ns": 1793610486000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_09.parquet",
+        "size": 35516440,
+        "mtime_ns": 1793610500000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr20_10.parquet",
+        "size": 35527438,
+        "mtime_ns": 1793610513000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_01.parquet",
+        "size": 21700165,
+        "mtime_ns": 1793610522000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_02.parquet",
+        "size": 20256647,
+        "mtime_ns": 1793610530000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_03.parquet",
+        "size": 22177882,
+        "mtime_ns": 1793610539000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_04.parquet",
+        "size": 22198060,
+        "mtime_ns": 1793610547000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_05.parquet",
+        "size": 22202116,
+        "mtime_ns": 1793610556000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_06.parquet",
+        "size": 22198832,
+        "mtime_ns": 1793610564000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_07.parquet",
+        "size": 22202986,
+        "mtime_ns": 1793610573000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_08.parquet",
+        "size": 22204269,
+        "mtime_ns": 1793610581000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_09.parquet",
+        "size": 22200612,
+        "mtime_ns": 1793610590000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr21_10.parquet",
+        "size": 22184708,
+        "mtime_ns": 1793610598000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_01.parquet",
+        "size": 19567619,
+        "mtime_ns": 1793610606000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_02.parquet",
+        "size": 21448186,
+        "mtime_ns": 1793610614000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_03.parquet",
+        "size": 21673168,
+        "mtime_ns": 1793610623000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_04.parquet",
+        "size": 21698879,
+        "mtime_ns": 1793610631000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_05.parquet",
+        "size": 21690844,
+        "mtime_ns": 1793610640000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_06.parquet",
+        "size": 21653241,
+        "mtime_ns": 1793610648000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_07.parquet",
+        "size": 21690327,
+        "mtime_ns": 1793610656000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_08.parquet",
+        "size": 21628767,
+        "mtime_ns": 1793610665000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_09.parquet",
+        "size": 21717187,
+        "mtime_ns": 1793610673000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr22_10.parquet",
+        "size": 21707108,
+        "mtime_ns": 1793610681000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_01.parquet",
+        "size": 132899344,
+        "mtime_ns": 1793610794000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_02.parquet",
+        "size": 132824344,
+        "mtime_ns": 1793610932000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_03.parquet",
+        "size": 132789840,
+        "mtime_ns": 1793611074000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_04.parquet",
+        "size": 130556581,
+        "mtime_ns": 1793611214000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_05.parquet",
+        "size": 132796106,
+        "mtime_ns": 1793611352000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_06.parquet",
+        "size": 132781123,
+        "mtime_ns": 1793611491000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_07.parquet",
+        "size": 132804882,
+        "mtime_ns": 1793611630000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_08.parquet",
+        "size": 132772846,
+        "mtime_ns": 1793611811000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_09.parquet",
+        "size": 132777494,
+        "mtime_ns": 1793611898000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr2_10.parquet",
+        "size": 132876301,
+        "mtime_ns": 1793612050000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_01.parquet",
+        "size": 109409965,
+        "mtime_ns": 1793612174000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_02.parquet",
+        "size": 109393629,
+        "mtime_ns": 1793612237000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_03.parquet",
+        "size": 109051475,
+        "mtime_ns": 1793612300000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_04.parquet",
+        "size": 109460128,
+        "mtime_ns": 1793612363000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_05.parquet",
+        "size": 106687216,
+        "mtime_ns": 1793612425000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_06.parquet",
+        "size": 109325845,
+        "mtime_ns": 1793612488000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_07.parquet",
+        "size": 109277399,
+        "mtime_ns": 1793612551000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_08.parquet",
+        "size": 109349891,
+        "mtime_ns": 1793612614000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_09.parquet",
+        "size": 109390229,
+        "mtime_ns": 1793612676000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr3_10.parquet",
+        "size": 109409099,
+        "mtime_ns": 1793612739000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_01.parquet",
+        "size": 104906155,
+        "mtime_ns": 1793612797000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_02.parquet",
+        "size": 105014569,
+        "mtime_ns": 1793612856000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_03.parquet",
+        "size": 102958392,
+        "mtime_ns": 1793612914000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_04.parquet",
+        "size": 104805584,
+        "mtime_ns": 1793612972000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_05.parquet",
+        "size": 104918664,
+        "mtime_ns": 1793613029000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_06.parquet",
+        "size": 104890255,
+        "mtime_ns": 1793613087000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_07.parquet",
+        "size": 104919293,
+        "mtime_ns": 1793613145000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_08.parquet",
+        "size": 104928699,
+        "mtime_ns": 1793613203000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_09.parquet",
+        "size": 104948728,
+        "mtime_ns": 1793613260000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr4_10.parquet",
+        "size": 104983210,
+        "mtime_ns": 1793613318000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_01.parquet",
+        "size": 100339525,
+        "mtime_ns": 1793613371000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_02.parquet",
+        "size": 100248843,
+        "mtime_ns": 1793613424000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_03.parquet",
+        "size": 96810215,
+        "mtime_ns": 1793613477000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_04.parquet",
+        "size": 100213551,
+        "mtime_ns": 1793613530000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_05.parquet",
+        "size": 100274237,
+        "mtime_ns": 1793613583000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_06.parquet",
+        "size": 100218947,
+        "mtime_ns": 1793613637000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_07.parquet",
+        "size": 100231280,
+        "mtime_ns": 1793613690000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_08.parquet",
+        "size": 100125758,
+        "mtime_ns": 1793613743000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_09.parquet",
+        "size": 100278495,
+        "mtime_ns": 1793613796000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr5_10.parquet",
+        "size": 100289938,
+        "mtime_ns": 1793613849000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_01.parquet",
+        "size": 94186282,
+        "mtime_ns": 1793613897000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_02.parquet",
+        "size": 94080771,
+        "mtime_ns": 1793613974000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_03.parquet",
+        "size": 94112946,
+        "mtime_ns": 1793614053000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_04.parquet",
+        "size": 92708184,
+        "mtime_ns": 1793614100000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_05.parquet",
+        "size": 93996516,
+        "mtime_ns": 1793614148000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_06.parquet",
+        "size": 94032598,
+        "mtime_ns": 1793614195000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_07.parquet",
+        "size": 94087585,
+        "mtime_ns": 1793614243000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_08.parquet",
+        "size": 94132806,
+        "mtime_ns": 1793614291000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_09.parquet",
+        "size": 94155271,
+        "mtime_ns": 1793614338000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr6_10.parquet",
+        "size": 94155708,
+        "mtime_ns": 1793614386000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_01.parquet",
+        "size": 88018097,
+        "mtime_ns": 1793614428000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_02.parquet",
+        "size": 88026037,
+        "mtime_ns": 1793614470000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_03.parquet",
+        "size": 88016694,
+        "mtime_ns": 1793614512000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_04.parquet",
+        "size": 84328399,
+        "mtime_ns": 1793614554000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_05.parquet",
+        "size": 87895424,
+        "mtime_ns": 1793614596000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_06.parquet",
+        "size": 87946389,
+        "mtime_ns": 1793614639000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_07.parquet",
+        "size": 87940759,
+        "mtime_ns": 1793614681000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_08.parquet",
+        "size": 87992358,
+        "mtime_ns": 1793614723000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_09.parquet",
+        "size": 88024094,
+        "mtime_ns": 1793614765000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr7_10.parquet",
+        "size": 88027716,
+        "mtime_ns": 1793614807000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_01.parquet",
+        "size": 79934462,
+        "mtime_ns": 1793614841000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_02.parquet",
+        "size": 80029514,
+        "mtime_ns": 1793614875000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_03.parquet",
+        "size": 79879913,
+        "mtime_ns": 1793614910000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_04.parquet",
+        "size": 77683473,
+        "mtime_ns": 1793614944000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_05.parquet",
+        "size": 79962047,
+        "mtime_ns": 1793614977000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_06.parquet",
+        "size": 79956995,
+        "mtime_ns": 1793615012000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_07.parquet",
+        "size": 79959734,
+        "mtime_ns": 1793615047000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_08.parquet",
+        "size": 79964517,
+        "mtime_ns": 1793615093000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_09.parquet",
+        "size": 80014377,
+        "mtime_ns": 1793615127000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr8_10.parquet",
+        "size": 80009396,
+        "mtime_ns": 1793615162000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_01.parquet",
+        "size": 67352251,
+        "mtime_ns": 1793615187000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_02.parquet",
+        "size": 67346623,
+        "mtime_ns": 1793615212000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_03.parquet",
+        "size": 67297405,
+        "mtime_ns": 1793615237000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_04.parquet",
+        "size": 64931345,
+        "mtime_ns": 1793615263000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_05.parquet",
+        "size": 67264243,
+        "mtime_ns": 1793615288000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_06.parquet",
+        "size": 67358557,
+        "mtime_ns": 1793615313000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_07.parquet",
+        "size": 67304917,
+        "mtime_ns": 1793615338000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_08.parquet",
+        "size": 67342393,
+        "mtime_ns": 1793615364000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_09.parquet",
+        "size": 67384561,
+        "mtime_ns": 1793615389000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chr9_10.parquet",
+        "size": 67342660,
+        "mtime_ns": 1793615414000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_01.parquet",
+        "size": 85487889,
+        "mtime_ns": 1793615454000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_02.parquet",
+        "size": 85531572,
+        "mtime_ns": 1793615495000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_03.parquet",
+        "size": 85494310,
+        "mtime_ns": 1793615534000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_04.parquet",
+        "size": 80710131,
+        "mtime_ns": 1793615575000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_05.parquet",
+        "size": 83381662,
+        "mtime_ns": 1793615615000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_06.parquet",
+        "size": 84634915,
+        "mtime_ns": 1793615656000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_07.parquet",
+        "size": 84866861,
+        "mtime_ns": 1793615696000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_08.parquet",
+        "size": 85226413,
+        "mtime_ns": 1793615737000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_09.parquet",
+        "size": 85265782,
+        "mtime_ns": 1793615777000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrX_10.parquet",
+        "size": 85290854,
+        "mtime_ns": 1793615817000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_01.parquet",
+        "size": 14559846,
+        "mtime_ns": 1793615822000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_02.parquet",
+        "size": 14604123,
+        "mtime_ns": 1793615828000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_03.parquet",
+        "size": 14472583,
+        "mtime_ns": 1793615834000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_04.parquet",
+        "size": 14022198,
+        "mtime_ns": 1793615839000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_05.parquet",
+        "size": 14322048,
+        "mtime_ns": 1793615845000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_06.parquet",
+        "size": 14557213,
+        "mtime_ns": 1793615850000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_07.parquet",
+        "size": 14379200,
+        "mtime_ns": 1793615856000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_08.parquet",
+        "size": 13946379,
+        "mtime_ns": 1793615861000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_09.parquet",
+        "size": 14438041,
+        "mtime_ns": 1793615867000000000
+      },
+      {
+        "path": "/cta/users/rad.jar83/Gene-Annotation/Gene-Annotation/tokens/VQVAE/screen/chrY_10.parquet",
+        "size": 14407204,
+        "mtime_ns": 1793615872000000000
+      }
+    ],
+    "token_mode": "vqvae",
+    "clusters": 256,
+    "length": 32768,
+    "block_size": 1048576,
+    "val_frac": 0.01,
+    "test_frac": 0.01,
+    "seed": 42,
+    "max_unknown_fraction": 0.1,
+    "annotation_conflicts": "missing",
+    "excluded_clinvar_val_test_intervals": {
+      "8": [
+        [
+          0,
+          999999999999
+        ]
+      ],
+      "9": [
+        [
+          0,
+          999999999999
+        ]
+      ]
+    }
+  },
+  "chromosomes": {
+    "1": {
+      "file": "chr1.tokens.bin",
+      "length": 248956422,
+      "known_bases": 230481012,
+      "reference_sha256": "88f58b96662148a8d08fcb51e2ce485f65b812a23d749ff0c25ad781511e9b35",
+      "annotated_bases": 230481012,
+      "ambiguous_annotation_bases": 0
+    },
+    "10": {
+      "file": "chr10.tokens.bin",
+      "length": 133797422,
+      "known_bases": 133262962,
+      "reference_sha256": "5eff0ff049edb837cb346a8d5a0fec6af580ff24cae9335355affdee79bb6515",
+      "annotated_bases": 133262962,
+      "ambiguous_annotation_bases": 0
+    },
+    "11": {
+      "file": "chr11.tokens.bin",
+      "length": 135086622,
+      "known_bases": 134533742,
+      "reference_sha256": "3fa97cf1bf81576e7c3fca83a4e832a0659629b793f5f08cf90d7f80d84158fd",
+      "annotated_bases": 134533742,
+      "ambiguous_annotation_bases": 0
+    },
+    "12": {
+      "file": "chr12.tokens.bin",
+      "length": 133275309,
+      "known_bases": 133137816,
+      "reference_sha256": "aad22ef00b562dbc88aecb429374166b90d7ce3a8b5c3a2ce7f83b4b91f75ad2",
+      "annotated_bases": 133137816,
+      "ambiguous_annotation_bases": 0
+    },
+    "13": {
+      "file": "chr13.tokens.bin",
+      "length": 114364328,
+      "known_bases": 97983125,
+      "reference_sha256": "f29254e7b753106ffa4d8757c75191406bb3f9e89d3734693c03ccd58bd63a03",
+      "annotated_bases": 97983125,
+      "ambiguous_annotation_bases": 0
+    },
+    "14": {
+      "file": "chr14.tokens.bin",
+      "length": 107043718,
+      "known_bases": 90568149,
+      "reference_sha256": "9b33da39bf19b41b8b4cf3b1bf63ad31cc999d44be450c07601901fd9d41dbb1",
+      "annotated_bases": 90568149,
+      "ambiguous_annotation_bases": 0
+    },
+    "15": {
+      "file": "chr15.tokens.bin",
+      "length": 101991189,
+      "known_bases": 84641325,
+      "reference_sha256": "6304f7e485fc0a5e1205a330d0774d5c4c717029c35f58a723d87fd530a3b67c",
+      "annotated_bases": 84641325,
+      "ambiguous_annotation_bases": 0
+    },
+    "16": {
+      "file": "chr16.tokens.bin",
+      "length": 90338345,
+      "known_bases": 81805943,
+      "reference_sha256": "d9f549f2ebd3a78ff83c5b319bf5f2fc1ce788c5f1858e0ed0f21099dfd7471d",
+      "annotated_bases": 81805943,
+      "ambiguous_annotation_bases": 0
+    },
+    "17": {
+      "file": "chr17.tokens.bin",
+      "length": 83257441,
+      "known_bases": 82920204,
+      "reference_sha256": "f291bc35236e01d0dd841925b5dd690cd905d77ca6a8d83e0e6d4fc0b3f58384",
+      "annotated_bases": 82920204,
+      "ambiguous_annotation_bases": 0
+    },
+    "18": {
+      "file": "chr18.tokens.bin",
+      "length": 80373285,
+      "known_bases": 80089605,
+      "reference_sha256": "0c20711724717ee5fd8dbe1b83f56598c3e4f405635b1059cf2a7bd8591bd78c",
+      "annotated_bases": 80089605,
+      "ambiguous_annotation_bases": 0
+    },
+    "19": {
+      "file": "chr19.tokens.bin",
+      "length": 58617616,
+      "known_bases": 58440758,
+      "reference_sha256": "9fdc5ccb979b37e1b3cb9fa1dd9f49e2fe0596943f48a2de0342d2ccd8cab4b7",
+      "annotated_bases": 58440758,
+      "ambiguous_annotation_bases": 0
+    },
+    "2": {
+      "file": "chr2.tokens.bin",
+      "length": 242193529,
+      "known_bases": 240548228,
+      "reference_sha256": "bb40dad1b6979c5820a851dcf031c07793c83015013291f6fe70e436d28698ad",
+      "annotated_bases": 240548228,
+      "ambiguous_annotation_bases": 0
+    },
+    "20": {
+      "file": "chr20.tokens.bin",
+      "length": 64444167,
+      "known_bases": 63944257,
+      "reference_sha256": "1bd402266d6bef2ddf8661cab43d8960688948b216c1c0877cf3973925a7bb5e",
+      "annotated_bases": 63944257,
+      "ambiguous_annotation_bases": 0
+    },
+    "21": {
+      "file": "chr21.tokens.bin",
+      "length": 46709983,
+      "known_bases": 40088619,
+      "reference_sha256": "bbe8c62ad666600589bd6276a7f3393cd75bdf42a0a7bd7d9ae9e23fd7d3d014",
+      "annotated_bases": 40088619,
+      "ambiguous_annotation_bases": 0
+    },
+    "22": {
+      "file": "chr22.tokens.bin",
+      "length": 50818468,
+      "known_bases": 39159777,
+      "reference_sha256": "60d9676d8b79f142aaa7154087f66f6540a96c644d7e16aab36e7cd4af58de64",
+      "annotated_bases": 39159777,
+      "ambiguous_annotation_bases": 0
+    },
+    "3": {
+      "file": "chr3.tokens.bin",
+      "length": 198295559,
+      "known_bases": 198100135,
+      "reference_sha256": "6521705ef715f7d5129e3165a5d87fa301b0e9ced23c48a11178ff9c6cb83a8a",
+      "annotated_bases": 198100135,
+      "ambiguous_annotation_bases": 0
+    },
+    "4": {
+      "file": "chr4.tokens.bin",
+      "length": 190214555,
+      "known_bases": 189752667,
+      "reference_sha256": "bb6006ff03995196a7c0761f0da8cb3eda98cb95d2b4f1c28818713e0c85f565",
+      "annotated_bases": 189752667,
+      "ambiguous_annotation_bases": 0
+    },
+    "5": {
+      "file": "chr5.tokens.bin",
+      "length": 181538259,
+      "known_bases": 181265378,
+      "reference_sha256": "e25094622499e46b912057e1b737ad3a8ac0e5a0219e2c0428a62b71107ca5a4",
+      "annotated_bases": 181265378,
+      "ambiguous_annotation_bases": 0
+    },
+    "6": {
+      "file": "chr6.tokens.bin",
+      "length": 170805979,
+      "known_bases": 170078522,
+      "reference_sha256": "1d4e49bf4019c5357cc1b2753e13d4fcfccc6fb79db3689eb8d6da38ecd18762",
+      "annotated_bases": 170078522,
+      "ambiguous_annotation_bases": 0
+    },
+    "7": {
+      "file": "chr7.tokens.bin",
+      "length": 159345973,
+      "known_bases": 158970131,
+      "reference_sha256": "4ab4a521665fa316d2513352f38f1aaf6fb8d8528c725d0b0ce0b0b26aff2368",
+      "annotated_bases": 158970131,
+      "ambiguous_annotation_bases": 0
+    },
+    "8": {
+      "file": "chr8.tokens.bin",
+      "length": 145138636,
+      "known_bases": 144768136,
+      "reference_sha256": "3ef4b8179494737d65def11122412b761cac4ad65f6702c2cd87080ea260be0d",
+      "annotated_bases": 144768136,
+      "ambiguous_annotation_bases": 0
+    },
+    "9": {
+      "file": "chr9.tokens.bin",
+      "length": 138394717,
+      "known_bases": 121790550,
+      "reference_sha256": "742b09cce95d29d1622be6a1776528d886f94527751d2f97bb19d3a9a23cccab",
+      "annotated_bases": 121790550,
+      "ambiguous_annotation_bases": 0
+    },
+    "MT": {
+      "file": "chrMT.tokens.bin",
+      "length": 16569,
+      "known_bases": 16568,
+      "reference_sha256": "a03bdd7120f60518ef2d4515af1638ff3ef50c6050ca00d5896f957f2e5bb5de",
+      "annotated_bases": 0,
+      "ambiguous_annotation_bases": 0
+    },
+    "X": {
+      "file": "chrX.tokens.bin",
+      "length": 156040895,
+      "known_bases": 154893029,
+      "reference_sha256": "25282c86f29f668db929d0a64353980f001df65041189290f7c5fdfce695c3a1",
+      "annotated_bases": 154893029,
+      "ambiguous_annotation_bases": 0
+    },
+    "Y": {
+      "file": "chrY.tokens.bin",
+      "length": 57227415,
+      "known_bases": 26415043,
+      "reference_sha256": "f7fb4c333cec61c48671ffc48d52895e45377e0200f33ef79489260612ab4b63",
+      "annotated_bases": 26415043,
+      "ambiguous_annotation_bases": 0
+    }
+  },
+  "chromosome_order": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "2",
+    "20",
+    "21",
+    "22",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "MT",
+    "X",
+    "Y"
+  ],
+  "splits": {
+    "train": {
+      "windows": 77188,
+      "rejected_unknown_windows": 4055,
+      "window_index_sha256": "d3a786caf2d5fba6480583bfd07b44cd7928b16932c727a15c64cc1a7a029c3c"
+    },
+    "val": {
+      "windows": 899,
+      "rejected_unknown_windows": 62,
+      "window_index_sha256": "ffd3ce39a194497b8aef2320ed0635c84af91d65ae0b0b619b8ba8a4a54ae242"
+    },
+    "test": {
+      "windows": 712,
+      "rejected_unknown_windows": 1,
+      "window_index_sha256": "41919dd97b7203057a02815eda13f7d0b4ca900a5d5b8bdabed3b07fdaed2828"
+    }
+  },
+  "ignored_token_rows_outside_reference": 0,
+  "missing_annotation_policy": "Known DNA retains its base with cluster 0; ambiguous DNA is UNKNOWN",
+  "pretraining_objective": "causal next-nucleotide prediction, A/C/G/T targets only"
+}
