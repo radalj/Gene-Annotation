@@ -90,3 +90,16 @@ SCREEN_NUMERICAL_COLS = [
     "ZooPriPhyloP", "ZooVerPhyloP", "ZooRoCC", "ZooUCE",
 ]
 SCREEN_CATEGORICAL_COLS = []
+
+# Cohn annotation-assisted classification. Population tracks summarize
+# neighboring positions and should not be used for causal next-base prediction.
+COHN_NUMERICAL_COLS = [
+    "priPhCons", "mamPhCons", "verPhCons",
+    "priPhyloP", "mamPhyloP", "verPhyloP",
+    "bStatistic", "GerpRS", "GerpRSpval", "GerpN", "GerpS",
+    "ZooPriPhyloP", "ZooVerPhyloP", "ZooRoCC", "ZooUCE",
+    "Dist2Mutation",
+    "Freq100bp", "Rare100bp", "Sngl100bp",
+    "Freq1000bp", "Rare1000bp", "Sngl1000bp",
+    "Freq10000bp", "Rare10000bp", "Sngl10000bp",
+]

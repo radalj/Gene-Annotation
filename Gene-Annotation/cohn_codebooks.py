@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Fit Cohn codebooks on training loci and apply them to all mapped loci."""
+
+import argparse
+import json
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+from sklearn.cluster import MiniBatchKMeans
+from sklearn.preprocessing import StandardScaler
+
+from config import COHN_NUMERICAL_COLS
+from prepare_cohn_cadd import CHROMOSOME, FIT, POSITION, REFERENCE, sha256, write_json
+
+
+BASES = "ACGT"
+CODES = 256
+VQ_PARAMS = dict(num_embeddings=CODES, embedding_dim=64, hidden_dim=128, commitment_cost=0.25)
+TOKEN_SCHEMA = pa.schema([
+    (CHROMOSOME, pa.string()), (POSITION, pa.int32()),
+    (REFERENCE, pa.string()), ("cluster_id", pa.int16()),
+])
+
+
+def features(batch):
+    data = np.column_stack([batch[column].to_numpy() for column in COHN_NUMERICAL_COLS])
+    if not np.isfinite(data).all():
+        raise ValueError("Prepared Cohn features must be finite")
+    return data.astype(np.float32, copy=False)
+
+
+def vq_device():
+    import torch
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is unavailable for Cohn VQ-VAE")
+    torch.ones(1, device="cuda").add_(1)
+    torch.cuda.synchronize()
+    return torch.device("cuda")
+
+
+def train_vqvae(data, seed, epochs, device):
+    import torch
+    from torch.nn import functional as F
+    from torch.utils.data import DataLoader
+
+    from predict_vqvae import VQVAE
+
+    torch.manual_seed(seed)
+    model = VQVAE(len(COHN_NUMERICAL_COLS), **VQ_PARAMS).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    loader = DataLoader(
+        torch.from_numpy(data), batch_size=512, shuffle=True, drop_last=True,
+        generator=torch.Generator().manual_seed(seed),
+    )
+    if not len(loader):
+        raise ValueError("VQ-VAE requires at least one full training batch per base")
+    for epoch in range(1, epochs + 1):
+        total_loss = torch.zeros((), device=device)
+        for batch in loader:
+            x = batch.to(device)
+            optimizer.zero_grad(set_to_none=True)
+            z_e = model.encoder(x)
+            z_q, z_st, _ = model.quantize(z_e)
+            loss = (F.mse_loss(model.decoder(z_st), x) + F.mse_loss(z_q, z_e.detach())
+                    + model.commitment_cost * F.mse_loss(z_e, z_q.detach())
+                    + 1e-2 * z_e.abs().mean())
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            total_loss += loss.detach()
+        epoch_loss = float(total_loss / len(loader))
+        if not np.isfinite(epoch_loss):
+            raise ValueError(f"Non-finite VQ-VAE loss in epoch {epoch}")
+        print(f"  epoch {epoch}/{epochs}: loss={epoch_loss:.6f}", flush=True)
+    return model.cpu().state_dict()
+
+
+def train(args, loci, manifest):
+    model_dir = args.run_dir / "models" / args.method
+    model_dir.mkdir(parents=True, exist_ok=False)
+    device = vq_device() if args.method == "vqvae" else None
+    for base in BASES:
+        table = pq.read_table(loci, columns=COHN_NUMERICAL_COLS,
+                              filters=[(FIT, "=", True), (REFERENCE, "=", base)])
+        count = table.num_rows
+        if count != manifest["fit_counts"][base] or count < CODES:
+            raise ValueError(f"{base}: unexpected eligible training row count {count}")
+        print(f"{args.method} {base}: fitting on {count:,} unique training loci", flush=True)
+        data = features(table)
+        scaler = StandardScaler().fit(data)
+        scaled = scaler.transform(data)
+        if args.method == "kmeans":
+            model = MiniBatchKMeans(n_clusters=CODES, batch_size=8192, n_init=3,
+                                    max_iter=30, random_state=args.seed).fit(scaled)
+            joblib.dump({"model": model, "scaler": scaler}, model_dir / f"{base}.joblib")
+        else:
+            import torch
+
+            state = train_vqvae(scaled, args.seed, args.epochs, device)
+            torch.save({
+                "state_dict": state, "best_params": VQ_PARAMS,
+                "input_dim": len(COHN_NUMERICAL_COLS), "numerical_cols": COHN_NUMERICAL_COLS,
+                "feature_scaler": {"mean": scaler.mean_.tolist(), "scale": scaler.scale_.tolist()},
+                "model_specification": {"feature_profile": "cohn", "feature_mode": "numeric_columns"},
+            }, model_dir / f"{base}.pt")
+    write_json(model_dir / "manifest.json", {
+        "feature_profile": "cohn", "features": COHN_NUMERICAL_COLS, "method": args.method,
+        "loci_sha256": manifest["loci_sha256"], "fit_counts": manifest["fit_counts"],
+        "seed": args.seed, "vqvae_epochs": args.epochs if args.method == "vqvae" else None,
+        "codes_per_base": CODES,
+    })
+
+
+def tokenizer(method, model_dir):
+    if method == "kmeans":
+        models = {base: joblib.load(model_dir / f"{base}.joblib") for base in BASES}
+
+        def encode(base, rows):
+            model = models[base]
+            return model["model"].predict(model["scaler"].transform(rows))
+
+    else:
+        from predict_vqvae import load_vqvae
+
+        device = vq_device()
+        models = {base: load_vqvae(model_dir / f"{base}.pt", device)[0] for base in BASES}
+
+        def encode(base, rows):
+            return models[base].encode_to_indices_batched(rows, batch_size=2048).numpy()
+
+    return encode
+
+
+def generate(args, loci, manifest):
+    model_dir = args.run_dir / "models" / args.method
+    model_manifest = json.loads((model_dir / "manifest.json").read_text())
+    if (model_manifest["loci_sha256"] != manifest["loci_sha256"]
+            or model_manifest["features"] != COHN_NUMERICAL_COLS
+            or model_manifest["method"] != args.method):
+        raise ValueError("Codebooks do not match the prepared Cohn data")
+    encode = tokenizer(args.method, model_dir)
+    output = args.run_dir / "tokens" / args.method
+    output.mkdir(parents=True, exist_ok=False)
+    source = pq.ParquetFile(loci)
+    counts = {base: np.zeros(CODES, dtype=np.int64) for base in BASES}
+    temp = output / "cohn.parquet.tmp"
+    total = 0
+    with pq.ParquetWriter(temp, TOKEN_SCHEMA) as writer:
+        for batch in source.iter_batches(batch_size=65536, columns=[
+            CHROMOSOME, POSITION, REFERENCE, *COHN_NUMERICAL_COLS,
+        ]):
+            refs = batch[REFERENCE].to_numpy(zero_copy_only=False)
+            data = features(batch)
+            ids = np.zeros(batch.num_rows, dtype=np.int16)
+            for base in BASES:
+                mask = refs == base
+                if mask.any():
+                    codes = encode(base, data[mask])
+                    if (codes < 0).any() or (codes >= CODES).any():
+                        raise ValueError(f"{base}: token outside the codebook")
+                    ids[mask] = codes + 1
+                    counts[base] += np.bincount(codes, minlength=CODES)
+            if not ids.all():
+                raise ValueError("Missing code for at least one prepared locus")
+            writer.write_batch(pa.RecordBatch.from_arrays(
+                [batch[CHROMOSOME], batch[POSITION], batch[REFERENCE], pa.array(ids)],
+                schema=TOKEN_SCHEMA,
+            ))
+            total += batch.num_rows
+    if total != source.metadata.num_rows:
+        raise ValueError("Token rows differ from prepared locus rows")
+    path = output / "cohn.parquet"
+    temp.replace(path)
+    write_json(output / "manifest.json", {
+        **model_manifest, "rows": total, "token_sha256": sha256(path),
+        "used_codes": {base: int(np.count_nonzero(count)) for base, count in counts.items()},
+        "code_usage": {base: count.tolist() for base, count in counts.items()},
+        "windows_sha256": manifest["mapping"]["windows_sha256"],
+    })
+    print(f"Wrote {total:,} {args.method} locus tokens to {path}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=["train", "generate"])
+    parser.add_argument("method", choices=["kmeans", "vqvae"])
+    parser.add_argument("--run-dir", required=True, type=Path)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--epochs", type=int, default=5)
+    args = parser.parse_args()
+    if args.epochs < 1:
+        parser.error("--epochs must be positive")
+    directory = args.run_dir / "data"
+    manifest = json.loads((directory / "manifest.json").read_text())
+    loci = directory / "loci.parquet"
+    if (manifest["feature_profile"] != "cohn" or manifest["features"] != COHN_NUMERICAL_COLS
+            or sha256(loci) != manifest["loci_sha256"]):
+        raise ValueError("Prepared Cohn data does not match its feature manifest")
+    if args.stage == "train":
+        train(args, loci, manifest)
+    else:
+        generate(args, loci, manifest)
+
+
+if __name__ == "__main__":
+    main()
