@@ -1,0 +1,22 @@
+{
+  "seed": 2222,
+  "split_seed": 2357,
+  "epochs": 100,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "rc_aug": false,
+  "smoke": false,
+  "benchmark": "ensembl",
+  "annotation_only": false,
+  "pooling": "masked_mean",
+  "annotation": "base_only",
+  "token_sha256": null,
+  "codebook_run": null,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch_version": "2.7.1+cu128",
+  "train_sha256": "8d1c4329c2bc7e63b52b16ba5b1d8b1d851b6e73bde25787a4b6228720e533f6",
+  "pretrained_sha256": "5ce2146c21e9c4baa6bddc4998fd3d029903ae84a563bf80218644082194a12d",
+  "runner_sha256": "cce1677bf6aec174b3523834b5a70b2b6b90708118c1860bac30e44aa1becc79",
+  "backbone_sha256": "2d2ee82f9ed19a6fcc1f8b305b8c42515db5777faf2dc7648df6f12d1ac685a9"
+}

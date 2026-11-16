@@ -1,0 +1,9 @@
+{
+  "winner": "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4",
+  "validation": {
+    "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/run_0ijcMS/base_3e-4": 0.8143214660531202,
+    "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/run_0ijcMS/base_6e-4": 0.814240736255752,
+    "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4": 0.8173084685557439,
+    "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/run_0ijcMS/schedule_sweep/base_3e-4_short": 0.8110115443610236
+  }
+}

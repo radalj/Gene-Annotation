@@ -1,0 +1,17 @@
+{
+  "rows": 30970,
+  "loss": 0.38942909240722656,
+  "accuracy": 0.8277042298999031,
+  "best_epoch": 5,
+  "paper_accuracy": 0.892,
+  "annotation": "base_only",
+  "annotation_only": false,
+  "delta_vs_paper_pp": -6.429577010009691,
+  "test_rows_with_exact_or_reverse_complement_train_match": 11784,
+  "test_sha256": "945c32a7b8086d0132cd685b19d794ab35169b77657bd36588d11f1ce9ddb80e",
+  "without_exact_or_reverse_complement_matches": {
+    "rows": 19186,
+    "loss": 0.39611533284187317,
+    "accuracy": 0.8233607839049307
+  }
+}

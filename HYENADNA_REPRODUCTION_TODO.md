@@ -11,7 +11,7 @@ for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.n
 - [x] Match the benchmark sequences to GRCh38 intervals and record the split.
 - [x] Run the sequence-only baseline and both 25-feature CADD models on the same 6,948 test examples.
 - [x] Compare learning rates `3e-4` and `6e-4` on the same validation split and seed.
-- [ ] **Next:** Evaluate the kmeans checkpoint selected at `3e-4` on the official test set. Keep `6e-4` for DNA only and VQ-VAE.
+- [x] Evaluate all three `3e-4` checkpoints on the official test set.
 - [ ] Repeat the selected sequence-only configuration and both annotation models across matched seeds. Report mean and spread.
 - [ ] Add an annotation-only control and report token coverage by class before attributing the gain to combining sequence with annotations.
 
@@ -27,8 +27,10 @@ for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.n
 | DNA + kmeans | 79.23% | **79.90%** |
 | DNA + VQ-VAE | **79.18%** | 78.71% |
 
-The `3e-4` runs produced validation scores only. The test results above
-are from the original `6e-4` runs.
+The test results above are from the original `6e-4` runs. At `3e-4`,
+test accuracy was 72.81% for DNA only, 78.24% for DNA + kmeans, and
+77.68% for DNA + VQ-VAE. Validation favors `3e-4` for kmeans and
+`6e-4` for DNA only and VQ-VAE.
 
 The sequence-only run is 2.31 percentage points below the paper's 74.2%.
 The annotation runs use extra CADD inputs and are single-seed results.
@@ -43,8 +45,8 @@ HyenaDNA targets are top-1 accuracy in percent.
 - [ ] Coding vs Intergenic: 91.3 (DNABERT reached 92.5)
 - [ ] Human vs Worm: 96.6
 - [ ] Human Enhancers Cohn: 74.2 (first experiment above)
-- [ ] Human Enhancers Ensembl: 89.2
-- [ ] Human Regulatory: 93.8
+- [x] Human Enhancers Ensembl: finished the sequence-only reproduction attempt. The checkpoint selected on validation (`1e-4`, epoch 5) scored 82.77% on the official test split, 6.43 percentage points short of the paper's 89.2%. [Test results](ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4/test_results.json)
+- [ ] **Next paper benchmark:** Human Regulatory (93.8% top-1 accuracy). Use the authors' sequence-only HyenaDNA fine-tuning code and published benchmark split. Check the upstream task configuration against Appendix A.2.1 and document any settings the authors did not specify.
 - [ ] Human Non-TATA Promoters: 96.6
 - [ ] Human OCR Ensembl: 80.9
 - [ ] Reproduce the CNN, DNABERT and GPT comparisons and the Table A.4 scratch, pretraining, 6-mer, and bidirectional ablations.
