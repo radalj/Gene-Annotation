@@ -20,6 +20,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from genome_pretraining import make_optimizer
 from standalone_hyenadna import HyenaDNAModel
+from cohn_annotation_inputs import DNA_STRIDE, JointEmbeddings, annotation_inputs
 
 
 SEQUENCE_LENGTH = 500
@@ -60,10 +61,13 @@ def training_split(sequences, labels, split_seed):
     return train_rows, val_rows
 
 
-def dataset(sequences, labels):
+def dataset(sequences, labels, annotations=None):
     encoded = "".join(sequences).encode("ascii").translate(BASE_IDS)
     tokens = np.frombuffer(encoded, dtype=np.uint8).reshape(-1, SEQUENCE_LENGTH)
-    return TensorDataset(torch.from_numpy(tokens.astype(np.int64)), torch.from_numpy(labels))
+    tokens = tokens.astype(np.int64)
+    if annotations is not None:
+        tokens += annotations.astype(np.int64) * DNA_STRIDE
+    return TensorDataset(torch.from_numpy(tokens), torch.from_numpy(labels))
 
 
 def build_model():
@@ -143,8 +147,15 @@ def metrics(logits, targets):
 def train(args, device):
     sequences, labels = read_split(args.data_dir, "train")
     train_rows, val_rows = training_split(sequences, labels, args.split_seed)
-    train_data = dataset([sequences[i] for i in train_rows], labels[train_rows])
-    val_data = dataset([sequences[i] for i in val_rows], labels[val_rows])
+    annotations, token_hash = None, None
+    if args.annotation != "base_only":
+        annotations, token_hash = annotation_inputs(
+            args.codebook_run, args.annotation, "train", sequences, labels, args.data_dir, val_rows
+        )
+    train_data = dataset([sequences[i] for i in train_rows], labels[train_rows],
+                         None if annotations is None else annotations[train_rows])
+    val_data = dataset([sequences[i] for i in val_rows], labels[val_rows],
+                       None if annotations is None else annotations[val_rows])
     train_loader = DataLoader(
         train_data, batch_size=args.batch_size, shuffle=True,
         generator=torch.Generator().manual_seed(args.seed),
@@ -155,6 +166,8 @@ def train(args, device):
     model = build_model()
     pretrained = args.data_dir / "model.safetensors"
     load_backbone(model, pretrained)
+    if annotations is not None:
+        model.backbone.embeddings = JointEmbeddings(model.backbone.embeddings)
     model.to(device)
     optimizer = make_optimizer(model, args.lr, args.weight_decay)
     epochs = 1 if args.smoke else args.epochs
@@ -168,6 +181,8 @@ def train(args, device):
         "seed": args.seed, "split_seed": args.split_seed, "epochs": epochs,
         "batch_size": args.batch_size, "lr": args.lr, "weight_decay": args.weight_decay,
         "rc_aug": args.rc_aug, "smoke": args.smoke,
+        "annotation": args.annotation, "token_sha256": token_hash,
+        "codebook_run": str(args.codebook_run.resolve()) if args.codebook_run else None,
         "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
         "torch_version": str(torch.__version__),
         "train_sha256": file_hash(args.data_dir / "train.parquet"),
@@ -223,15 +238,24 @@ def evaluate(args, device):
     overlaps = np.array([key in training_groups for key in sequence_groups(sequences)])
 
     model = build_model()
+    annotations = None
+    if config.get("annotation", "base_only") != "base_only":
+        annotations, token_hash = annotation_inputs(
+            Path(config["codebook_run"]), config["annotation"], "test", sequences, labels, args.data_dir
+        )
+        if token_hash != config["token_sha256"]:
+            raise ValueError("Cohn tokens changed after training")
+        model.backbone.embeddings = JointEmbeddings(model.backbone.embeddings)
     checkpoint = torch.load(args.run_dir / "best.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(checkpoint["model"], strict=True)
     model.to(device)
-    loader = DataLoader(dataset(sequences, labels), batch_size=config["batch_size"])
+    loader = DataLoader(dataset(sequences, labels, annotations), batch_size=config["batch_size"])
     logits, targets = predict(model, loader, device)
     results = metrics(logits, targets)
     results.update({
         "best_epoch": checkpoint["epoch"],
         "paper_accuracy": PAPER_ACCURACY,
+        "annotation": config.get("annotation", "base_only"),
         "delta_vs_paper_pp": 100 * (results["accuracy"] - PAPER_ACCURACY),
         "test_rows_with_exact_or_reverse_complement_train_match": int(overlaps.sum()),
         "test_sha256": file_hash(args.data_dir / "test.parquet"),
@@ -267,9 +291,13 @@ def main():
     train_parser.add_argument("--lr", type=float, default=6e-4)
     train_parser.add_argument("--weight-decay", type=float, default=0.1)
     train_parser.add_argument("--rc-aug", action="store_true")
+    train_parser.add_argument("--annotation", choices=["base_only", "kmeans", "vqvae"], default="base_only")
+    train_parser.add_argument("--codebook-run", type=Path)
     train_parser.add_argument("--smoke", action="store_true", help="two train and two validation batches")
     args = parser.parse_args()
     if args.command == "train":
+        if args.annotation != "base_only" and (args.codebook_run is None or args.rc_aug):
+            parser.error("Annotation modes require --codebook-run and use the published strand without --rc-aug")
         if args.run_dir.exists():
             parser.error(f"Run directory already exists: {args.run_dir}")
         if not (args.epochs > 0 and args.batch_size > 0 and args.lr > 0 and args.weight_decay >= 0):
