@@ -30,13 +30,13 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=None):
+def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=None, benchmark="cohn"):
     mapping = json.loads((run / "data" / "mapping.json").read_text())
     windows_path = run / "data" / "windows.parquet"
     token_dir = run / "tokens" / method
     manifest = json.loads((token_dir / "manifest.json").read_text())
-    token_path = token_dir / "cohn.parquet"
-    if (manifest["method"] != method or len(manifest["features"]) != 25
+    token_path = token_dir / f"{benchmark}.parquet"
+    if (manifest["method"] != method or manifest.get("feature_profile") != benchmark
             or mapping["benchmark_sha256"][split] != digest(data_dir / f"{split}.parquet")
             or manifest["windows_sha256"] != mapping["windows_sha256"]
             or digest(windows_path) != mapping["windows_sha256"]
@@ -53,7 +53,7 @@ def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=
         if not np.array_equal(np.sort(indices[is_val]), np.sort(val_rows)):
             raise ValueError("Cohn codebook and Hyena validation splits differ")
 
-    encoded = np.zeros((len(sequences), 500), dtype=np.int16)
+    encoded = np.zeros((len(sequences), max(map(len, sequences))), dtype=np.int16)
     for chrom in sorted(set(windows["chromosome"].to_pylist())):
         chrom_windows = windows.filter(np.asarray(windows["chromosome"]) == chrom)
         tokens = pq.read_table(token_path, filters=[("chromosome", "=", chrom)],
@@ -68,11 +68,13 @@ def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=
             raise ValueError(f"Invalid or duplicate token coordinates on {chrom}")
         for row in chrom_windows.to_pylist():
             i = row["dataset_row"]
+            if row["end"] - row["start"] != len(sequences[i]):
+                raise ValueError(f"Interval length mismatch for {split} row {i}")
             left, right = np.searchsorted(positions, [row["start"] + 1, row["end"] + 1])
             offset = positions[left:right] - row["start"] - 1
             ref = "".join(refs[left:right])
             if row["strand"] == "-":
-                offset = 499 - offset
+                offset = len(sequences[i]) - 1 - offset
                 ref = ref.translate(COMPLEMENT)
             if ref != "".join(sequences[i][j] for j in offset):
                 raise ValueError(f"Reference mismatch at Cohn {split} row {i}")
@@ -80,5 +82,9 @@ def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=
             encoded[i, offset] = ids[left:right] + CODEBOOK_STRIDE * base_ids
     if not encoded.any():
         raise ValueError(f"No annotations matched the Cohn {split} split")
-    print(f"{method} {split}: {np.count_nonzero(encoded) / encoded.size:.2%} token coverage", flush=True)
+    lengths = np.array(list(map(len, sequences)))
+    for label in (0, 1):
+        rows = labels == label
+        coverage = np.count_nonzero(encoded[rows]) / lengths[rows].sum()
+        print(f"{method} {split} label {label}: {coverage:.2%} token coverage", flush=True)
     return encoded, manifest["token_sha256"]

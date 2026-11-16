@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Match Cohn benchmark rows to GRCh38 and extract conservative CADD features."""
+"""Match enhancer benchmark rows to GRCh38 and extract conservative CADD features."""
 
 import argparse
 import csv
@@ -14,17 +14,18 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from config import COHN_NUMERICAL_COLS
+from config import enhancer_columns
 
 
 COORDINATE_REVISION = "605d8539830e16c85abe7826990958303ffc5e1c"
 BASES = np.frombuffer(b"ACGT", dtype=np.uint8)
 CHROMOSOME, POSITION, REFERENCE = "chromosome", "Pos", "Ref"
 FIT = "fit_eligible"
-LOCUS_SCHEMA = pa.schema([
-    (CHROMOSOME, pa.string()), (POSITION, pa.int32()), (REFERENCE, pa.string()),
-    (FIT, pa.bool_()), *((column, pa.float32()) for column in COHN_NUMERICAL_COLS),
-])
+def locus_schema(columns):
+    return pa.schema([
+        (CHROMOSOME, pa.string()), (POSITION, pa.int32()), (REFERENCE, pa.string()),
+        (FIT, pa.bool_()), *((column, pa.float32()) for column in columns),
+    ])
 
 
 class IndexedFasta:
@@ -70,8 +71,8 @@ def map_rows(args):
     # Use the baseline's exact split implementation and dataset row order.
     from train_cohn_hyena import COMPLEMENT, read_split, sequence_groups, training_split
 
-    train_seqs, train_labels = read_split(args.benchmark_dir, "train")
-    test_seqs, test_labels = read_split(args.benchmark_dir, "test")
+    train_seqs, train_labels = read_split(args.benchmark_dir, "train", args.benchmark)
+    test_seqs, test_labels = read_split(args.benchmark_dir, "test", args.benchmark)
     train_indices, val_indices = training_split(train_seqs, train_labels, args.split_seed)
     train_keys, test_keys = sequence_groups(train_seqs), sequence_groups(test_seqs)
     heldout_keys = {train_keys[i] for i in val_indices} | set(test_keys)
@@ -92,7 +93,7 @@ def map_rows(args):
                         chrom = row["region"]
                         start, end = int(row["start"]), int(row["end"])
                         strand = row["strand"]
-                        if end - start != 500 or strand not in ("+", "-"):
+                        if end <= start or strand not in ("+", "-"):
                             raise ValueError(f"Unexpected benchmark interval: {row}")
                         seq = fasta.read(chrom, start, end).decode("ascii")
                         if strand == "-":
@@ -122,7 +123,7 @@ def map_rows(args):
     windows = args.output / "windows.parquet"
     pq.write_table(pa.Table.from_pylist(records), windows)
     summary = {
-        "coordinate_revision": COORDINATE_REVISION, "coordinate_sha256": coordinate_hashes,
+        "benchmark": args.benchmark, "coordinate_revision": COORDINATE_REVISION, "coordinate_sha256": coordinate_hashes,
         "reference": str(args.reference.resolve()), "split_seed": args.split_seed,
         "benchmark_sha256": {split: sha256(args.benchmark_dir / f"{split}.parquet")
                              for split in ("train", "test")},
@@ -166,14 +167,14 @@ def overlapping_groups(parquet, positions):
     return groups
 
 
-def scan_chromosome(shards, positions, refs, chrom):
-    values = np.full((len(positions), len(COHN_NUMERICAL_COLS)), np.nan, dtype=np.float32)
+def scan_chromosome(shards, positions, refs, chrom, feature_columns):
+    values = np.full((len(positions), len(feature_columns)), np.nan, dtype=np.float32)
     seen = np.zeros(len(positions), dtype=bool)
     bad = np.zeros_like(seen)
     for path in shards:
         parquet = pq.ParquetFile(path)
         chrom_col = "#Chrom" if "#Chrom" in parquet.schema.names else "Chrom"
-        columns = [POSITION, REFERENCE, chrom_col, *COHN_NUMERICAL_COLS]
+        columns = [POSITION, REFERENCE, chrom_col, *feature_columns]
         missing = set(columns) - set(parquet.schema.names)
         if missing:
             raise ValueError(f"{path}: missing columns {sorted(missing)}")
@@ -199,7 +200,7 @@ def scan_chromosome(shards, positions, refs, chrom):
                 raise ValueError(f"{path}: CADD Ref differs from GRCh38 at {chrom}:"
                                  f"{positions[offsets[mismatch][0]]}")
             data = np.column_stack([
-                selected[column].to_numpy(zero_copy_only=False) for column in COHN_NUMERICAL_COLS
+                selected[column].to_numpy(zero_copy_only=False) for column in feature_columns
             ])
             data = data.astype(np.float32, copy=False)
             valid = expected & np.isfinite(data).all(axis=1)
@@ -218,9 +219,12 @@ def scan_chromosome(shards, positions, refs, chrom):
 
 
 def extract_loci(args):
+    feature_columns = enhancer_columns(args.benchmark)
+    schema = locus_schema(feature_columns)
     mapping = json.loads((args.output / "mapping.json").read_text())
     windows_file = args.output / "windows.parquet"
-    if (sha256(windows_file) != mapping["windows_sha256"]
+    if (mapping.get("benchmark", "cohn") != args.benchmark
+            or sha256(windows_file) != mapping["windows_sha256"]
             or str(args.reference.resolve()) != mapping["reference"]):
         raise ValueError("Window manifest or reference path differs from the verified mapping")
     windows_by_chrom, shards_by_chrom = defaultdict(list), defaultdict(list)
@@ -234,11 +238,11 @@ def extract_loci(args):
     totals = {chr(base): 0 for base in BASES}
     chrom_stats = {}
     pending = args.output / "loci.parquet.tmp"
-    with IndexedFasta(args.reference) as fasta, pq.ParquetWriter(pending, LOCUS_SCHEMA) as writer:
+    with IndexedFasta(args.reference) as fasta, pq.ParquetWriter(pending, schema) as writer:
         for chrom, windows in sorted(windows_by_chrom.items()):
             positions, refs, fit = position_index(windows, fasta, chrom)
             shards = shards_by_chrom[chrom]
-            values, seen, bad = scan_chromosome(shards, positions, refs, chrom)
+            values, seen, bad = scan_chromosome(shards, positions, refs, chrom, feature_columns)
             keep = seen & ~bad
             for base in BASES:
                 totals[chr(base)] += int((keep & fit & (refs == base)).sum())
@@ -253,14 +257,14 @@ def extract_loci(args):
                 writer.write_table(pa.Table.from_arrays([
                     pa.repeat(pa.scalar(chrom), int(keep.sum())),
                     pa.array(positions[keep]), pa.array(ref_strings.tolist()), pa.array(fit[keep]),
-                    *(pa.array(values[keep, i]) for i in range(len(COHN_NUMERICAL_COLS))),
-                ], schema=LOCUS_SCHEMA))
+                    *(pa.array(values[keep, i]) for i in range(len(feature_columns))),
+                ], schema=schema))
     if min(totals.values()) < 256:
         raise ValueError(f"Insufficient training loci per base: {totals}")
     loci = args.output / "loci.parquet"
     pending.replace(loci)
     write_json(args.output / "manifest.json", {
-        "feature_profile": "cohn", "features": COHN_NUMERICAL_COLS,
+        "feature_profile": args.benchmark, "features": feature_columns,
         "mapping": mapping, "cadd_dir": str(args.cadd_dir.resolve()),
         "loci_sha256": sha256(loci), "fit_counts": totals, "chromosomes": chrom_stats,
     })
@@ -270,6 +274,7 @@ def extract_loci(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["map", "extract"])
+    parser.add_argument("--benchmark", choices=["cohn", "ensembl"], default="cohn")
     parser.add_argument("--benchmark-dir", required=True, type=Path)
     parser.add_argument("--coordinates", type=Path)
     parser.add_argument("--reference", required=True, type=Path)

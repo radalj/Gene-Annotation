@@ -103,3 +103,13 @@ COHN_NUMERICAL_COLS = [
     "Freq1000bp", "Rare1000bp", "Sngl1000bp",
     "Freq10000bp", "Rare10000bp", "Sngl10000bp",
 ]
+
+# Ensembl enhancer classification starts with sitewise conservation. Keep
+# regulatory annotations and broad neighborhood summaries out of this profile.
+ENSEMBL_NUMERICAL_COLS = [
+    "priPhyloP", "mamPhyloP", "verPhyloP", "ZooPriPhyloP", "ZooVerPhyloP",
+]
+
+
+def enhancer_columns(benchmark):
+    return {"cohn": COHN_NUMERICAL_COLS, "ensembl": ENSEMBL_NUMERICAL_COLS}[benchmark]
