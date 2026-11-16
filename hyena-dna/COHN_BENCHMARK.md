@@ -82,12 +82,12 @@ frozen models to the prepared loci in all three splits.
 | `tokens/{kmeans,vqvae}/cohn.parquet` | Chromosome, one-based position, reference base, and code ID (1–256 within each base) |
 | `tokens/{kmeans,vqvae}/manifest.json` | Token counts, code usage, and checksums |
 
-Join tokens to the window manifest by genomic position and account for strand.
-Missing positions have no token row. Compare DNA only, annotations only, and
-DNA plus tokens on the same eligible examples, and report annotation coverage
-by class. The 25-column features include population windows with downstream
-context. Use these tokens for classification and keep them out of causal
+The comparison launcher trains and evaluates DNA only, DNA plus kmeans, or
+DNA plus VQ-VAE. It joins tokens by genomic position and strand, keeps the
+genomic reference base as the codebook identity, and uses a zero annotation
+embedding for missing positions. Both annotation modes add a learned token
+embedding to the pretrained DNA embedding. Population variation features
+include downstream context. Use these tokens for classification and keep them out of causal
 next-base pretraining.
 
-The baseline and annotation-assisted scores are pending. The token jobs
-produce inputs for the annotation-assisted classifier.
+See the [reproduction checklist](../HYENADNA_REPRODUCTION_TODO.md#first-experiment-human-enhancers-cohn) for the test scores and learning-rate comparison.

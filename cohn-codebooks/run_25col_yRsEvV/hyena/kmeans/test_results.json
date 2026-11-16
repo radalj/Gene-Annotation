@@ -1,0 +1,11 @@
+{
+  "rows": 6948,
+  "loss": 0.5048289895057678,
+  "accuracy": 0.7688543465745539,
+  "best_epoch": 6,
+  "paper_accuracy": 0.742,
+  "annotation": "kmeans",
+  "delta_vs_paper_pp": 2.685434657455388,
+  "test_rows_with_exact_or_reverse_complement_train_match": 0,
+  "test_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002"
+}

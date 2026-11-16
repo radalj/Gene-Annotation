@@ -1,0 +1,11 @@
+{
+  "rows": 6948,
+  "loss": 0.48454752564430237,
+  "accuracy": 0.783678756476684,
+  "best_epoch": 6,
+  "paper_accuracy": 0.742,
+  "annotation": "vqvae",
+  "delta_vs_paper_pp": 4.167875647668396,
+  "test_rows_with_exact_or_reverse_complement_train_match": 0,
+  "test_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002"
+}

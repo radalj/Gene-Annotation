@@ -9,9 +9,29 @@ for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.n
 
 - [x] Prepare the pinned sequence data and checkpoint and run a short CPU check.
 - [x] Match the benchmark sequences to GRCh38 intervals and record the split.
-- [ ] Run the GPU baseline and compare test accuracy with the published 74.2%.
-- [ ] Compare a validation-selected sequence-only variant with the baseline across matched seeds.
-- [ ] Finish the 25-feature CADD codebooks and compare the annotation-assisted models on the same split.
+- [x] Run the sequence-only baseline and both 25-feature CADD models on the same 6,948 test examples.
+- [x] Compare learning rates `3e-4` and `6e-4` on the same validation split and seed.
+- [ ] **Next:** Evaluate the kmeans checkpoint selected at `3e-4` on the official test set. Keep `6e-4` for DNA only and VQ-VAE.
+- [ ] Repeat the selected sequence-only configuration and both annotation models across matched seeds. Report mean and spread.
+- [ ] Add an annotation-only control and report token coverage by class before attributing the gain to combining sequence with annotations.
+
+| Input | Test accuracy |
+|---|---:|
+| [DNA only](cohn-codebooks/run_25col_yRsEvV/hyena/base_only/test_results.json) | 71.89% |
+| [DNA + kmeans](cohn-codebooks/run_25col_yRsEvV/hyena/kmeans/test_results.json) | 76.89% |
+| [DNA + VQ-VAE](cohn-codebooks/run_25col_yRsEvV/hyena/vqvae/test_results.json) | 78.37% |
+
+| Input | Best validation at `6e-4` | Best validation at `3e-4` |
+|---|---:|---:|
+| DNA only | **73.14%** | 73.00% |
+| DNA + kmeans | 79.23% | **79.90%** |
+| DNA + VQ-VAE | **79.18%** | 78.71% |
+
+The `3e-4` runs produced validation scores only. The test results above
+are from the original `6e-4` runs.
+
+The sequence-only run is 2.31 percentage points below the paper's 74.2%.
+The annotation runs use extra CADD inputs and are single-seed results.
 
 See the [Cohn run guide](hyena-dna/COHN_BENCHMARK.md) for commands, artifacts and the evaluation protocol.
 

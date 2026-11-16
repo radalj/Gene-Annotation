@@ -1,0 +1,19 @@
+{
+  "seed": 2222,
+  "split_seed": 2357,
+  "epochs": 100,
+  "batch_size": 128,
+  "lr": 0.0006,
+  "weight_decay": 0.1,
+  "rc_aug": false,
+  "smoke": false,
+  "annotation": "base_only",
+  "token_sha256": null,
+  "codebook_run": "/cta/users/rad.jar83/Gene-Annotation/cohn-codebooks/run_25col_yRsEvV",
+  "device": "NVIDIA A30",
+  "torch_version": "2.7.1+cu128",
+  "train_sha256": "cb77822867ab7a607c84e2d0ffa04c71b5b3f9667035b8547ef7a548fe75df36",
+  "pretrained_sha256": "5ce2146c21e9c4baa6bddc4998fd3d029903ae84a563bf80218644082194a12d",
+  "runner_sha256": "061ea1a37ef185db20db0edb1c3a56d675a8d14cd9205f820836715e23026f5a",
+  "backbone_sha256": "2d2ee82f9ed19a6fcc1f8b305b8c42515db5777faf2dc7648df6f12d1ac685a9"
+}
