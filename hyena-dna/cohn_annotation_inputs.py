@@ -83,7 +83,7 @@ def annotation_inputs(run, method, split, sequences, labels, data_dir, val_rows=
     if not encoded.any():
         raise ValueError(f"No annotations matched the Cohn {split} split")
     lengths = np.array(list(map(len, sequences)))
-    for label in (0, 1):
+    for label in np.unique(labels):
         rows = labels == label
         coverage = np.count_nonzero(encoded[rows]) / lengths[rows].sum()
         print(f"{method} {split} label {label}: {coverage:.2%} token coverage", flush=True)

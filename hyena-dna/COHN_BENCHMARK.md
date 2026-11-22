@@ -59,6 +59,13 @@ select a different PyTorch environment.
 
 ## Annotation experiment
 
+The corrected profile from 20 November 2026 has 15 conservation fields.
+Dist2Mutation and the nine Freq/Rare/Sngl neighborhood summaries were removed
+under the shared policy. The fresh codebook/token/classifier run is
+`cohn-codebooks/run_15col_vmFx9q`, with training arrays 4279204 and 4279208
+and dependent test jobs 4279205 and 4279209. The 25-field experiment described
+below is the historical completed comparison.
+
 The [Cohn feature profile](../Gene-Annotation/config.py) contains 25
 conservation, background selection and population variation features. It
 excludes histone and accessibility tracks, regulatory labels and model

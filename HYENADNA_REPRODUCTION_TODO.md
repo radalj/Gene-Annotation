@@ -46,7 +46,8 @@ HyenaDNA targets are top-1 accuracy in percent.
 - [ ] Human vs Worm: 96.6
 - [ ] Human Enhancers Cohn: 74.2 (first experiment above)
 - [x] Human Enhancers Ensembl: finished the sequence-only reproduction attempt. The checkpoint selected on validation (`1e-4`, epoch 5) scored 82.77% on the official test split, 6.43 percentage points short of the paper's 89.2%. [Test results](ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4/test_results.json)
-- [ ] **Next paper benchmark:** Human Regulatory (93.8% top-1 accuracy). Use the authors' sequence-only HyenaDNA fine-tuning code and published benchmark split. Check the upstream task configuration against Appendix A.2.1 and document any settings the authors did not specify.
+- [x] Human Regulatory DNA baseline: 93.38% official test accuracy against the paper's 93.8%, using the validation-selected `3e-4` checkpoint at epoch 87. [Results](regulatory-runs/run_SKYqEq/test_results.json)
+- [ ] Human Regulatory annotation-assisted comparison: audit the 31-feature reference-position profile, fit training-only k-means and VQ-VAE, generate tokens, and evaluate both combined models. Submitted run `annotations_31col_WyrQ32`. [Tosun run guide](hyena-dna/HUMAN_REGULATORY_BENCHMARK.md)
 - [ ] Human Non-TATA Promoters: 96.6
 - [ ] Human OCR Ensembl: 80.9
 - [ ] Reproduce the CNN, DNABERT and GPT comparisons and the Table A.4 scratch, pretraining, 6-mer, and bidirectional ablations.

@@ -91,17 +91,12 @@ SCREEN_NUMERICAL_COLS = [
 ]
 SCREEN_CATEGORICAL_COLS = []
 
-# Cohn annotation-assisted classification. Population tracks summarize
-# neighboring positions and should not be used for causal next-base prediction.
+# Cohn classification excludes composition and mutation/population window summaries.
 COHN_NUMERICAL_COLS = [
     "priPhCons", "mamPhCons", "verPhCons",
     "priPhyloP", "mamPhyloP", "verPhyloP",
     "bStatistic", "GerpRS", "GerpRSpval", "GerpN", "GerpS",
     "ZooPriPhyloP", "ZooVerPhyloP", "ZooRoCC", "ZooUCE",
-    "Dist2Mutation",
-    "Freq100bp", "Rare100bp", "Sngl100bp",
-    "Freq1000bp", "Rare1000bp", "Sngl1000bp",
-    "Freq10000bp", "Rare10000bp", "Sngl10000bp",
 ]
 
 # Ensembl enhancer classification starts with sitewise conservation. Keep
@@ -110,6 +105,14 @@ ENSEMBL_NUMERICAL_COLS = [
     "priPhyloP", "mamPhyloP", "verPhyloP", "ZooPriPhyloP", "ZooVerPhyloP",
 ]
 
+# Human Regulatory classifies enhancer, OCR, and promoter intervals.
+# Apply the same neighborhood-summary exclusion to Human Regulatory.
+REGULATORY_NUMERICAL_COLS = [
+    *COHN_NUMERICAL_COLS,
+    "targetScan", "mirSVR-Score", "mirSVR-E", "mirSVR-Aln",
+]
+
 
 def enhancer_columns(benchmark):
-    return {"cohn": COHN_NUMERICAL_COLS, "ensembl": ENSEMBL_NUMERICAL_COLS}[benchmark]
+    return {"cohn": COHN_NUMERICAL_COLS, "ensembl": ENSEMBL_NUMERICAL_COLS,
+            "regulatory": REGULATORY_NUMERICAL_COLS}[benchmark]

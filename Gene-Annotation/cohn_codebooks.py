@@ -85,13 +85,36 @@ def train(args, loci, manifest):
     model_dir.mkdir(parents=True, exist_ok=False)
     device = vq_device() if args.method == "vqvae" else None
     for base in BASES:
-        table = pq.read_table(loci, columns=columns,
+        if args.max_fit_per_base is not None:
+            import pyarrow.dataset as ds
+
+            rng = np.random.default_rng(args.seed)
+            samples, priorities = [], []
+            count = 0
+            scanner = ds.dataset(loci).scanner(
+                columns=columns, filter=(ds.field(FIT) == True) & (ds.field(REFERENCE) == base),
+                batch_size=65536,
+            )
+            for batch in scanner.to_batches():
+                count += len(batch)
+                samples.append(features(batch, columns))
+                priorities.append(rng.random(len(batch)))
+                data = np.concatenate(samples)
+                keys = np.concatenate(priorities)
+                if len(keys) > args.max_fit_per_base:
+                    keep = np.argpartition(keys, args.max_fit_per_base - 1)[:args.max_fit_per_base]
+                    data, keys = data[keep], keys[keep]
+                samples, priorities = [data], [keys]
+            data = samples[0] if samples else np.empty((0, len(columns)), dtype=np.float32)
+        else:
+            table = pq.read_table(loci, columns=columns,
                               filters=[(FIT, "=", True), (REFERENCE, "=", base)])
-        count = table.num_rows
+            count = table.num_rows
+            data = features(table, columns)
         if count != manifest["fit_counts"][base] or count < CODES:
             raise ValueError(f"{base}: unexpected eligible training row count {count}")
         print(f"{args.method} {base}: fitting on {count:,} unique training loci", flush=True)
-        data = features(table, columns)
+        print(f"Using {len(data):,} sampled fit positions for {base}", flush=True)
         scaler = StandardScaler().fit(data)
         scaled = scaler.transform(data)
         if args.method == "kmeans":
@@ -113,6 +136,7 @@ def train(args, loci, manifest):
         "loci_sha256": manifest["loci_sha256"], "fit_counts": manifest["fit_counts"],
         "seed": args.seed, "vqvae_epochs": args.epochs if args.method == "vqvae" else None,
         "codes_per_base": CODES,
+        "max_fit_per_base": args.max_fit_per_base,
     })
 
 
@@ -191,13 +215,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["train", "generate"])
     parser.add_argument("method", choices=["kmeans", "vqvae"])
-    parser.add_argument("--benchmark", choices=["cohn", "ensembl"], default="cohn")
+    parser.add_argument("--benchmark", choices=["cohn", "ensembl", "regulatory"], default="cohn")
     parser.add_argument("--run-dir", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=5)
+    parser.add_argument("--max-fit-per-base", type=int)
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("--epochs must be positive")
+    if args.max_fit_per_base is not None and args.max_fit_per_base < CODES:
+        parser.error("--max-fit-per-base must be at least 256")
     columns = enhancer_columns(args.benchmark)
     directory = args.run_dir / "data"
     manifest = json.loads((directory / "manifest.json").read_text())
