@@ -142,3 +142,18 @@ Gene-Annotation/models/
 Gene-Annotation/reconstructed_genome*/
 hyena-dna/rf_tokenized_checkpoints/
 hyena-dna/genome_cache*/
+
+# Isolated environments and source/build caches for paper reproduction runs.
+paper-reproduction/*/env/
+paper-reproduction/*/python/
+paper-reproduction/*/python-bin/
+paper-reproduction/*/bootstrap/
+paper-reproduction/*/toolchain/
+paper-reproduction/*/uv-cache/
+paper-reproduction/*/tmp/
+paper-reproduction/*/upstream/
+paper-reproduction/*/vendor/
+paper-reproduction/*/upstream.tar.gz
+paper-reproduction/*/cuda-root/
+paper-reproduction/*/cuda-packages/
+paper-reproduction/*/wheels/

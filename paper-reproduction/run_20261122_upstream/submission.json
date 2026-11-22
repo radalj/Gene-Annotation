@@ -1,0 +1,51 @@
+{
+  "submitted_date": "2026-11-22",
+  "remote_run_directory": "/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream",
+  "upstream_repository": "https://github.com/HazyResearch/hyena-dna",
+  "upstream_commit": "d553021b483b82980aa4b868b37ec2d4332e198a",
+  "upstream_archive_sha256": "099c1c93b23f8c782a719ee5164758b6dbda7a3d1990cb85bbda1085f0364475",
+  "flash_attention_commit": "9818f85fee29ac6b60c9214bce841f8109a18b1b",
+  "checkpoint_revision": "eed1f6737819a3f79b415a42fb1911fa61ef33e9",
+  "checkpoint_sha256": "1aab9cfb42b3c8deb60dfec94cc8df9dcacbe3a23b8e346e3c18cec3b764b0ad",
+  "method": "DNA-only, original public trainer, full backbone fine-tuning and pooled linear head",
+  "protocol": "upstream official-test-as-validation",
+  "independent_test_score": false,
+  "exact_paper_winning_hyperparameters_available": false,
+  "configurations_per_benchmark": 12,
+  "epochs_per_configuration": 100,
+  "maximum_concurrent_training_tasks_per_benchmark": 1,
+  "setup_and_official_data_verification": "passed",
+  "configuration_validation": "24 composed recipes passed",
+  "jobs": {
+    "setup_data_verification": 4291894,
+    "cohn_smoke": 4291929,
+    "cohn_training_array": 4291930,
+    "cohn_summary": 4291931,
+    "ensembl_smoke": 4291932,
+    "ensembl_training_array": 4291933,
+    "ensembl_summary": 4291934
+  },
+  "last_observed_status": {
+    "cohn_smoke": "PENDING: Priority",
+    "ensembl_smoke": "PENDING: Priority",
+    "cohn_training_array": "PENDING: afterok cohn_smoke",
+    "ensembl_training_array": "PENDING: afterok ensembl_smoke",
+    "summaries": "PENDING: afterany corresponding training array"
+  },
+  "setup_attempts": [
+    {"job": 4291681, "outcome": "failed", "reason": "GCC 11 was not installed on the CPU node"},
+    {"job": 4291712, "outcome": "failed", "reason": "Site CUDA 11.6 compiler was incompatible with GCC 11 headers"},
+    {"job": 4291746, "outcome": "failed", "reason": "Matching CUDA library development headers were missing"},
+    {"job": 4291768, "outcome": "canceled", "reason": "Replaced broad layer-norm build with unchanged width-256 kernels used by width-128 models"},
+    {"job": 4291828, "outcome": "failed_after_extensions_built", "reason": "Original dataset loader would assign opposite training/test class orders on BeeGFS"},
+    {"job": 4291894, "outcome": "passed", "reason": "Class-directory layout aligned; both official datasets verified; original trainer/extensions imported; 24 configurations validated"}
+  ],
+  "superseded_before_training": {
+    "cohn_smoke": 4291718,
+    "cohn_training_array": 4291719,
+    "cohn_summary": 4291720,
+    "ensembl_smoke": 4291721,
+    "ensembl_training_array": 4291722,
+    "ensembl_summary": 4291723
+  }
+}

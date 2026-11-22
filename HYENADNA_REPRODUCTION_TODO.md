@@ -5,6 +5,21 @@ version, split, checkpoint, configuration, seeds and compute for each run.
 Select settings on validation data and report test scores across the same seeds
 for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.neurips.cc/paper_files/paper/2023/file/86ab6927ee4ae9bde4247793c46797c7-Paper-Conference.pdf)
 
+## Original-implementation reruns (22 November 2026)
+
+- [x] Commit the existing code, results, audits and report sources before changing the training workflow (`73d8471`, `2672fe7`).
+- [x] Pin the original authors' source and FlashAttention submodule and prepare an isolated legacy environment with a matching CUDA toolkit.
+- [x] Submit DNA-only Cohn array 4291930 and Ensembl array 4291933, each with 12 predeclared configurations and 100 epochs. Setup/data verification passed in job 4291894. GPU smoke jobs 4291929 and 4291932 must succeed first. At most one configuration per dataset runs at once.
+- [ ] Verify both GPU smoke tests and complete the original-implementation sweeps.
+- [ ] Compare the default-recipe and best sweep results with the paper's 74.2% / 89.2%, keeping test-monitored and independently evaluated scores distinct.
+
+These runs use the authors' original training loop, scheduler, optimizer groups,
+fused operations, FP16 and dataset loader. That loader uses the official test
+split as validation throughout training. The paper provides tuning ranges but
+does not publish the exact winning task configurations or full search grid.
+See the [implementation and protocol record](hyena-dna/paper_reproduction/README.md).
+The historical internal-validation results below remain separate.
+
 ## First experiment: Human Enhancers Cohn
 
 - [x] Prepare the pinned sequence data and checkpoint and run a short CPU check.

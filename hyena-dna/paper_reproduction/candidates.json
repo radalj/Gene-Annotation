@@ -1,0 +1,14 @@
+[
+  {"name": "upstream_default", "lr": 0.0006, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "lr3e4", "lr": 0.0003, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "lr1e4", "lr": 0.0001, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "batch256", "lr": 0.0006, "batch": 256, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "batch512", "lr": 0.0006, "batch": 512, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "batch1024", "lr": 0.0006, "batch": 1024, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "wd0", "lr": 0.0006, "batch": 128, "weight_decay": 0.0, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "wd02", "lr": 0.0006, "batch": 128, "weight_decay": 0.2, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "embed0", "lr": 0.0006, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.0, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "embed03", "lr": 0.0006, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.3, "resid_dropout": 0.0, "rc_aug": false},
+  {"name": "resid03", "lr": 0.0006, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.3, "rc_aug": false},
+  {"name": "reverse_complement", "lr": 0.0006, "batch": 128, "weight_decay": 0.1, "embed_dropout": 0.1, "resid_dropout": 0.0, "rc_aug": true}
+]

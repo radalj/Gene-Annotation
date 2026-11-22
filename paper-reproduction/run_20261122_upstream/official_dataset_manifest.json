@@ -1,0 +1,69 @@
+{
+  "source": "https://zenodo.org/records/16605299",
+  "datasets": {
+    "cohn": {
+      "archive_md5": "a5e78f0ee8553f1f966af04af352a34d",
+      "archive_sha256": "97112b0648b5b7289b23dd00fb056908f2e60fc28073ae075223bcf78293a7ba",
+      "max_length": 500,
+      "label_order_aligned_for_original_loader": true,
+      "splits": {
+        "train": {
+          "rows": 20843,
+          "labels_in_upstream_order": [
+            "negative",
+            "positive"
+          ],
+          "ordered_files_sha256": "b461ec65d6903f4887e3938bf7af0a638408f7bf4450e15508ff971f2dffe147",
+          "cached_parquet_sha256": "cb77822867ab7a607c84e2d0ffa04c71b5b3f9667035b8547ef7a548fe75df36",
+          "membership_matches_cached_parquet": true,
+          "raw_sequence_length_min": 500,
+          "raw_sequence_length_max": 500
+        },
+        "test": {
+          "rows": 6948,
+          "labels_in_upstream_order": [
+            "negative",
+            "positive"
+          ],
+          "ordered_files_sha256": "9b0d35a0b65a6669c4994efa03fe76b79bf669fed64dfa6281c2c658ba14a66f",
+          "cached_parquet_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002",
+          "membership_matches_cached_parquet": true,
+          "raw_sequence_length_min": 500,
+          "raw_sequence_length_max": 500
+        }
+      }
+    },
+    "ensembl": {
+      "archive_md5": "ea4351cc887838ba21254e03b8266cc7",
+      "archive_sha256": "9e7f982745fc93b3567332803792def81aa4f95644bac6171e77877c7d420977",
+      "max_length": 573,
+      "label_order_aligned_for_original_loader": true,
+      "splits": {
+        "train": {
+          "rows": 123872,
+          "labels_in_upstream_order": [
+            "negative",
+            "positive"
+          ],
+          "ordered_files_sha256": "a8c5dddd571fde8cac9fa32546563e7df45822c057fde27ef57a5df79a8c99ff",
+          "cached_parquet_sha256": "8d1c4329c2bc7e63b52b16ba5b1d8b1d851b6e73bde25787a4b6228720e533f6",
+          "membership_matches_cached_parquet": true,
+          "raw_sequence_length_min": 2,
+          "raw_sequence_length_max": 573
+        },
+        "test": {
+          "rows": 30970,
+          "labels_in_upstream_order": [
+            "negative",
+            "positive"
+          ],
+          "ordered_files_sha256": "4a4e281962762502ed0af30e7812156428852a2979a1758bd8b43919c3fad8e2",
+          "cached_parquet_sha256": "945c32a7b8086d0132cd685b19d794ab35169b77657bd36588d11f1ce9ddb80e",
+          "membership_matches_cached_parquet": true,
+          "raw_sequence_length_min": 2,
+          "raw_sequence_length_max": 573
+        }
+      }
+    }
+  }
+}

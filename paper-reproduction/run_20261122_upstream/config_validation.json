@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "checked": [
+    {
+      "benchmark": "cohn",
+      "candidate": "upstream_default",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "lr3e4",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "lr1e4",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "batch256",
+      "scheduler_horizon": 10900
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "batch512",
+      "scheduler_horizon": 5500
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "batch1024",
+      "scheduler_horizon": 2800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "wd0",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "wd02",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "embed0",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "embed03",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "resid03",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "cohn",
+      "candidate": "reverse_complement",
+      "scheduler_horizon": 21800
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "upstream_default",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "lr3e4",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "lr1e4",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "batch256",
+      "scheduler_horizon": 60500
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "batch512",
+      "scheduler_horizon": 30300
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "batch1024",
+      "scheduler_horizon": 15200
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "wd0",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "wd02",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "embed0",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "embed03",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "resid03",
+      "scheduler_horizon": 121000
+    },
+    {
+      "benchmark": "ensembl",
+      "candidate": "reverse_complement",
+      "scheduler_horizon": 121000
+    }
+  ]
+}

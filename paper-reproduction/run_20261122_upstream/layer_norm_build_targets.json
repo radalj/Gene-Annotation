@@ -1,0 +1,12 @@
+{
+  "model_width": 128,
+  "dispatch_width": 256,
+  "kernel_sources_edited": false,
+  "sources_sha256": {
+    "ln_api.cpp": "5078d2b6240ca0bbb780116d84999129699d172a616224aa419bcb70aa471487",
+    "ln_fwd_256.cu": "9b9b53c0b1950c0a8938924c0f1e9db0a5143506bbbdcce5162521c1e5363ed0",
+    "ln_bwd_256.cu": "a0a1751701095a4006b80064ffccf25318f0582c97b9f6c1cd7f0637657b16af",
+    "ln_parallel_fwd_256.cu": "0e4b38841949e836a2e9464ec3a3660afb594807ba7627d721499b89988b7969",
+    "ln_parallel_bwd_256.cu": "e688a84fabf3eba1b59f6b2da4f4c9ae123ce5fcb4422cc0f86a1ab302881f3b"
+  }
+}
