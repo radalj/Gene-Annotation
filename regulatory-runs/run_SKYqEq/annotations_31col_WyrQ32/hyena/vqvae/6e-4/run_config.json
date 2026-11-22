@@ -1,0 +1,78 @@
+{
+  "dataset": "human_ensembl_regulatory",
+  "epochs": 100,
+  "seed": 2222,
+  "split_seed": 2357,
+  "validation_fraction": 0.1,
+  "learning_rate": 0.0006,
+  "train_rows": 208214,
+  "validation_rows": 23134,
+  "batch_size": 128,
+  "max_length": 1024,
+  "rc_aug": false,
+  "weight_decay": 0.1,
+  "precision": "fp16-mixed",
+  "torch_version": "2.7.1+cu128",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "smoke": false,
+  "annotation": "vqvae",
+  "token_manifest": {
+    "method": "vqvae",
+    "feature_profile": "regulatory",
+    "features": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "bStatistic",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "ZooRoCC",
+      "ZooUCE",
+      "Dist2Mutation",
+      "Freq100bp",
+      "Rare100bp",
+      "Sngl100bp",
+      "Freq1000bp",
+      "Rare1000bp",
+      "Sngl1000bp",
+      "Freq10000bp",
+      "Rare10000bp",
+      "Sngl10000bp",
+      "GC",
+      "CpG",
+      "targetScan",
+      "mirSVR-Score",
+      "mirSVR-E",
+      "mirSVR-Aln"
+    ],
+    "token_sha256": "4b7155e672db1b8ea46ef396c9693b226ff68006b5fffe6c8087e600960366d5",
+    "packed_sha256": {
+      "train": "c58ad6ce4ede0c4cc1acc8a50911263654022c30a7e1ebe55f2126a9b8f066f4",
+      "test": "13f067d86d4d98df086aa57913a511dfc018526c9de9fc11b0669ecaa752c8ca"
+    },
+    "benchmark_sha256": {
+      "train": "e2e55d6e72384516914bc48cfc0aa977220b2abe10607efed445e8b05cf51e36",
+      "test": "9c837b99d067e34df07febb59018eb313d10d248e98213a7e8b40ed4eb73c052"
+    },
+    "windows_sha256": "d8e4753ef65fb8790dd8dc038290db31b2c596bda88728d2f310793b06c63072",
+    "coverage": {
+      "train": {
+        "0": 1.0,
+        "1": 0.9999999122909845,
+        "2": 0.99999997671261
+      },
+      "test": {
+        "0": 1.0,
+        "1": 0.9999998249520982,
+        "2": 1.0
+      }
+    }
+  }
+}

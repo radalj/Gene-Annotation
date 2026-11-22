@@ -1,0 +1,9 @@
+{
+  "rows": 57713,
+  "loss": 0.16445382852463272,
+  "accuracy": 0.9337584253114549,
+  "learning_rate": 0.0003,
+  "best_epoch": 87,
+  "paper_accuracy": 0.938,
+  "delta_vs_paper_pp": -0.42415746885450245
+}

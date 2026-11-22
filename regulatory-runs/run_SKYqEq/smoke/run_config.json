@@ -1,0 +1,18 @@
+{
+  "dataset": "human_ensembl_regulatory",
+  "epochs": 1,
+  "seed": 2222,
+  "split_seed": 2357,
+  "validation_fraction": 0.1,
+  "learning_rate": 0.0006,
+  "train_rows": 256,
+  "validation_rows": 128,
+  "batch_size": 128,
+  "max_length": 1024,
+  "rc_aug": false,
+  "weight_decay": 0.1,
+  "precision": "fp16-mixed",
+  "torch_version": "2.7.1+cu128",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "smoke": true
+}
