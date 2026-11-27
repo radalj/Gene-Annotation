@@ -130,6 +130,9 @@ venv/
 *.swp
 *.swo
 
+# Local presentation exports
+*.pptx
+
 # Generated model weights, caches, and input data
 *.pt
 *.pth
