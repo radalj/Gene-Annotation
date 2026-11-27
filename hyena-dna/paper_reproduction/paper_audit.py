@@ -13,6 +13,16 @@ import torch
 COUNTS = {"human_enhancers_cohn": (20843, 6948), "human_enhancers_ensembl": (123872, 30970)}
 
 
+def json_default(value):
+    if OmegaConf.is_config(value):
+        return OmegaConf.to_container(value, resolve=True)
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu().item() if value.numel() == 1 else value.detach().cpu().tolist()
+    if isinstance(value, (Path, torch.device, torch.dtype)):
+        return str(value)
+    raise TypeError(f"Cannot serialize audit value of type {type(value).__name__}")
+
+
 def scalars(metrics):
     return {key: float(value) for key, value in metrics.items()
             if isinstance(value, (float, int)) or isinstance(value, torch.Tensor) and value.numel() == 1}
@@ -24,11 +34,11 @@ class PaperAudit(pl.Callback):
         self.output.mkdir(parents=True, exist_ok=True)
 
     def write(self, name, value):
-        (self.output / name).write_text(json.dumps(value, indent=2) + "\n")
+        (self.output / name).write_text(json.dumps(value, indent=2, default=json_default) + "\n")
 
     def append(self, name, value):
         with (self.output / name).open("a") as handle:
-            handle.write(json.dumps(value, allow_nan=False) + "\n")
+            handle.write(json.dumps(value, allow_nan=False, default=json_default) + "\n")
 
     def on_fit_start(self, trainer, module):
         ds = module.dataset

@@ -1,6 +1,7 @@
 """Fine-tune the authors' standalone HyenaDNA on Human Regulatory."""
 
 import argparse
+import csv
 import json
 import math
 from pathlib import Path
@@ -8,6 +9,10 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 import torch
+from sklearn.metrics import (
+    accuracy_score, average_precision_score, balanced_accuracy_score,
+    f1_score, precision_score, recall_score, roc_auc_score,
+)
 from torch import nn
 from torch.utils.data import DataLoader, Dataset, Subset
 
@@ -124,6 +129,57 @@ def evaluate(model, batches):
     return {"rows": count, "loss": loss / count, "accuracy": correct / count}
 
 
+@torch.inference_mode()
+def predict_test(model, batches):
+    """Return test labels, class probabilities and summed cross-entropy loss."""
+    model.eval()
+    labels_all, probabilities_all = [], []
+    loss_sum = 0.0
+    for tokens, labels in batches:
+        labels_gpu = labels.cuda(non_blocking=True)
+        with torch.autocast("cuda", dtype=torch.float16):
+            logits = model(tokens.cuda(non_blocking=True))
+            loss = nn.functional.cross_entropy(logits, labels_gpu, reduction="sum")
+        if not torch.isfinite(logits).all() or not torch.isfinite(loss):
+            raise RuntimeError("Test prediction produced non-finite values")
+        loss_sum += loss.item()
+        labels_all.append(labels.numpy())
+        probabilities_all.append(logits.float().softmax(dim=1).cpu().numpy())
+    return np.concatenate(labels_all), np.concatenate(probabilities_all), loss_sum
+
+
+def classification_metrics(labels, probabilities):
+    predictions = probabilities.argmax(axis=1)
+    one_hot = np.eye(3, dtype=np.int8)[labels]
+    per_class = {}
+    for class_id in range(3):
+        truth = labels == class_id
+        predicted = predictions == class_id
+        per_class[str(class_id)] = {
+            "precision": float(precision_score(truth, predicted, zero_division=0)),
+            "recall": float(recall_score(truth, predicted, zero_division=0)),
+            "f1": float(f1_score(truth, predicted, zero_division=0)),
+            "auroc": float(roc_auc_score(truth, probabilities[:, class_id])),
+            "auprc_average_precision": float(
+                average_precision_score(truth, probabilities[:, class_id])
+            ),
+            "support": int(truth.sum()),
+        }
+    return {
+        "accuracy": float(accuracy_score(labels, predictions)),
+        "balanced_accuracy": float(balanced_accuracy_score(labels, predictions)),
+        "macro_precision": float(precision_score(labels, predictions, average="macro", zero_division=0)),
+        "macro_recall": float(recall_score(labels, predictions, average="macro", zero_division=0)),
+        "macro_f1": float(f1_score(labels, predictions, average="macro", zero_division=0)),
+        "weighted_f1": float(f1_score(labels, predictions, average="weighted", zero_division=0)),
+        "macro_auroc_ovr": float(roc_auc_score(labels, probabilities, multi_class="ovr", average="macro")),
+        "macro_auprc_average_precision": float(
+            average_precision_score(one_hot, probabilities, average="macro")
+        ),
+        "per_class": per_class,
+    }
+
+
 def annotated_dataset(run, split, method):
     if method == "base_only":
         return RegulatoryDataset(run / "data", split), None
@@ -221,12 +277,22 @@ def evaluate_winner(run, method="base_only"):
         raise ValueError("Checkpoint and selected epoch differ")
     model.load_state_dict(checkpoint["model"], strict=True)
     test_data, token_manifest = annotated_dataset(run, "test", method)
-    result = evaluate(model, loader(test_data))
-    result.update(learning_rate=float(winner), best_epoch=checkpoint["epoch"],
+    labels, probabilities, loss_sum = predict_test(model, loader(test_data))
+    result = classification_metrics(labels, probabilities)
+    result.update(rows=len(labels), loss=loss_sum / len(labels),
+                  learning_rate=float(winner), best_epoch=checkpoint["epoch"],
                   paper_accuracy=PAPER_ACCURACY,
                   delta_vs_paper_pp=100 * (result["accuracy"] - PAPER_ACCURACY),
                   annotation=method, token_manifest=token_manifest)
     (root / "test_results.json").write_text(json.dumps(result, indent=2) + "\n")
+    prediction_path = root / "test_predictions.csv"
+    with prediction_path.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["test_row", "label", "predicted_label", "probability_class_0",
+                         "probability_class_1", "probability_class_2"])
+        writer.writerows((i, int(label), int(probabilities[i].argmax()),
+                          *[float(x) for x in probabilities[i]])
+                         for i, label in enumerate(labels))
     print(json.dumps(result, indent=2))
 
 

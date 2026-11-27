@@ -4,6 +4,9 @@ set -euo pipefail
 run=${1:?Usage: submit.sh RUN_DIRECTORY SETUP_JOB_ID}
 setup=${2:?}
 [[ "$setup" =~ ^[0-9]+$ ]]
+test -f "$run/SETUP_OK"
+test -f "$run/CLI_PREFLIGHT_OK"
+test -f "$run/AUDIT_CHECK_OK"
 cd "$run"
 (set -o noclobber; printf 'stage\tjob_id\nsetup\t%s\n' "$setup" > jobs.tsv)
 gpu=(--account=cuda --partition=cuda --qos=cuda --gres=gpu:1

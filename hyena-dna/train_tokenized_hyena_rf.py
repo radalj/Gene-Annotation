@@ -14,8 +14,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
-    accuracy_score, average_precision_score, confusion_matrix, f1_score,
-    precision_recall_curve, roc_auc_score, roc_curve,
+    accuracy_score, average_precision_score, balanced_accuracy_score,
+    confusion_matrix, f1_score, precision_recall_curve, precision_score,
+    recall_score, roc_auc_score, roc_curve,
 )
 from binary_metrics import ranking_metrics
 import joblib
@@ -226,9 +227,14 @@ def features(model, loader, device):
 
 def classification_metrics(labels, probability):
     ranking = ranking_metrics(labels, probability)
+    predicted = probability >= .5
     return dict(roc_auc=ranking['auroc'], **ranking,
-                accuracy=float(accuracy_score(labels, probability >= .5)),
-                f1=float(f1_score(labels, probability >= .5, zero_division=0)))
+                accuracy=float(accuracy_score(labels, predicted)),
+                balanced_accuracy=float(balanced_accuracy_score(labels, predicted)),
+                precision=float(precision_score(labels, predicted, zero_division=0)),
+                recall=float(recall_score(labels, predicted, zero_division=0)),
+                f1=float(f1_score(labels, predicted, zero_division=0)),
+                confusion_matrix=confusion_matrix(labels, predicted, labels=[0, 1]).tolist())
 
 
 def save_clinvar_plots(labels, rf_probability, neural_probability, output_dir):

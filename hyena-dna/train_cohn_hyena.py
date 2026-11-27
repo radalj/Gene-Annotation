@@ -14,6 +14,10 @@ import numpy as np
 import pyarrow.parquet as pq
 import torch
 from safetensors.torch import load_file
+from sklearn.metrics import (
+    accuracy_score, average_precision_score, balanced_accuracy_score,
+    confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score,
+)
 from sklearn.model_selection import StratifiedGroupKFold
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
@@ -150,10 +154,21 @@ def predict(model, batches, device, masked_pool=False):
 def metrics(logits, targets):
     if not torch.isfinite(logits).all():
         raise RuntimeError("Non-finite logits in evaluation")
+    labels = targets.detach().cpu().numpy()
+    probabilities = logits.softmax(dim=1)[:, 1].detach().cpu().numpy()
+    predicted = logits.argmax(1).detach().cpu().numpy()
+    ranking_defined = len(np.unique(labels)) == 2
     return {
         "rows": len(targets),
         "loss": nn.functional.cross_entropy(logits, targets).item(),
-        "accuracy": (logits.argmax(1) == targets).double().mean().item(),
+        "accuracy": float(accuracy_score(labels, predicted)),
+        "balanced_accuracy": float(balanced_accuracy_score(labels, predicted)),
+        "f1": float(f1_score(labels, predicted, zero_division=0)),
+        "precision": float(precision_score(labels, predicted, zero_division=0)),
+        "recall": float(recall_score(labels, predicted, zero_division=0)),
+        "auroc": float(roc_auc_score(labels, probabilities)) if ranking_defined else None,
+        "auprc_average_precision": float(average_precision_score(labels, probabilities)) if ranking_defined else None,
+        "confusion_matrix": confusion_matrix(labels, predicted, labels=[0, 1]).tolist(),
     }
 
 

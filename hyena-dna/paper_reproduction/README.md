@@ -103,11 +103,29 @@ separate extensions and are not part of the original paper's recipe.
 ## HPC execution
 
 Run directory: `~/Gene-Annotation/paper-reproduction/run_20261122_upstream`.
-The final setup/data-check job is 4291894. Cohn smoke/training/summary jobs are
-4291929 / 4291930 / 4291931. Ensembl jobs are 4291932 / 4291933 / 4291934.
-Earlier submissions were canceled by failed setup dependencies, before any full
-training began. The [submission record](../../paper-reproduction/run_20261122_upstream/submission.json)
-records the final jobs and setup attempts.
+The setup/data-check job is 4291894. The 22 November smoke jobs 4291929 and
+4291932 failed before training because Hydra could not locate `configs` when
+the original entry point was called from the wrapper. Their dependent training
+arrays 4291930 and 4291933 never started. Those failed outputs are preserved
+under `failed_attempts/20261122` on the HPC.
+
+On 23 November, `run.sh` gained an explicit absolute `--config-path` pointing to
+the pinned upstream configuration directory. The original trainer stays
+unchanged. `preflight.sh` now executes the actual launch command with
+`--cfg job --resolve` for every recipe, using zero only for the GPU-memory
+logging field so it can run on CPUs. Job 4295466 passed all 24 CLI checks.
+An additional smoke attempt reached GPU model setup but failed when the audit
+callback tried to write the optimizer's OmegaConf `ListConfig` values as JSON.
+The callback now converts configuration values only for serialization. A
+regression check with the original optimizer confirms that its values and
+Torch RNG state remain unchanged. Job 4295567 passed this check.
+
+`submit.sh` requires setup, CLI and audit-check success markers. Current Cohn
+smoke/training/summary jobs are 4295574 / 4295575 / 4295576; Ensembl jobs are
+4295577 / 4295578 / 4295579. The
+[recovery record](../../paper-reproduction/run_20261122_upstream/recovery_20261123.json)
+lists replacement jobs. The [initial submission record](../../paper-reproduction/run_20261122_upstream/submission.json)
+preserves the earlier jobs and setup attempts.
 
 The setup job runs on CPUs. Each benchmark has a GPU smoke job and a dependent
 12-task training array, capped at one GPU per array. Only the site's Volta and

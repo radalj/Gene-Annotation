@@ -2,7 +2,7 @@
 set -eo pipefail
 source /etc/profile
 set -u
-run=${1:?Usage: run.sh RUN_DIRECTORY cohn|ensembl smoke|train}
+run=${1:?Usage: run.sh RUN_DIRECTORY cohn|ensembl smoke|train|config-check}
 benchmark=${2:?}
 mode=${3:?}
 export PAPER_RUN="$run" PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 HYDRA_FULL_ERROR=1
@@ -37,6 +37,9 @@ extra=()
 if [[ "$mode" == smoke ]]; then
     out="$run/$benchmark/smoke"
     extra+=(trainer.max_epochs=1 trainer.limit_train_batches=3 trainer.limit_val_batches=2)
+elif [[ "$mode" == config-check ]]; then
+    out="$run/config_checks/$benchmark/$name"
+    extra+=(train.gpu_mem=0)
 elif [[ "$mode" != train ]]; then
     exit 2
 else
@@ -44,9 +47,12 @@ else
 fi
 mkdir -p "$out"
 # Never silently resume/overwrite a prior experiment.
-(set -o noclobber; printf '%s\n' "${SLURM_JOB_ID:-manual}" > "$out/started_job.txt")
+if [[ "$mode" != config-check ]]; then
+    test ! -e "$out/started_job.txt"
+fi
 cd "$run/upstream"
-args=(wandb=null experiment=hg38/genomic_benchmark
+args=(--config-path "$run/upstream/configs"
+    wandb=null experiment=hg38/genomic_benchmark
     "dataset.dataset_name=$dataset" "dataset.dest_path=$run/data/genomic_benchmark"
     "dataset.max_length=$length" model.layer.l_max=1026
     "dataset.batch_size=${settings[2]}" "optimizer.lr=${settings[1]}"
@@ -60,6 +66,10 @@ args=(wandb=null experiment=hg38/genomic_benchmark
 printf '%q ' "$python" "$run/code/run_upstream.py" "${args[@]}" > "$out/command.sh"
 printf '\n' >> "$out/command.sh"
 "$python" "$run/code/run_upstream.py" "${args[@]}" --cfg job --resolve > "$out/resolved_config.yaml"
+if [[ "$mode" == config-check ]]; then
+    exit 0
+fi
+(set -o noclobber; printf '%s\n' "${SLURM_JOB_ID:-manual}" > "$out/started_job.txt")
 "$python" "$run/code/run_upstream.py" "${args[@]}"
 test -s "$out/result.json"
 if [[ "$mode" == smoke ]]; then

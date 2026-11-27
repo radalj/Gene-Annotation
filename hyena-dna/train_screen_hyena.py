@@ -11,7 +11,8 @@ import torch
 from torch import nn
 from torch.utils.data import Dataset, DataLoader
 from sklearn.metrics import (accuracy_score, balanced_accuracy_score, f1_score,
-                             average_precision_score, roc_auc_score, confusion_matrix)
+                             average_precision_score, roc_auc_score, confusion_matrix,
+                             precision_score, recall_score)
 
 from kmeans_context_data import chrom_name
 from genome_token_data import prepare_genome, open_chromosomes
@@ -127,10 +128,16 @@ def evaluate(model, loader, device):
                'accuracy': float(accuracy_score(y, predicted)),
                'balanced_accuracy': float(balanced_accuracy_score(y, predicted)),
                'macro_f1': float(f1_score(y, predicted, labels=range(len(CLASSES)), average='macro', zero_division=0)),
+               'macro_precision': float(precision_score(y, predicted, labels=range(len(CLASSES)), average='macro', zero_division=0)),
+               'macro_recall': float(recall_score(y, predicted, labels=range(len(CLASSES)), average='macro', zero_division=0)),
                'macro_auprc': float(average_precision_score(one_hot, prob, average='macro')),
                'macro_auroc': float(roc_auc_score(one_hot, prob, average='macro')),
                'confusion_matrix': confusion_matrix(y, predicted, labels=range(len(CLASSES))).tolist(),
                'per_class': {name: {'rows': int((y == i).sum()),
+                                   'precision': float(precision_score(y == i, predicted == i, zero_division=0)),
+                                   'recall': float(recall_score(y == i, predicted == i, zero_division=0)),
+                                   'f1': float(f1_score(y == i, predicted == i, zero_division=0)),
+                                   'auroc': float(roc_auc_score(y == i, prob[:, i])),
                                    'auprc': float(average_precision_score(one_hot[:, i], prob[:, i]))}
                              for i, name in enumerate(CLASSES)}}
     return metrics, y, prob
