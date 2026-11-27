@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "epochs_completed": 100,
+  "smoke": false,
+  "global_steps": 16300,
+  "best_official_test_accuracy_monitored_as_validation": 0.7227979302406311,
+  "best_checkpoint": "/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/cohn/upstream_default/checkpoints/val/accuracy.ckpt",
+  "independent_test_score": false,
+  "protocol": "upstream official-test-as-validation",
+  "test_metrics": {
+    "rows": 6948,
+    "accuracy": 0.7227979274611399,
+    "balanced_accuracy": 0.7227979274611398,
+    "precision": 0.7522816166883963,
+    "recall": 0.6643638457109959,
+    "f1": 0.7055946193824518,
+    "auroc": 0.8067398611082112,
+    "auprc_average_precision": 0.797151076054583,
+    "confusion_matrix": [
+      [
+        2714,
+        760
+      ],
+      [
+        1166,
+        2308
+      ]
+    ],
+    "threshold": 0.5,
+    "selection_note": "The official test split was used for upstream checkpoint selection; these are test-monitored metrics, not an independent test estimate."
+  },
+  "test_predictions": "test_predictions.csv"
+}

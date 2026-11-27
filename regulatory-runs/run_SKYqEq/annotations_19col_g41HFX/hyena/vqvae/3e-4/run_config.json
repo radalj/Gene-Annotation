@@ -1,0 +1,66 @@
+{
+  "dataset": "human_ensembl_regulatory",
+  "epochs": 100,
+  "seed": 2222,
+  "split_seed": 2357,
+  "validation_fraction": 0.1,
+  "learning_rate": 0.0003,
+  "train_rows": 208214,
+  "validation_rows": 23134,
+  "batch_size": 128,
+  "max_length": 1024,
+  "rc_aug": false,
+  "weight_decay": 0.1,
+  "precision": "fp16-mixed",
+  "torch_version": "2.7.1+cu128",
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "smoke": false,
+  "annotation": "vqvae",
+  "token_manifest": {
+    "method": "vqvae",
+    "feature_profile": "regulatory",
+    "features": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "bStatistic",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "ZooRoCC",
+      "ZooUCE",
+      "targetScan",
+      "mirSVR-Score",
+      "mirSVR-E",
+      "mirSVR-Aln"
+    ],
+    "token_sha256": "9ef2cda1ea62a542e2427503101a43197762ca63cd033fbc2e0f07cac06776c1",
+    "packed_sha256": {
+      "train": "3878b9cb6336d850f003f6b2342993e57b7f38780d93821ebe2feea0f1603906",
+      "test": "1f89731deb441cf8eaa233c87a283b0e301f925434445cc5f84457fdeb707b45"
+    },
+    "benchmark_sha256": {
+      "train": "e2e55d6e72384516914bc48cfc0aa977220b2abe10607efed445e8b05cf51e36",
+      "test": "9c837b99d067e34df07febb59018eb313d10d248e98213a7e8b40ed4eb73c052"
+    },
+    "windows_sha256": "d8e4753ef65fb8790dd8dc038290db31b2c596bda88728d2f310793b06c63072",
+    "coverage": {
+      "train": {
+        "0": 1.0,
+        "1": 0.9999999122909845,
+        "2": 0.99999997671261
+      },
+      "test": {
+        "0": 1.0,
+        "1": 0.9999998249520982,
+        "2": 1.0
+      }
+    }
+  }
+}

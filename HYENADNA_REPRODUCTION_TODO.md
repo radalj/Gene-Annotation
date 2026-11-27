@@ -9,9 +9,11 @@ for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.n
 
 - [x] Commit the existing code, results, audits and report sources before changing the training workflow (`73d8471`, `2672fe7`).
 - [x] Pin the original authors' source and FlashAttention submodule and prepare an isolated legacy environment with a matching CUDA toolkit.
-- [x] Submit DNA-only Cohn array 4291930 and Ensembl array 4291933, each with 12 predeclared configurations and 100 epochs. Setup/data verification passed in job 4291894. GPU smoke jobs 4291929 and 4291932 must succeed first. At most one configuration per dataset runs at once.
-- [ ] Verify both GPU smoke tests and complete the original-implementation sweeps.
-- [ ] Compare the default-recipe and best sweep results with the paper's 74.2% / 89.2%, keeping test-monitored and independently evaluated scores distinct.
+- [x] Prepare DNA-only Cohn and Ensembl arrays, each with 12 predeclared configurations and 100 epochs. Setup/data verification passed in job 4291894. Configuration discovery and logging errors stopped the initial smoke attempts before training. Actual CLI checks passed for all 24 recipes in job 4295466, and the logging regression check passed in job 4295567. Replacement full arrays are Cohn 4295575 and Ensembl 4295578, gated by smoke jobs 4295574 and 4295577. See the [23 November recovery record](paper-reproduction/run_20261122_upstream/recovery_20261123.json).
+- [x] Verify both GPU smoke tests: jobs 4295574 and 4295577 passed three training steps and validation using the original full-backbone FP16/fused configuration.
+- [x] Complete the Cohn original-implementation sweep: all 12 candidates finished in job 4295575, and the CPU metrics retry 4301446 saved per-example test predictions and full metrics for every candidate. The selected candidate's validation monitor was 73.19%; evaluation used the official test split for checkpoint selection, so this is test-monitored.
+- [ ] Complete the Ensembl original-implementation sweep. In the last synced status, task 4295578_11 was training and CPU metrics array 4301455 was waiting on `afterok:4295578`. The local archive contains the smoke run and has no final scores for this sweep.
+- [ ] Compare default and best sweep results with the paper's 74.2% / 89.2%, keeping test-monitored and independently evaluated scores distinct.
 
 These runs use the authors' original training loop, scheduler, optimizer groups,
 fused operations, FP16 and dataset loader. That loader uses the official test
@@ -62,7 +64,7 @@ HyenaDNA targets are top-1 accuracy in percent.
 - [ ] Human Enhancers Cohn: 74.2 (first experiment above)
 - [x] Human Enhancers Ensembl: finished the sequence-only reproduction attempt. The checkpoint selected on validation (`1e-4`, epoch 5) scored 82.77% on the official test split, 6.43 percentage points short of the paper's 89.2%. [Test results](ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4/test_results.json)
 - [x] Human Regulatory DNA baseline: 93.38% official test accuracy against the paper's 93.8%, using the validation-selected `3e-4` checkpoint at epoch 87. [Results](regulatory-runs/run_SKYqEq/test_results.json)
-- [ ] Human Regulatory annotation-assisted comparison: audit the 31-feature reference-position profile, fit training-only k-means and VQ-VAE, generate tokens, and evaluate both combined models. Submitted run `annotations_31col_WyrQ32`. [Tosun run guide](hyena-dna/HUMAN_REGULATORY_BENCHMARK.md)
+- [x] Human Regulatory corrected 19-feature comparison: all six learning-rate runs completed 100 epochs. On the same 57,713 official test examples, DNA-only scored 93.38%, DNA + k-means 91.72%, and DNA + VQ-VAE 92.67%. DNA-only remains best. [K-means results](regulatory-runs/run_SKYqEq/annotations_19col_g41HFX/hyena/kmeans/test_results.json), [VQ-VAE results](regulatory-runs/run_SKYqEq/annotations_19col_g41HFX/hyena/vqvae/test_results.json). The earlier 31-feature run remains historical.
 - [ ] Human Non-TATA Promoters: 96.6
 - [ ] Human OCR Ensembl: 80.9
 - [ ] Reproduce the CNN, DNABERT and GPT comparisons and the Table A.4 scratch, pretraining, 6-mer, and bidirectional ablations.

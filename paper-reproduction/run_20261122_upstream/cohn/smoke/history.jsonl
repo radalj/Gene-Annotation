@@ -1,0 +1,1 @@
+{"epoch": 1, "step": 3, "metrics": {"trainer/loss": 0.6841278076171875, "trainer/epoch": 0.0, "val/accuracy": 0.15625, "val/loss": 0.8838577270507812}}

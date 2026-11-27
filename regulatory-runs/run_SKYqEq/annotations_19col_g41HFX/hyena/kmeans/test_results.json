@@ -1,0 +1,90 @@
+{
+  "accuracy": 0.9171763727409769,
+  "balanced_accuracy": 0.9170395246482452,
+  "macro_precision": 0.9206294604773101,
+  "macro_recall": 0.9170395246482452,
+  "macro_f1": 0.9183538847769559,
+  "weighted_f1": 0.9170719704267621,
+  "macro_auroc_ovr": 0.9859867494382848,
+  "macro_auprc_average_precision": 0.9746991754630527,
+  "per_class": {
+    "0": {
+      "precision": 0.8861860403514193,
+      "recall": 0.9389559360089812,
+      "f1": 0.9118081264621045,
+      "auroc": 0.9832691347626453,
+      "auprc_average_precision": 0.9686101677650643,
+      "support": 21378
+    },
+    "1": {
+      "precision": 0.9687645687645687,
+      "recall": 0.9512474250400549,
+      "f1": 0.959926088462871,
+      "auroc": 0.9948266380928522,
+      "auprc_average_precision": 0.9913521637404928,
+      "support": 17476
+    },
+    "2": {
+      "precision": 0.9069377723159423,
+      "recall": 0.8609152128956996,
+      "f1": 0.8833274394058921,
+      "auroc": 0.9798644754593567,
+      "auprc_average_precision": 0.964135194883601,
+      "support": 18859
+    }
+  },
+  "rows": 57713,
+  "loss": 0.20262025522272342,
+  "learning_rate": 0.0003,
+  "best_epoch": 14,
+  "paper_accuracy": 0.938,
+  "delta_vs_paper_pp": -2.082362725902309,
+  "annotation": "kmeans",
+  "token_manifest": {
+    "method": "kmeans",
+    "feature_profile": "regulatory",
+    "features": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "bStatistic",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "ZooRoCC",
+      "ZooUCE",
+      "targetScan",
+      "mirSVR-Score",
+      "mirSVR-E",
+      "mirSVR-Aln"
+    ],
+    "token_sha256": "c4542612f03eaf9287e3d2f5ea3ec96bd967d64427e035733001a32d7cdef1ec",
+    "packed_sha256": {
+      "train": "974d4a00e86d10ef0e010efc96f169e9cd6dcb95daa5de7621f29c109c035918",
+      "test": "300cbcd02410e580cad285c689e2ca10a7f2b6168a151c379d389be4cb8a9cb0"
+    },
+    "benchmark_sha256": {
+      "train": "e2e55d6e72384516914bc48cfc0aa977220b2abe10607efed445e8b05cf51e36",
+      "test": "9c837b99d067e34df07febb59018eb313d10d248e98213a7e8b40ed4eb73c052"
+    },
+    "windows_sha256": "d8e4753ef65fb8790dd8dc038290db31b2c596bda88728d2f310793b06c63072",
+    "coverage": {
+      "train": {
+        "0": 1.0,
+        "1": 0.9999999122909845,
+        "2": 0.99999997671261
+      },
+      "test": {
+        "0": 1.0,
+        "1": 0.9999998249520982,
+        "2": 1.0
+      }
+    }
+  }
+}

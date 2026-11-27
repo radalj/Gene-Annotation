@@ -7,5 +7,22 @@
   "annotation": "base_only",
   "delta_vs_paper_pp": -2.3088082901554396,
   "test_rows_with_exact_or_reverse_complement_train_match": 0,
-  "test_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002"
+  "test_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002",
+  "balanced_accuracy": 0.7189119170984456,
+  "precision": 0.711308696860239,
+  "recall": 0.7369027058146229,
+  "f1": 0.7238795419199774,
+  "auroc": 0.7982616320133211,
+  "auprc_average_precision": 0.791358616503555,
+  "confusion_matrix": [
+    [
+      2435,
+      1039
+    ],
+    [
+      914,
+      2560
+    ]
+  ],
+  "threshold": 0.5
 }

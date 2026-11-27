@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "epochs_completed": 1,
+  "smoke": true,
+  "global_steps": 3,
+  "best_official_test_accuracy_monitored_as_validation": 0.3515625,
+  "best_checkpoint": "/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/ensembl/smoke/checkpoints/val/accuracy.ckpt",
+  "independent_test_score": false,
+  "protocol": "upstream official-test-as-validation"
+}

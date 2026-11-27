@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-23",
+  "previous_attempt": {
+    "cohn_smoke": 4291929,
+    "ensembl_smoke": 4291932,
+    "cohn_training_array": 4291930,
+    "ensembl_training_array": 4291933,
+    "outcome": "Both smoke tests failed before training; dependent training arrays did not start",
+    "error": "hydra.errors.MissingConfigException: Primary config module 'configs' not found"
+  },
+  "fixes": [
+    "Pass the pinned upstream configuration directory explicitly through --config-path",
+    "Serialize OmegaConf optimizer values in the read-only logging callback without mutating the optimizer"
+  ],
+  "validation": {
+    "job": 4295466,
+    "actual_cli_configurations_checked": 24,
+    "outcome": "passed",
+    "training_method_changed": false
+  },
+  "logging_failed_attempt": {
+    "cohn_smoke": 4295490,
+    "cohn_training_array": 4295491,
+    "ensembl_smoke": 4295493,
+    "ensembl_training_array": 4295494,
+    "error": "TypeError: Object of type ListConfig is not JSON serializable",
+    "outcome": "GPU model setup completed; logging failed before training; dependent arrays did not start"
+  },
+  "logging_regression_check": {
+    "job": 4295567,
+    "outcome": "passed",
+    "checks": ["Original optimizer ListConfig values serialize", "Optimizer values unchanged", "Torch random state unchanged"]
+  },
+  "replacement_jobs": {
+    "cohn_smoke": 4295574,
+    "cohn_training_array": 4295575,
+    "cohn_summary": 4295576,
+    "ensembl_smoke": 4295577,
+    "ensembl_training_array": 4295578,
+    "ensembl_summary": 4295579
+  },
+  "configurations_per_benchmark": 12,
+  "epochs_per_configuration": 100,
+  "full_training_dependency": "afterok corresponding smoke test",
+  "failed_attempt_archives": ["failed_attempts/20261122", "failed_attempts/20261123_logging"],
+  "original_public_trainer_modified": false,
+  "base_source_commit": "c600848",
+  "launcher_repair_committed": false,
+  "last_observed_status": {
+    "cohn_smoke": "passed: 3 optimizer steps and validation completed",
+    "cohn_training_array": "task 0 running on cn14; remaining tasks pending JobArrayTaskLimit",
+    "ensembl_smoke": "passed: 3 optimizer steps and validation completed",
+    "ensembl_training_array": "task 0 running on gpu01; remaining tasks pending JobArrayTaskLimit"
+  },
+  "smoke_metrics_are_full_benchmark_results": false
+}

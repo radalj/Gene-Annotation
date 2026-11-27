@@ -1,0 +1,29 @@
+{
+  "rows": 6948,
+  "loss": 0.4572826623916626,
+  "accuracy": 0.7856937248128958,
+  "best_epoch": 3,
+  "paper_accuracy": 0.742,
+  "annotation": "kmeans",
+  "annotation_only": false,
+  "delta_vs_paper_pp": 4.369372481289579,
+  "test_rows_with_exact_or_reverse_complement_train_match": 0,
+  "test_sha256": "0f1c92ae2047c4352b03374ab1945059f81b0c26c2c7e5888fda3e4dae90d002",
+  "balanced_accuracy": 0.7856937248128958,
+  "precision": 0.7847919655667145,
+  "recall": 0.7872769142199194,
+  "f1": 0.7860324759304498,
+  "auroc": 0.8661617065533949,
+  "auprc_average_precision": 0.8591011743078565,
+  "confusion_matrix": [
+    [
+      2724,
+      750
+    ],
+    [
+      739,
+      2735
+    ]
+  ],
+  "threshold": 0.5
+}
