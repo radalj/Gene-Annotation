@@ -79,8 +79,7 @@ def train_vqvae(data, seed, epochs, device):
     return model.cpu().state_dict()
 
 
-def train(args, loci, manifest):
-    columns = enhancer_columns(args.benchmark)
+def train(args, loci, manifest, columns):
     model_dir = args.run_dir / "models" / args.method
     model_dir.mkdir(parents=True, exist_ok=False)
     device = vq_device() if args.method == "vqvae" else None
@@ -160,8 +159,7 @@ def tokenizer(method, model_dir):
     return encode
 
 
-def generate(args, loci, manifest):
-    columns = enhancer_columns(args.benchmark)
+def generate(args, loci, manifest, columns):
     model_dir = args.run_dir / "models" / args.method
     model_manifest = json.loads((model_dir / "manifest.json").read_text())
     if (model_manifest["loci_sha256"] != manifest["loci_sha256"]
@@ -220,6 +218,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--max-fit-per-base", type=int)
+    parser.add_argument("--features", nargs="+", help="Ordered subset of the prepared Cohn features")
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("--epochs must be positive")
@@ -232,10 +231,15 @@ def main():
     if (manifest["feature_profile"] != args.benchmark or manifest["features"] != columns
             or sha256(loci) != manifest["loci_sha256"]):
         raise ValueError("Prepared Cohn data does not match its feature manifest")
+    if args.features is not None:
+        requested = set(args.features)
+        if args.benchmark != "cohn" or args.features != [name for name in columns if name in requested]:
+            parser.error("--features must be a unique, ordered subset of the corrected Cohn profile")
+        columns = args.features
     if args.stage == "train":
-        train(args, loci, manifest)
+        train(args, loci, manifest, columns)
     else:
-        generate(args, loci, manifest)
+        generate(args, loci, manifest, columns)
 
 
 if __name__ == "__main__":

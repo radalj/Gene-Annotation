@@ -18,9 +18,14 @@ from config import enhancer_columns
 
 
 COORDINATE_REVISION = "605d8539830e16c85abe7826990958303ffc5e1c"
+# The published Ensembl enhancer sequences mask these GRCh38 chrY regions.
+# Coordinates are zero-based and half-open.
+ENSEMBL_CHRY_PAR = ((10000, 2781479), (56887902, 57217415))
 BASES = np.frombuffer(b"ACGT", dtype=np.uint8)
 CHROMOSOME, POSITION, REFERENCE = "chromosome", "Pos", "Ref"
 FIT = "fit_eligible"
+
+
 def locus_schema(columns):
     return pa.schema([
         (CHROMOSOME, pa.string()), (POSITION, pa.int32()), (REFERENCE, pa.string()),
@@ -54,6 +59,26 @@ class IndexedFasta:
         last = end - 1
         right = offset + last // bases * width + last % bases + 1
         return self.mapping[left:right].replace(b"\n", b"").replace(b"\r", b"").upper()
+
+
+def ensembl_masked_spans(chrom, start, end):
+    if chrom != "chrY":
+        return ()
+    return tuple((max(start, left) - start, min(end, right) - start)
+                 for left, right in ENSEMBL_CHRY_PAR if start < right and left < end)
+
+
+def benchmark_reference_window(fasta, benchmark, chrom, start, end):
+    sequence = fasta.read(chrom, start, end)
+    if benchmark == "ensembl":
+        for left, right in ensembl_masked_spans(chrom, start, end):
+            sequence = sequence[:left] + b"N" * (right - left) + sequence[right:]
+    return sequence
+
+
+def ensembl_reference_mask():
+    return {"chromosome": "chrY", "intervals_zero_based_half_open": [list(x) for x in ENSEMBL_CHRY_PAR],
+            "masked_base": "N", "annotations_at_masked_positions": "missing"}
 
 
 def sha256(path):
@@ -95,7 +120,7 @@ def map_rows(args):
                         strand = row["strand"]
                         if end <= start or strand not in ("+", "-"):
                             raise ValueError(f"Unexpected benchmark interval: {row}")
-                        seq = fasta.read(chrom, start, end).decode("ascii")
+                        seq = benchmark_reference_window(fasta, args.benchmark, chrom, start, end).decode("ascii")
                         if strand == "-":
                             seq = seq.translate(COMPLEMENT)[::-1]
                         by_sequence[seq, label].append((row["id"], chrom, start, end, strand))
@@ -133,16 +158,23 @@ def map_rows(args):
         "train_windows_excluded_for_heldout_sequence_match":
             sum(row["split"] == "train" and not row["fit_window"] for row in records),
     }
+    if args.benchmark == "ensembl":
+        summary["reference_mask"] = ensembl_reference_mask()
+        summary["masked_windows_by_official_split"] = {
+            split: sum(bool(ensembl_masked_spans(row["chromosome"], row["start"], row["end"]))
+                       for row in records if row["official_split"] == split)
+            for split in ("train", "test")
+        }
     write_json(args.output / "mapping.json", summary)
     print(json.dumps(summary, indent=2), flush=True)
 
 
-def position_index(windows, fasta, chrom):
+def position_index(windows, fasta, chrom, benchmark="cohn"):
     positions, refs, blocked = [], [], []
     for row in windows:
         start, end = row["start"], row["end"]
         positions.append(np.arange(start + 1, end + 1, dtype=np.int32))
-        refs.append(np.frombuffer(fasta.read(chrom, start, end), dtype=np.uint8))
+        refs.append(np.frombuffer(benchmark_reference_window(fasta, benchmark, chrom, start, end), dtype=np.uint8))
         blocked.append(np.full(end - start, not row["fit_window"]))
     positions = np.concatenate(positions)
     order = positions.argsort(kind="stable")
@@ -227,6 +259,8 @@ def extract_loci(args):
             or sha256(windows_file) != mapping["windows_sha256"]
             or str(args.reference.resolve()) != mapping["reference"]):
         raise ValueError("Window manifest or reference path differs from the verified mapping")
+    if args.benchmark == "ensembl" and mapping.get("reference_mask") != ensembl_reference_mask():
+        raise ValueError("Ensembl windows must be mapped with the current GRCh38 chrY PAR mask")
     windows_by_chrom, shards_by_chrom = defaultdict(list), defaultdict(list)
     for row in pq.read_table(windows_file).to_pylist():
         windows_by_chrom[row["chromosome"]].append(row)
@@ -240,7 +274,11 @@ def extract_loci(args):
     pending = args.output / "loci.parquet.tmp"
     with IndexedFasta(args.reference) as fasta, pq.ParquetWriter(pending, schema) as writer:
         for chrom, windows in sorted(windows_by_chrom.items()):
-            positions, refs, fit = position_index(windows, fasta, chrom)
+            positions, refs, fit = position_index(windows, fasta, chrom, args.benchmark)
+            if args.benchmark == "ensembl" and chrom == "chrY":
+                # Keep benchmark-masked sites out of both codebook fitting and token generation.
+                canonical = np.isin(refs, BASES)
+                positions, refs, fit = positions[canonical], refs[canonical], fit[canonical]
             shards = shards_by_chrom[chrom]
             values, seen, bad = scan_chromosome(shards, positions, refs, chrom, feature_columns)
             keep = seen & ~bad
