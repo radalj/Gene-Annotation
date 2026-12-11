@@ -1,0 +1,298 @@
+{
+  "kmeans": {
+    "arms": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_background_selection",
+      "drop_zoonomia_constraint",
+      "restore_verPhCons",
+      "restore_ZooVerPhyloP",
+      "restore_GerpS",
+      "restore_ZooRoCC"
+    ],
+    "contrasts": [
+      {
+        "method": "kmeans",
+        "kind": "token_gain",
+        "family": null,
+        "feature": null,
+        "with": "full",
+        "without": "dna",
+        "delta_accuracy_pp": 7.386091127098315,
+        "delta_auroc_pp": 6.7029442237161,
+        "delta_auprc_average_precision_pp": 6.664051676276372,
+        "delta_f1_pp": 6.448755612855628
+      },
+      {
+        "method": "kmeans",
+        "kind": "family",
+        "family": "phastcons",
+        "feature": null,
+        "with": "full",
+        "without": "drop_phastcons",
+        "delta_accuracy_pp": -0.6714628297362135,
+        "delta_auroc_pp": 0.26849318093569163,
+        "delta_auprc_average_precision_pp": -0.010084475700611328,
+        "delta_f1_pp": -0.29497196640472234
+      },
+      {
+        "method": "kmeans",
+        "kind": "family",
+        "family": "phylop",
+        "feature": null,
+        "with": "full",
+        "without": "drop_phylop",
+        "delta_accuracy_pp": 0.6714628297362135,
+        "delta_auroc_pp": 0.696352430884617,
+        "delta_auprc_average_precision_pp": 0.5330467728320354,
+        "delta_f1_pp": 1.0423695814823941
+      },
+      {
+        "method": "kmeans",
+        "kind": "family",
+        "family": "gerp",
+        "feature": null,
+        "with": "full",
+        "without": "drop_gerp",
+        "delta_accuracy_pp": 0.3357314148681012,
+        "delta_auroc_pp": 0.6748214492742877,
+        "delta_auprc_average_precision_pp": 0.7254455678546212,
+        "delta_f1_pp": 0.29574391161133473
+      },
+      {
+        "method": "kmeans",
+        "kind": "family",
+        "family": "background_selection",
+        "feature": null,
+        "with": "full",
+        "without": "drop_background_selection",
+        "delta_accuracy_pp": 1.342925659472416,
+        "delta_auroc_pp": -0.02309519822305539,
+        "delta_auprc_average_precision_pp": 0.10090771122840403,
+        "delta_f1_pp": 2.6183168023811376
+      },
+      {
+        "method": "kmeans",
+        "kind": "family",
+        "family": "zoonomia_constraint",
+        "feature": null,
+        "with": "full",
+        "without": "drop_zoonomia_constraint",
+        "delta_accuracy_pp": -0.19184652278178005,
+        "delta_auroc_pp": -0.07158591321726471,
+        "delta_auprc_average_precision_pp": -0.29184512832035603,
+        "delta_f1_pp": 0.060567382228959854
+      },
+      {
+        "method": "kmeans",
+        "kind": "column_restore",
+        "family": "phastcons",
+        "feature": "verPhCons",
+        "with": "restore_verPhCons",
+        "without": "drop_phastcons",
+        "delta_accuracy_pp": -1.4388489208633115,
+        "delta_auroc_pp": 0.03257251064127109,
+        "delta_auprc_average_precision_pp": -0.3003824337619143,
+        "delta_f1_pp": -1.7444688984130652
+      },
+      {
+        "method": "kmeans",
+        "kind": "column_restore",
+        "family": "phylop",
+        "feature": "ZooVerPhyloP",
+        "with": "restore_ZooVerPhyloP",
+        "without": "drop_phylop",
+        "delta_accuracy_pp": 1.0551558752997625,
+        "delta_auroc_pp": 0.9660417774653318,
+        "delta_auprc_average_precision_pp": 0.9475063940128869,
+        "delta_f1_pp": 2.0831294296529856
+      },
+      {
+        "method": "kmeans",
+        "kind": "column_restore",
+        "family": "gerp",
+        "feature": "GerpS",
+        "with": "restore_GerpS",
+        "without": "drop_gerp",
+        "delta_accuracy_pp": 1.0071942446043147,
+        "delta_auroc_pp": 0.8864507557006407,
+        "delta_auprc_average_precision_pp": 0.8216532142079069,
+        "delta_f1_pp": 1.2868565717141456
+      },
+      {
+        "method": "kmeans",
+        "kind": "column_restore",
+        "family": "background_selection",
+        "feature": "bStatistic",
+        "with": "full",
+        "without": "drop_background_selection",
+        "delta_accuracy_pp": 1.342925659472416,
+        "delta_auroc_pp": -0.02309519822305539,
+        "delta_auprc_average_precision_pp": 0.10090771122840403,
+        "delta_f1_pp": 2.6183168023811376
+      },
+      {
+        "method": "kmeans",
+        "kind": "column_restore",
+        "family": "zoonomia_constraint",
+        "feature": "ZooRoCC",
+        "with": "restore_ZooRoCC",
+        "without": "drop_zoonomia_constraint",
+        "delta_accuracy_pp": 0.4316546762589857,
+        "delta_auroc_pp": -0.18420950933286662,
+        "delta_auprc_average_precision_pp": -0.18258150060934675,
+        "delta_f1_pp": 1.1747015790891213
+      }
+    ]
+  },
+  "vqvae": {
+    "arms": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_background_selection",
+      "drop_zoonomia_constraint",
+      "restore_priPhCons",
+      "restore_ZooPriPhyloP",
+      "restore_GerpS",
+      "restore_ZooRoCC"
+    ],
+    "contrasts": [
+      {
+        "method": "vqvae",
+        "kind": "token_gain",
+        "family": null,
+        "feature": null,
+        "with": "full",
+        "without": "dna",
+        "delta_accuracy_pp": 6.906474820143882,
+        "delta_auroc_pp": 6.2265942587729555,
+        "delta_auprc_average_precision_pp": 6.435609718111102,
+        "delta_f1_pp": 6.254097521970303
+      },
+      {
+        "method": "vqvae",
+        "kind": "family",
+        "family": "phastcons",
+        "feature": null,
+        "with": "full",
+        "without": "drop_phastcons",
+        "delta_accuracy_pp": -0.4316546762589968,
+        "delta_auroc_pp": -0.25496730787279986,
+        "delta_auprc_average_precision_pp": -0.42065683591070435,
+        "delta_f1_pp": 0.33307428118087845
+      },
+      {
+        "method": "vqvae",
+        "kind": "family",
+        "family": "phylop",
+        "feature": null,
+        "with": "full",
+        "without": "drop_phylop",
+        "delta_accuracy_pp": 0.5275779376498813,
+        "delta_auroc_pp": 0.4839870225228693,
+        "delta_auprc_average_precision_pp": -0.001252733525514138,
+        "delta_f1_pp": -0.2356556797683873
+      },
+      {
+        "method": "vqvae",
+        "kind": "family",
+        "family": "gerp",
+        "feature": null,
+        "with": "full",
+        "without": "drop_gerp",
+        "delta_accuracy_pp": -0.6235011990407657,
+        "delta_auroc_pp": -0.286251640127122,
+        "delta_auprc_average_precision_pp": -0.33945613301933353,
+        "delta_f1_pp": -2.0592448023442067
+      },
+      {
+        "method": "vqvae",
+        "kind": "family",
+        "family": "background_selection",
+        "feature": null,
+        "with": "full",
+        "without": "drop_background_selection",
+        "delta_accuracy_pp": -0.6235011990407657,
+        "delta_auroc_pp": -0.3241608898000181,
+        "delta_auprc_average_precision_pp": -0.19907756407580024,
+        "delta_f1_pp": -1.7630733491041495
+      },
+      {
+        "method": "vqvae",
+        "kind": "family",
+        "family": "zoonomia_constraint",
+        "feature": null,
+        "with": "full",
+        "without": "drop_zoonomia_constraint",
+        "delta_accuracy_pp": -0.7194244604316502,
+        "delta_auroc_pp": -0.1520970624012019,
+        "delta_auprc_average_precision_pp": -0.2720358622230079,
+        "delta_f1_pp": -0.4344358921017921
+      },
+      {
+        "method": "vqvae",
+        "kind": "column_restore",
+        "family": "phastcons",
+        "feature": "priPhCons",
+        "with": "restore_priPhCons",
+        "without": "drop_phastcons",
+        "delta_accuracy_pp": 0.19184652278176895,
+        "delta_auroc_pp": 0.14133157159601506,
+        "delta_auprc_average_precision_pp": 0.011731513203594446,
+        "delta_f1_pp": 0.6456802598135969
+      },
+      {
+        "method": "vqvae",
+        "kind": "column_restore",
+        "family": "phylop",
+        "feature": "ZooPriPhyloP",
+        "with": "restore_ZooPriPhyloP",
+        "without": "drop_phylop",
+        "delta_accuracy_pp": 1.1031175059951992,
+        "delta_auroc_pp": 0.5160074567126083,
+        "delta_auprc_average_precision_pp": 0.3154584566855245,
+        "delta_f1_pp": 0.37820211358208233
+      },
+      {
+        "method": "vqvae",
+        "kind": "column_restore",
+        "family": "gerp",
+        "feature": "GerpS",
+        "with": "restore_GerpS",
+        "without": "drop_gerp",
+        "delta_accuracy_pp": 0.47961630695443347,
+        "delta_auroc_pp": 0.013065809353274283,
+        "delta_auprc_average_precision_pp": 0.04656375663895096,
+        "delta_f1_pp": -0.8922424175429766
+      },
+      {
+        "method": "vqvae",
+        "kind": "column_restore",
+        "family": "background_selection",
+        "feature": "bStatistic",
+        "with": "full",
+        "without": "drop_background_selection",
+        "delta_accuracy_pp": -0.6235011990407657,
+        "delta_auroc_pp": -0.3241608898000181,
+        "delta_auprc_average_precision_pp": -0.19907756407580024,
+        "delta_f1_pp": -1.7630733491041495
+      },
+      {
+        "method": "vqvae",
+        "kind": "column_restore",
+        "family": "zoonomia_constraint",
+        "feature": "ZooRoCC",
+        "with": "restore_ZooRoCC",
+        "without": "drop_zoonomia_constraint",
+        "delta_accuracy_pp": -0.5755395683453179,
+        "delta_auroc_pp": 0.19350279626721978,
+        "delta_auprc_average_precision_pp": 0.08345161229748044,
+        "delta_f1_pp": -0.8243393293359991
+      }
+    ]
+  }
+}

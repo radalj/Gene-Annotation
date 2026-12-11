@@ -1,0 +1,22 @@
+{
+  "arms": {
+    "kmeans": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_background_selection",
+      "drop_zoonomia_constraint"
+    ],
+    "vqvae": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_background_selection",
+      "drop_zoonomia_constraint"
+    ]
+  },
+  "controls": [],
+  "selection": "Full profile and one family removed at a time"
+}

@@ -1,0 +1,278 @@
+{
+  "arms": {
+    "kmeans": [
+      "full",
+      "shuffled",
+      "drop_phylop",
+      "only_phylop",
+      "drop_gerp",
+      "only_gerp",
+      "drop_phastcons",
+      "drop_phastcons_and_phylop",
+      "drop_zoonomia_constraint",
+      "drop_gerp_and_zoonomia_constraint",
+      "restore_priPhyloP",
+      "restore_ZooPriPhyloP",
+      "restore_GerpS",
+      "restore_GerpRS"
+    ],
+    "vqvae": [
+      "full",
+      "shuffled",
+      "drop_phylop",
+      "only_phylop",
+      "drop_gerp",
+      "only_gerp",
+      "drop_phastcons",
+      "drop_phastcons_and_phylop",
+      "drop_zoonomia_constraint",
+      "drop_gerp_and_zoonomia_constraint",
+      "restore_ZooPriPhyloP",
+      "restore_priPhyloP",
+      "restore_GerpN",
+      "restore_GerpRS"
+    ]
+  },
+  "validation_auprc": [
+    {
+      "method": "base_only",
+      "arm": "dna",
+      "mean_ap": 0.8256608081148283
+    },
+    {
+      "method": "base_only",
+      "arm": "coverage",
+      "mean_ap": 0.826279543639724
+    },
+    {
+      "method": "kmeans",
+      "arm": "full",
+      "mean_ap": 0.8373734349811216
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phastcons",
+      "mean_ap": 0.8395479312409088
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phylop",
+      "mean_ap": 0.826148972350536
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_gerp",
+      "mean_ap": 0.8361205270993046
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_background_selection",
+      "mean_ap": 0.8366541654189086
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_zoonomia_constraint",
+      "mean_ap": 0.8373355677988313
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phastcons_and_phylop",
+      "mean_ap": 0.8294127159330108
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_gerp_and_zoonomia_constraint",
+      "mean_ap": 0.8365736111954991
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_phastcons",
+      "mean_ap": 0.827592536937139
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_phylop",
+      "mean_ap": 0.8371180791815643
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_gerp",
+      "mean_ap": 0.8320991665633999
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_background_selection",
+      "mean_ap": 0.8178766592365685
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_zoonomia_constraint",
+      "mean_ap": 0.8288506338372138
+    },
+    {
+      "method": "kmeans",
+      "arm": "shuffled",
+      "mean_ap": 0.8230690570083216
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_priPhyloP",
+      "mean_ap": 0.8351225910620564
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_mamPhyloP",
+      "mean_ap": 0.8320946632249577
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_verPhyloP",
+      "mean_ap": 0.8304831892794086
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_ZooPriPhyloP",
+      "mean_ap": 0.8346644688777719
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_ZooVerPhyloP",
+      "mean_ap": 0.8339234830935056
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_GerpRS",
+      "mean_ap": 0.8368632218142216
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_GerpRSpval",
+      "mean_ap": 0.8344641422619345
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_GerpN",
+      "mean_ap": 0.831656425299015
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_GerpS",
+      "mean_ap": 0.8387065857641436
+    },
+    {
+      "method": "vqvae",
+      "arm": "full",
+      "mean_ap": 0.840006218680141
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phastcons",
+      "mean_ap": 0.836862753992418
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phylop",
+      "mean_ap": 0.8366600476544606
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_gerp",
+      "mean_ap": 0.8383681740368354
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_background_selection",
+      "mean_ap": 0.8400828373060711
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_zoonomia_constraint",
+      "mean_ap": 0.8383270520341816
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phastcons_and_phylop",
+      "mean_ap": 0.8400704723583513
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_gerp_and_zoonomia_constraint",
+      "mean_ap": 0.8401539633262501
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_phastcons",
+      "mean_ap": 0.8358139126336581
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_phylop",
+      "mean_ap": 0.839769921037968
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_gerp",
+      "mean_ap": 0.8372246963184937
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_background_selection",
+      "mean_ap": 0.82913196085938
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_zoonomia_constraint",
+      "mean_ap": 0.8282055080764548
+    },
+    {
+      "method": "vqvae",
+      "arm": "shuffled",
+      "mean_ap": 0.8250679693166967
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_priPhyloP",
+      "mean_ap": 0.8387238785941661
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_mamPhyloP",
+      "mean_ap": 0.8371776731841334
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_verPhyloP",
+      "mean_ap": 0.8375904147062314
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_ZooPriPhyloP",
+      "mean_ap": 0.8390722024751375
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_ZooVerPhyloP",
+      "mean_ap": 0.8374067181567242
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpRS",
+      "mean_ap": 0.8380893971817646
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpRSpval",
+      "mean_ap": 0.8378661014400546
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpN",
+      "mean_ap": 0.8391936573422564
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpS",
+      "mean_ap": 0.8356870757570712
+    }
+  ]
+}

@@ -54,10 +54,25 @@ sbatch "${gpu[@]}" "$runner" evaluate --benchmark ensembl --run-dir "$run/base_$
 ## Fit fresh annotation codebooks
 
 The mapping step checks the actual reference sequence and strand for every
-benchmark row. Fix any mapping mismatch before continuing. Extraction keeps
-one annotation row per position. Validation and test positions are excluded
+benchmark row. The published benchmark masks the two GRCh38 chromosome Y
+pseudoautosomal regions with `N`. The mapper applies the same mask to the
+reference window before comparison. Extraction leaves those sites without
+CADD tokens. This resolves the 66 training and 10 test rows found in the
+mapping audit without changing the published DNA examples. Other mismatches
+still stop mapping. [GRCh38 PAR coordinates](https://ncbi.nlm.nih.gov/grc/human#PAR)
+
+Extraction keeps one annotation row per position. Validation and test positions are excluded
 from scaler and codebook fitting, including positions shared with a training
 window. Frozen codebooks then encode the available loci in all splits.
+
+The repaired run on Tosun is `ensembl-runs/par_masked_20261127_z1ZSpk`.
+Jobs 4307815–4307820 cover mapping, extraction, codebook fitting and token
+generation. Array 4307821 trains and evaluates DNA-only, DNA + K-means and
+DNA + VQ-VAE with seeds 2222–2224, batch size 128, 100 epochs and the
+previously selected peak rate `1e-4`. Checkpoints are selected on internal
+validation. Each task saves predictions and scores for the full official
+test split and reports metrics excluding exact or reverse-complement
+matches to the published training split.
 
 ```bash
 stage="$HYENA_DIR/scripts/run_ensembl_codebooks.sh"

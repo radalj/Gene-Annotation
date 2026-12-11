@@ -1,0 +1,97 @@
+{
+  "inputs": {
+    "format_version": 2,
+    "dataset": "cohn",
+    "window_sha256": "9b6807715ec74a7943c4e8b2886b39825b0aea21a835d97df0484c69bd913ecc",
+    "cadd_directory": "/cta/users/rad.jar83/datasets/cadd",
+    "fasta_index_sha256": "3b425de206296a5c8053023fa5ca61da43cfe78c1737c12e58c83367c7e83c21",
+    "train_cap": 0,
+    "validation_cap": 0,
+    "columns": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "split_audit": {
+    "test": {
+      "original": 6948,
+      "after_overlap_filter": 6948,
+      "sequence_checked": 6948,
+      "clean_candidates": 6948,
+      "retained": 6948
+    },
+    "validation": {
+      "original": 2085,
+      "after_overlap_filter": 2074,
+      "sequence_checked": 2074,
+      "clean_candidates": 2074,
+      "retained": 2074
+    },
+    "train": {
+      "original": 18758,
+      "after_overlap_filter": 18710,
+      "sequence_checked": 18710,
+      "clean_candidates": 18710,
+      "retained": 18710
+    }
+  },
+  "test_sha256": "78b4188d070c346bc80d26894cd784b9e139345fbcccb68df4541c9a122209d4",
+  "splits": {
+    "train": 18710,
+    "validation": 2074,
+    "test": 6948
+  },
+  "chromosome_names": [
+    "chr1",
+    "chr10",
+    "chr11",
+    "chr12",
+    "chr13",
+    "chr14",
+    "chr15",
+    "chr16",
+    "chr17",
+    "chr18",
+    "chr19",
+    "chr2",
+    "chr20",
+    "chr21",
+    "chr22",
+    "chr3",
+    "chr4",
+    "chr5",
+    "chr6",
+    "chr7",
+    "chr8",
+    "chr9",
+    "chrX",
+    "chrY"
+  ],
+  "position_coverage": {
+    "train": {
+      "0": 1.0,
+      "1": 1.0
+    },
+    "validation": {
+      "0": 1.0,
+      "1": 1.0
+    },
+    "test": {
+      "0": 1.0,
+      "1": 1.0
+    }
+  }
+}

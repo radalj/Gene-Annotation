@@ -1,0 +1,24 @@
+{
+  "arms": {
+    "kmeans": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_other_constraint",
+      "drop_mirna",
+      "drop_transcript_distance"
+    ],
+    "vqvae": [
+      "full",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_gerp",
+      "drop_other_constraint",
+      "drop_mirna",
+      "drop_transcript_distance"
+    ]
+  },
+  "controls": [],
+  "selection": "Full profile and one family removed at a time"
+}

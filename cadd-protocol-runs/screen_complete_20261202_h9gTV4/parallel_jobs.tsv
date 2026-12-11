@@ -1,0 +1,6 @@
+stage	job_id	time_limit
+legacy	4330294	4-00:00:00
+prepare	4355259	15-00:00:00
+pilot	4355260	15-00:00:00
+sweep	4355261	15-00:00:00
+finalize	4355262	4-00:00:00

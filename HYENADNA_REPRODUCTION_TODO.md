@@ -12,8 +12,8 @@ for the baseline and the proposed improvement. [HyenaDNA paper](https://papers.n
 - [x] Prepare DNA-only Cohn and Ensembl arrays, each with 12 predeclared configurations and 100 epochs. Setup/data verification passed in job 4291894. Configuration discovery and logging errors stopped the initial smoke attempts before training. Actual CLI checks passed for all 24 recipes in job 4295466, and the logging regression check passed in job 4295567. Replacement full arrays are Cohn 4295575 and Ensembl 4295578, gated by smoke jobs 4295574 and 4295577. See the [23 November recovery record](paper-reproduction/run_20261122_upstream/recovery_20261123.json).
 - [x] Verify both GPU smoke tests: jobs 4295574 and 4295577 passed three training steps and validation using the original full-backbone FP16/fused configuration.
 - [x] Complete the Cohn original-implementation sweep: all 12 candidates finished in job 4295575, and the CPU metrics retry 4301446 saved per-example test predictions and full metrics for every candidate. The selected candidate's validation monitor was 73.19%; evaluation used the official test split for checkpoint selection, so this is test-monitored.
-- [ ] Complete the Ensembl original-implementation sweep. In the last synced status, task 4295578_11 was training and CPU metrics array 4301455 was waiting on `afterok:4295578`. The local archive contains the smoke run and has no final scores for this sweep.
-- [ ] Compare default and best sweep results with the paper's 74.2% / 89.2%, keeping test-monitored and independently evaluated scores distinct.
+- [x] Complete the Ensembl original-implementation sweep. All 12 configurations completed 100 epochs and saved predictions. The zero weight decay candidate scored 90.11% accuracy on the official test data used for checkpoint selection. [Sweep summary](paper-reproduction/run_20261122_upstream/ensembl/summary.json) · [Saved evaluation](paper-reproduction/run_20261122_upstream/ensembl/wd0/result.json)
+- [x] Compare the default and selected sweep configurations with the paper's 74.2% / 89.2% in the [benchmark comparison tables](BENCHMARK_RESULTS.md#dna-only-sweeps-using-the-authors-code). Keep the test-monitored scores separate from the runs with internal validation.
 
 These runs use the authors' original training loop, scheduler, optimizer groups,
 fused operations, FP16 and dataset loader. That loader uses the official test
@@ -37,6 +37,13 @@ The historical internal-validation results below remain separate.
 | [DNA only](cohn-codebooks/run_25col_yRsEvV/hyena/base_only/test_results.json) | 71.89% |
 | [DNA + kmeans](cohn-codebooks/run_25col_yRsEvV/hyena/kmeans/test_results.json) | 76.89% |
 | [DNA + VQ-VAE](cohn-codebooks/run_25col_yRsEvV/hyena/vqvae/test_results.json) | 78.37% |
+
+The corrected 15-feature runs are also archived. On the same 6,948 test rows,
+[k-means](cohn-codebooks/run_15col_vmFx9q/hyena/kmeans/3e-4/test_results.json)
+scored 78.57% at `3e-4` and
+[VQ-VAE](cohn-codebooks/run_15col_vmFx9q/hyena/vqvae/6e-4/test_results.json)
+scored 77.75% at `6e-4`. The shared sequence-only baseline scored 71.89% at
+`6e-4`. Each score is from one seed.
 
 | Input | Best validation at `6e-4` | Best validation at `3e-4` |
 |---|---:|---:|
@@ -62,7 +69,7 @@ HyenaDNA targets are top-1 accuracy in percent.
 - [ ] Coding vs Intergenic: 91.3 (DNABERT reached 92.5)
 - [ ] Human vs Worm: 96.6
 - [ ] Human Enhancers Cohn: 74.2 (first experiment above)
-- [x] Human Enhancers Ensembl: finished the sequence-only reproduction attempt. The checkpoint selected on validation (`1e-4`, epoch 5) scored 82.77% on the official test split, 6.43 percentage points short of the paper's 89.2%. [Test results](ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4/test_results.json)
+- [x] Human Enhancers Ensembl: finished the sequence-only reproduction attempt. The checkpoint selected on validation (`1e-4`, epoch 5) scored 82.77% on the official test split, 6.43 percentage points short of the paper's 89.2%. The saved audit flags 11,784 of 30,970 test rows with an exact or reverse-complement training match. Accuracy on the other 19,186 rows was 82.34%. [Test results](ensembl-runs/run_0ijcMS/schedule_sweep/base_1e-4/test_results.json)
 - [x] Human Regulatory DNA baseline: 93.38% official test accuracy against the paper's 93.8%, using the validation-selected `3e-4` checkpoint at epoch 87. [Results](regulatory-runs/run_SKYqEq/test_results.json)
 - [x] Human Regulatory corrected 19-feature comparison: all six learning-rate runs completed 100 epochs. On the same 57,713 official test examples, DNA-only scored 93.38%, DNA + k-means 91.72%, and DNA + VQ-VAE 92.67%. DNA-only remains best. [K-means results](regulatory-runs/run_SKYqEq/annotations_19col_g41HFX/hyena/kmeans/test_results.json), [VQ-VAE results](regulatory-runs/run_SKYqEq/annotations_19col_g41HFX/hyena/vqvae/test_results.json). The earlier 31-feature run remains historical.
 - [ ] Human Non-TATA Promoters: 96.6

@@ -1,0 +1,263 @@
+{
+  "arms": {
+    "kmeans": [
+      "full",
+      "shuffled",
+      "drop_phastcons",
+      "only_phastcons",
+      "drop_background_selection",
+      "only_background_selection",
+      "drop_phylop",
+      "drop_phastcons_and_phylop",
+      "drop_gerp",
+      "drop_zoonomia_constraint",
+      "drop_gerp_and_zoonomia_constraint",
+      "restore_mamPhCons",
+      "restore_priPhCons"
+    ],
+    "vqvae": [
+      "full",
+      "shuffled",
+      "drop_mirna",
+      "only_mirna",
+      "drop_gerp",
+      "only_gerp",
+      "drop_phastcons",
+      "drop_phylop",
+      "drop_phastcons_and_phylop",
+      "drop_zoonomia_constraint",
+      "drop_gerp_and_zoonomia_constraint",
+      "restore_mirSVR-E",
+      "restore_targetScan",
+      "restore_GerpN",
+      "restore_GerpRS"
+    ]
+  },
+  "validation_auprc": [
+    {
+      "method": "base_only",
+      "arm": "dna",
+      "mean_ap": 0.9035535858756713
+    },
+    {
+      "method": "base_only",
+      "arm": "coverage",
+      "mean_ap": 0.89973068401257
+    },
+    {
+      "method": "kmeans",
+      "arm": "full",
+      "mean_ap": 0.887547912799332
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phastcons",
+      "mean_ap": 0.8933963200272028
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phylop",
+      "mean_ap": 0.8936932029715079
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_gerp",
+      "mean_ap": 0.8983159837550974
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_background_selection",
+      "mean_ap": 0.9060256483576663
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_zoonomia_constraint",
+      "mean_ap": 0.8995710552948741
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_mirna",
+      "mean_ap": 0.9022915208405743
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_phastcons_and_phylop",
+      "mean_ap": 0.8918217519013643
+    },
+    {
+      "method": "kmeans",
+      "arm": "drop_gerp_and_zoonomia_constraint",
+      "mean_ap": 0.8966646270997358
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_phastcons",
+      "mean_ap": 0.9017046178367664
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_phylop",
+      "mean_ap": 0.8920872323387551
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_gerp",
+      "mean_ap": 0.897586320119354
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_background_selection",
+      "mean_ap": 0.900895239254146
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_zoonomia_constraint",
+      "mean_ap": 0.8958925296569923
+    },
+    {
+      "method": "kmeans",
+      "arm": "only_mirna",
+      "mean_ap": 0.8863843935622158
+    },
+    {
+      "method": "kmeans",
+      "arm": "shuffled",
+      "mean_ap": 0.9055310319726437
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_priPhCons",
+      "mean_ap": 0.8942719382312406
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_mamPhCons",
+      "mean_ap": 0.9004617370447721
+    },
+    {
+      "method": "kmeans",
+      "arm": "restore_verPhCons",
+      "mean_ap": 0.8920461439252174
+    },
+    {
+      "method": "vqvae",
+      "arm": "full",
+      "mean_ap": 0.9020481283502187
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phastcons",
+      "mean_ap": 0.903842202781123
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phylop",
+      "mean_ap": 0.9060331085469772
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_gerp",
+      "mean_ap": 0.9016321502409442
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_background_selection",
+      "mean_ap": 0.9002298036198375
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_zoonomia_constraint",
+      "mean_ap": 0.8997883246810869
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_mirna",
+      "mean_ap": 0.8968957680313705
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_phastcons_and_phylop",
+      "mean_ap": 0.9044859727468786
+    },
+    {
+      "method": "vqvae",
+      "arm": "drop_gerp_and_zoonomia_constraint",
+      "mean_ap": 0.9020474121903087
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_phastcons",
+      "mean_ap": 0.897693958420403
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_phylop",
+      "mean_ap": 0.902414997147507
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_gerp",
+      "mean_ap": 0.9065833131976897
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_background_selection",
+      "mean_ap": 0.9024556524176276
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_zoonomia_constraint",
+      "mean_ap": 0.8928870155690753
+    },
+    {
+      "method": "vqvae",
+      "arm": "only_mirna",
+      "mean_ap": 0.8964938463793232
+    },
+    {
+      "method": "vqvae",
+      "arm": "shuffled",
+      "mean_ap": 0.9056660362389176
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_targetScan",
+      "mean_ap": 0.9048555630238356
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_mirSVR-Score",
+      "mean_ap": 0.9013995455405485
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_mirSVR-E",
+      "mean_ap": 0.9049591722496019
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_mirSVR-Aln",
+      "mean_ap": 0.8997985503997908
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpRS",
+      "mean_ap": 0.8986022250536252
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpRSpval",
+      "mean_ap": 0.8959746778085335
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpN",
+      "mean_ap": 0.9004270890347716
+    },
+    {
+      "method": "vqvae",
+      "arm": "restore_GerpS",
+      "mean_ap": 0.8956393785448336
+    }
+  ]
+}

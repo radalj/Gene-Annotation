@@ -1,0 +1,7 @@
+stage	job_id	time_limit
+prepare	4358349	12:00:00
+pilot	4358350	1-12:00:00
+sweep	4358351	2-00:00:00
+finalize	4358352	4:00:00
+retry_sweep	4365593	2-00:00:00
+retry_finalize	4365594	4:00:00

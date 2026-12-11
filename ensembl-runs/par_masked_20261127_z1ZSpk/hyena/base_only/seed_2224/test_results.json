@@ -1,0 +1,49 @@
+{
+  "rows": 30970,
+  "loss": 0.3898594081401825,
+  "accuracy": 0.8288989344526961,
+  "balanced_accuracy": 0.8288989344526961,
+  "f1": 0.8269375224533786,
+  "precision": 0.8365270252411788,
+  "recall": 0.8175653858572812,
+  "auroc": 0.908543960538019,
+  "auprc_average_precision": 0.9051921872717235,
+  "confusion_matrix": [
+    [
+      13011,
+      2474
+    ],
+    [
+      2825,
+      12660
+    ]
+  ],
+  "best_epoch": 6,
+  "paper_accuracy": 0.892,
+  "annotation": "base_only",
+  "annotation_only": false,
+  "delta_vs_paper_pp": -6.310106554730388,
+  "test_rows_with_exact_or_reverse_complement_train_match": 11784,
+  "test_sha256": "945c32a7b8086d0132cd685b19d794ab35169b77657bd36588d11f1ce9ddb80e",
+  "without_exact_or_reverse_complement_matches": {
+    "rows": 19186,
+    "loss": 0.4104185402393341,
+    "accuracy": 0.822631085166267,
+    "balanced_accuracy": 0.7945028075482576,
+    "f1": 0.6199888330541596,
+    "precision": 0.5290642271774347,
+    "recall": 0.7486515641855448,
+    "auroc": 0.8800743544130494,
+    "auprc_average_precision": 0.6881467153704355,
+    "confusion_matrix": [
+      [
+        13007,
+        2471
+      ],
+      [
+        932,
+        2776
+      ]
+    ]
+  }
+}

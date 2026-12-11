@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "dataset": "ensembl",
+    "window_sha256": "32abf543e2aa37a58a8391f7ccd7c26f9ac03069042fdacf537cd942ad0be534",
+    "cadd_directory": "/cta/users/rad.jar83/datasets/cadd",
+    "fasta_index_sha256": "3b425de206296a5c8053023fa5ca61da43cfe78c1737c12e58c83367c7e83c21",
+    "train_cap": 16384,
+    "validation_cap": 8192,
+    "columns": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "split_audit": {
+    "test": {
+      "original": 30970,
+      "after_overlap_filter": 30970,
+      "sequence_checked": 30970,
+      "clean_candidates": 30970,
+      "retained": 30970
+    },
+    "validation": {
+      "original": 12387,
+      "after_overlap_filter": 11179,
+      "sequence_checked": 11179,
+      "clean_candidates": 11138,
+      "retained": 8192
+    },
+    "train": {
+      "original": 111485,
+      "after_overlap_filter": 100617,
+      "sequence_checked": 32768,
+      "clean_candidates": 32635,
+      "retained": 16384
+    }
+  },
+  "test_sha256": "401d27b2db59e571edcb58bf6756f04f911b53a71e5b8d85172c0e150265901a",
+  "splits": {
+    "train": 16384,
+    "validation": 8192,
+    "test": 30970
+  },
+  "position_coverage": {
+    "train": {
+      "0": 0.9989183946873125,
+      "1": 1.0
+    },
+    "validation": {
+      "0": 0.998447662879428,
+      "1": 1.0
+    },
+    "test": {
+      "0": 0.9994231324606474,
+      "1": 1.0
+    }
+  }
+}
