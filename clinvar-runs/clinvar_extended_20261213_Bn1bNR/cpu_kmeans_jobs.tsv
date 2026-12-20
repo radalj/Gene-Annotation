@@ -1,0 +1,2 @@
+stage	job_id	partition	workers	time_limit
+precompute_kmeans	4381441	short_mdbf	4	2:00:00

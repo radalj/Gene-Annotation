@@ -1,0 +1,3 @@
+stage	job_id	shards	partition	time_limit	memory
+replacement	4381188	3	longer_mdbf	3-00:00:00	48G
+replacement	4381189	7,11,15	cuda	6-00:00:00	48G

@@ -1,0 +1,16 @@
+{
+  "source": "/cta/users/rad.jar83/Gene-Annotation/clinvar-runs/clinvar_december_20261209_WYTue9",
+  "test_sha256": "2792ec549d438a0c3dee590cbc61968fe9b07de9faa2bd22c813d5cd7e01370f",
+  "reused_evaluations": 42,
+  "new_evaluations": 312,
+  "total_evaluations": 354,
+  "two_family_removals": false,
+  "new_tests": [
+    "dna",
+    "coverage",
+    "shuffled",
+    "family_alone",
+    "column_removal",
+    "column_restore"
+  ]
+}

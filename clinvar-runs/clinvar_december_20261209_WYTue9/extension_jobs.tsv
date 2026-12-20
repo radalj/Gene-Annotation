@@ -1,0 +1,8 @@
+run	/cta/users/rad.jar83/Gene-Annotation/clinvar-runs/clinvar_extended_20261213_Bn1bNR
+prepare	4367530
+sweep	4367531
+finalize	4367532
+workers	8
+new_evaluations	312
+two_family_removals	excluded
+previous_failed_prepare	4367236,4367526
