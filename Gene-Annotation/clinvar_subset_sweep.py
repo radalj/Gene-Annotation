@@ -47,7 +47,7 @@ def check_stop():
 def training_arguments(parser):
     parser.add_argument("--stage", choices=("serial", "prepare", "pilot", "sweep", "finalize"),
                         default="serial")
-    parser.add_argument("--scope", choices=("complete", "family-removals"), default="complete")
+    parser.add_argument("--scope", choices=("complete", "family-removals", "extension"), default="complete")
     parser.add_argument("--pilot-seeds", type=int, choices=range(1, len(SEEDS) + 1), default=len(SEEDS))
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
@@ -116,6 +116,26 @@ def full_subset_design(families):
     return arms, contrasts, interactions
 
 
+def prune_extension_plan(plan):
+    """Keep new ClinVar controls and ablations; two-family removals are excluded."""
+    families = plan["families"]
+    keep = {"full", "shuffled"}
+    keep.update(f"drop_{family}" for family in families)
+    keep.update(f"only_{family}" for family in families)
+    keep.update(f"drop_column_{column}" for group in families.values() for column in group)
+    keep.update(f"restore_{column}" for group in families.values() for column in group)
+    plan["arms"] = {name: features for name, features in plan["arms"].items() if name in keep}
+    plan["contrasts"] = [contrast for contrast in plan["contrasts"]
+                         if contrast["kind"] != "family_pair"]
+    plan["interactions"] = []
+    plan["extension"] = {
+        "reused_arms": ["full", *(f"drop_{family}" for family in families)],
+        "new_tests": ["dna", "coverage", "shuffled", "family_alone", "column_removal", "column_restore"],
+        "two_family_removals": False,
+    }
+    return plan
+
+
 def build_plan(run, manifest, checkpoint, args, *, dataset="ClinVar GRCh38 2026-10-04",
                families=FEATURE_FAMILIES):
     arms, contrasts, interactions = full_subset_design(families)
@@ -136,6 +156,8 @@ def build_plan(run, manifest, checkpoint, args, *, dataset="ClinVar GRCh38 2026-
     }
     if args.pilot_seeds != len(SEEDS):
         plan["pilot_seeds"] = list(SEEDS[:args.pilot_seeds])
+    if args.scope == "extension":
+        plan = prune_extension_plan(plan)
     path = run / "plan.json"
     if path.is_file() and read(path) != plan:
         raise ValueError("Run inputs or settings changed; choose a fresh run directory")
@@ -589,13 +611,31 @@ def run_comparisons(args, plan, pretrained, splits, row_codes, *,
                     factory=build_model, measure=classification_metrics):
     run = args.run
     locked = run / "test_plan.json"
-    selection = dict(arms={method: list(plan["arms"]) for method in METHODS},
-                     selection="Every planned contrast, fixed before fitting")
+    if args.scope == "extension":
+        if not locked.is_file():
+            raise RuntimeError("Prepare the fixed extension test_plan.json before workers start")
+        selection = read(locked)
+        if (set(selection.get("arms", {})) != set(METHODS)
+                or selection.get("controls") != plan["controls"]
+                or selection["arms"][METHODS[0]] != selection["arms"][METHODS[1]]
+                or any(arm not in plan["arms"] for method in METHODS for arm in selection["arms"][method])
+                or any("_and_" in arm for method in METHODS for arm in selection["arms"][method])):
+            raise ValueError("The ClinVar extension plan is invalid or contains two-family tests")
+    else:
+        selection = dict(arms={method: list(plan["arms"]) for method in METHODS},
+                         selection="Every planned contrast, fixed before fitting")
     if locked.is_file() and read(locked) != selection:
         raise ValueError("The fixed comparison plan changed on resume")
     if not locked.is_file():
         write(locked, selection)
-    tasks = comparison_tasks(plan)
+    if args.scope == "extension":
+        ordered = [arm for arm in ("full", "shuffled") if arm in plan["arms"]]
+        ordered += [arm for arm in selection["arms"][METHODS[0]] if arm not in ordered]
+        tasks = [("base_only", arm) for arm in selection["controls"]]
+        tasks += [(method, arm) for arm in ordered for method in METHODS
+                  if arm in selection["arms"][method]]
+    else:
+        tasks = comparison_tasks(plan)
     if args.scope == "family-removals":
         arms = ["full", *(f"drop_{family}" for family in plan["families"])]
         selection = dict(arms={method: arms for method in METHODS}, controls=[],
@@ -754,6 +794,14 @@ def main():
     if args.scope == "family-removals":
         write(run / "training_progress.json", dict(
             phase="complete", scope=args.scope, planned_arms=len(METHODS) * (1 + len(plan["families"]))))
+        return
+    if args.scope == "extension":
+        progress = read(run / "sweep_progress.json")
+        if not progress["complete"]:
+            raise RuntimeError("Cannot complete the ClinVar extension while evaluations are missing")
+        write(run / "training_progress.json", dict(
+            phase="complete", scope=args.scope,
+            planned_evaluations=progress["planned_evaluations"]))
         return
     test_sites = sites["inverse"][masks[2]]
     blocks = np.char.add(np.char.add(sites["site_chrom"][test_sites], ":"),
