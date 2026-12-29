@@ -1,0 +1,9 @@
+{
+  "phase": "sweep",
+  "completed_arms": 0,
+  "planned_arms": 1,
+  "method": "kmeans",
+  "arm": "only_phastcons",
+  "seed": 2223,
+  "current_fit": "hyena/kmeans/only_phastcons/seed_2223"
+}

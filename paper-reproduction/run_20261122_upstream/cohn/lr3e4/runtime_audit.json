@@ -1,0 +1,119 @@
+{
+  "protocol": "upstream official-test-as-validation",
+  "independent_test_score": false,
+  "train_rows": 20843,
+  "official_test_dataset_rows": 6948,
+  "validation_batch_limit": 1.0,
+  "smoke": false,
+  "torch": "1.13.1+cu117",
+  "lightning": "1.8.6",
+  "gpu": "NVIDIA A30",
+  "precision": 16,
+  "full_backbone_fine_tuning": true,
+  "fused_dropout_add_ln": true,
+  "optimizer_groups": [
+    {
+      "hyperparameters": {
+        "lr": 1e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.1,
+        "amsgrad": false,
+        "foreach": null,
+        "maximize": false,
+        "capturable": false,
+        "initial_lr": 0.0003
+      },
+      "parameters": [
+        "model.backbone.embeddings.word_embeddings.weight",
+        "model.backbone.layers.0.mixer.out_proj.weight",
+        "model.backbone.layers.0.mixer.out_proj.bias",
+        "model.backbone.layers.0.mixer.in_proj.weight",
+        "model.backbone.layers.0.mixer.in_proj.bias",
+        "model.backbone.layers.0.mixer.short_filter.weight",
+        "model.backbone.layers.0.mixer.short_filter.bias",
+        "model.backbone.layers.0.mixer.filter_fn.bias",
+        "model.backbone.layers.0.norm1.weight",
+        "model.backbone.layers.0.norm1.bias",
+        "model.backbone.layers.0.mlp.fc1.weight",
+        "model.backbone.layers.0.mlp.fc1.bias",
+        "model.backbone.layers.0.mlp.fc2.weight",
+        "model.backbone.layers.0.mlp.fc2.bias",
+        "model.backbone.layers.0.norm2.weight",
+        "model.backbone.layers.0.norm2.bias",
+        "model.backbone.layers.1.mixer.out_proj.weight",
+        "model.backbone.layers.1.mixer.out_proj.bias",
+        "model.backbone.layers.1.mixer.in_proj.weight",
+        "model.backbone.layers.1.mixer.in_proj.bias",
+        "model.backbone.layers.1.mixer.short_filter.weight",
+        "model.backbone.layers.1.mixer.short_filter.bias",
+        "model.backbone.layers.1.mixer.filter_fn.bias",
+        "model.backbone.layers.1.norm1.weight",
+        "model.backbone.layers.1.norm1.bias",
+        "model.backbone.layers.1.mlp.fc1.weight",
+        "model.backbone.layers.1.mlp.fc1.bias",
+        "model.backbone.layers.1.mlp.fc2.weight",
+        "model.backbone.layers.1.mlp.fc2.bias",
+        "model.backbone.layers.1.norm2.weight",
+        "model.backbone.layers.1.norm2.bias",
+        "model.backbone.ln_f.weight",
+        "model.backbone.ln_f.bias",
+        "decoder.0.output_transform.weight",
+        "decoder.0.output_transform.bias"
+      ]
+    },
+    {
+      "hyperparameters": {
+        "lr": 1e-06,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "foreach": null,
+        "maximize": false,
+        "capturable": false,
+        "initial_lr": 0.0003
+      },
+      "parameters": [
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.0.weight",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.0.bias",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.1.freq",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.2.weight",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.2.bias",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.4.weight",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.4.bias",
+        "model.backbone.layers.0.mixer.filter_fn.implicit_filter.6.weight",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.0.weight",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.0.bias",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.1.freq",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.2.weight",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.2.bias",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.4.weight",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.4.bias",
+        "model.backbone.layers.1.mixer.filter_fn.implicit_filter.6.weight"
+      ]
+    }
+  ],
+  "seed": 2222,
+  "dataset_length": 500,
+  "upstream_train_len_for_schedule": 27791,
+  "scheduler": {
+    "t_in_epochs": false,
+    "t_initial": 21800,
+    "lr_min": 2.9999999999999997e-05,
+    "warmup_lr_init": 1e-06,
+    "warmup_t": 218.0,
+    "_name_": "cosine_warmup_timm"
+  },
+  "slurm_job_id": "4296185",
+  "ordered_sequence_hashes": {
+    "train": "8739be49d03c19c5f958b1bf3344a810e0ff166c413a2a59d99182927c15b4aa",
+    "test": "8fd3da7a414da14788dea2a3cb8f4fae5165741483dacb6e56cdac804c9ae32f"
+  }
+}

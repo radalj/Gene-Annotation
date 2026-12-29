@@ -1,0 +1,6 @@
+{
+  "phase": "validation",
+  "completed_arms": 2,
+  "latest_method": "base_only",
+  "latest_arm": "coverage"
+}

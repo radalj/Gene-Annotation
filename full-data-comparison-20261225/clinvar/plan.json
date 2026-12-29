@@ -1,0 +1,112 @@
+{
+  "protocol_version": 3,
+  "dataset": "ClinVar GRCh38 2026-10-04",
+  "families": {
+    "phastcons": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons"
+    ],
+    "phylop": [
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP"
+    ],
+    "gerp": [
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS"
+    ],
+    "other_constraint": [
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "mirna": [
+      "targetScan",
+      "mirSVR-Score",
+      "mirSVR-E",
+      "mirSVR-Aln"
+    ],
+    "transcript_distance": [
+      "Dst2Splice",
+      "minDistTSS",
+      "minDistTSE"
+    ]
+  },
+  "arms": {
+    "full": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE",
+      "targetScan",
+      "mirSVR-Score",
+      "mirSVR-E",
+      "mirSVR-Aln",
+      "Dst2Splice",
+      "minDistTSS",
+      "minDistTSE"
+    ]
+  },
+  "contrasts": [
+    {
+      "kind": "token_gain",
+      "family": null,
+      "feature": null,
+      "with": "full",
+      "without": "dna"
+    }
+  ],
+  "interactions": [],
+  "seeds": [
+    2222,
+    2223,
+    2224
+  ],
+  "controls": [
+    "dna"
+  ],
+  "test_rows": 143761,
+  "test_sha256": "2792ec549d438a0c3dee590cbc61968fe9b07de9faa2bd22c813d5cd7e01370f",
+  "dna_checkpoint": "/cta/users/rad.jar83/Gene-Annotation/hyena-dna/rf_tokenized_checkpoints/base_only_glrb_4255049/pretrain_best.pt",
+  "dna_checkpoint_sha256": "9b3a8d21c89aebeed245c0234b92f31e884cabc3cb2b9b69965810f5d1db874a",
+  "tokenizer_seed": 42,
+  "tokenizer_fit_cap_per_reference_base": 125000,
+  "epochs": 30,
+  "batch_size": 8,
+  "lr_candidates": [
+    3e-05,
+    0.0001
+  ],
+  "optimization": {
+    "min_epochs": 8,
+    "patience": 6,
+    "min_delta": 0.0001,
+    "effective_batch_size": 128,
+    "backbone_lr_factor": 0.1,
+    "warmup_steps": 500,
+    "checkpoint_steps": 100
+  },
+  "train_example_cap": 0,
+  "validation_example_cap": 0,
+  "site_manifest_sha256": "dd54d6e596318c8346b9261473896d38a9fd3cd16f9349b6cbc871bda06425f2",
+  "protocol": "All family and column contrasts fixed before training; full-data fine-tuning with validation stopping",
+  "source": "/cta/users/rad.jar83/Gene-Annotation/clinvar-runs/complete_columns_20261202_fjD6JF",
+  "rate_source": "/cta/users/rad.jar83/Gene-Annotation/clinvar-runs/clinvar_extended_20261213_Bn1bNR",
+  "learning_rate": 0.0001
+}

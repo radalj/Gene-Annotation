@@ -1,0 +1,6 @@
+{
+  "phase": "learning_rate_pilot",
+  "seed": 2222,
+  "learning_rate": 3e-05,
+  "current_fit": "lr_pilot/3e-05/seed_2222"
+}

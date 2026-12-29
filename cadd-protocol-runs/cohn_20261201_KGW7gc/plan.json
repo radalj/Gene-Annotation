@@ -1,0 +1,635 @@
+{
+  "dataset": "cohn",
+  "families": {
+    "phastcons": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons"
+    ],
+    "phylop": [
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP"
+    ],
+    "gerp": [
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS"
+    ],
+    "background_selection": [
+      "bStatistic"
+    ],
+    "zoonomia_constraint": [
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "arms": {
+    "full": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_phastcons": [
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_priPhCons": [
+      "priPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_mamPhCons": [
+      "mamPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_verPhCons": [
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_phylop": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_priPhyloP": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_mamPhyloP": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "mamPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_verPhyloP": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "verPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_ZooPriPhyloP": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "ZooPriPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_ZooVerPhyloP": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_gerp": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_GerpRS": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_GerpRSpval": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRSpval",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_GerpN": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpN",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "restore_GerpS": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_background_selection": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_zoonomia_constraint": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic"
+    ],
+    "restore_ZooRoCC": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC"
+    ],
+    "restore_ZooUCE": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooUCE"
+    ],
+    "drop_phastcons_and_phylop": [
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "drop_gerp_and_zoonomia_constraint": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "bStatistic"
+    ],
+    "only_phastcons": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons"
+    ],
+    "only_phylop": [
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP"
+    ],
+    "only_gerp": [
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS"
+    ],
+    "only_background_selection": [
+      "bStatistic"
+    ],
+    "only_zoonomia_constraint": [
+      "ZooRoCC",
+      "ZooUCE"
+    ],
+    "shuffled": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "contrasts": [
+    {
+      "kind": "token_gain",
+      "family": null,
+      "feature": null,
+      "with": "full",
+      "without": "dna"
+    },
+    {
+      "kind": "family",
+      "family": "phastcons",
+      "feature": null,
+      "with": "full",
+      "without": "drop_phastcons"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phastcons",
+      "feature": "priPhCons",
+      "with": "restore_priPhCons",
+      "without": "drop_phastcons"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phastcons",
+      "feature": "mamPhCons",
+      "with": "restore_mamPhCons",
+      "without": "drop_phastcons"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phastcons",
+      "feature": "verPhCons",
+      "with": "restore_verPhCons",
+      "without": "drop_phastcons"
+    },
+    {
+      "kind": "family",
+      "family": "phylop",
+      "feature": null,
+      "with": "full",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phylop",
+      "feature": "priPhyloP",
+      "with": "restore_priPhyloP",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phylop",
+      "feature": "mamPhyloP",
+      "with": "restore_mamPhyloP",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phylop",
+      "feature": "verPhyloP",
+      "with": "restore_verPhyloP",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phylop",
+      "feature": "ZooPriPhyloP",
+      "with": "restore_ZooPriPhyloP",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "column_restore",
+      "family": "phylop",
+      "feature": "ZooVerPhyloP",
+      "with": "restore_ZooVerPhyloP",
+      "without": "drop_phylop"
+    },
+    {
+      "kind": "family",
+      "family": "gerp",
+      "feature": null,
+      "with": "full",
+      "without": "drop_gerp"
+    },
+    {
+      "kind": "column_restore",
+      "family": "gerp",
+      "feature": "GerpRS",
+      "with": "restore_GerpRS",
+      "without": "drop_gerp"
+    },
+    {
+      "kind": "column_restore",
+      "family": "gerp",
+      "feature": "GerpRSpval",
+      "with": "restore_GerpRSpval",
+      "without": "drop_gerp"
+    },
+    {
+      "kind": "column_restore",
+      "family": "gerp",
+      "feature": "GerpN",
+      "with": "restore_GerpN",
+      "without": "drop_gerp"
+    },
+    {
+      "kind": "column_restore",
+      "family": "gerp",
+      "feature": "GerpS",
+      "with": "restore_GerpS",
+      "without": "drop_gerp"
+    },
+    {
+      "kind": "family",
+      "family": "background_selection",
+      "feature": null,
+      "with": "full",
+      "without": "drop_background_selection"
+    },
+    {
+      "kind": "column_restore",
+      "family": "background_selection",
+      "feature": "bStatistic",
+      "with": "full",
+      "without": "drop_background_selection"
+    },
+    {
+      "kind": "family",
+      "family": "zoonomia_constraint",
+      "feature": null,
+      "with": "full",
+      "without": "drop_zoonomia_constraint"
+    },
+    {
+      "kind": "column_restore",
+      "family": "zoonomia_constraint",
+      "feature": "ZooRoCC",
+      "with": "restore_ZooRoCC",
+      "without": "drop_zoonomia_constraint"
+    },
+    {
+      "kind": "column_restore",
+      "family": "zoonomia_constraint",
+      "feature": "ZooUCE",
+      "with": "restore_ZooUCE",
+      "without": "drop_zoonomia_constraint"
+    },
+    {
+      "kind": "family_pair",
+      "family": "phastcons + phylop",
+      "feature": null,
+      "with": "full",
+      "without": "drop_phastcons_and_phylop"
+    },
+    {
+      "kind": "family_pair",
+      "family": "gerp + zoonomia_constraint",
+      "feature": null,
+      "with": "full",
+      "without": "drop_gerp_and_zoonomia_constraint"
+    },
+    {
+      "kind": "coverage_gain",
+      "family": null,
+      "feature": null,
+      "with": "coverage",
+      "without": "dna"
+    },
+    {
+      "kind": "beyond_coverage",
+      "family": null,
+      "feature": null,
+      "with": "full",
+      "without": "coverage"
+    },
+    {
+      "kind": "beyond_shuffle",
+      "family": null,
+      "feature": null,
+      "with": "full",
+      "without": "shuffled"
+    },
+    {
+      "kind": "family_alone",
+      "family": "phastcons",
+      "feature": null,
+      "with": "only_phastcons",
+      "without": "coverage"
+    },
+    {
+      "kind": "family_alone",
+      "family": "phylop",
+      "feature": null,
+      "with": "only_phylop",
+      "without": "coverage"
+    },
+    {
+      "kind": "family_alone",
+      "family": "gerp",
+      "feature": null,
+      "with": "only_gerp",
+      "without": "coverage"
+    },
+    {
+      "kind": "family_alone",
+      "family": "background_selection",
+      "feature": null,
+      "with": "only_background_selection",
+      "without": "coverage"
+    },
+    {
+      "kind": "family_alone",
+      "family": "zoonomia_constraint",
+      "feature": null,
+      "with": "only_zoonomia_constraint",
+      "without": "coverage"
+    }
+  ],
+  "interactions": [
+    {
+      "left": "phastcons",
+      "right": "phylop",
+      "drop_both": "drop_phastcons_and_phylop"
+    },
+    {
+      "left": "gerp",
+      "right": "zoonomia_constraint",
+      "drop_both": "drop_gerp_and_zoonomia_constraint"
+    }
+  ],
+  "seeds": [
+    2222,
+    2223,
+    2224
+  ],
+  "controls": [
+    "dna",
+    "coverage"
+  ],
+  "test_rows": 6948,
+  "test_sha256": "78b4188d070c346bc80d26894cd784b9e139345fbcccb68df4541c9a122209d4",
+  "dna_checkpoint": "/cta/users/rad.jar83/datasets/hyenadna-cohn/model.safetensors",
+  "dna_checkpoint_sha256": "5ce2146c21e9c4baa6bddc4998fd3d029903ae84a563bf80218644082194a12d",
+  "tokenizer_seed": 42,
+  "tokenizer_fit_cap_per_reference_base": 125000,
+  "epochs": 3,
+  "batch_size": 8,
+  "lr_candidates": [
+    0.0001,
+    0.0003
+  ],
+  "train_example_cap": 16384,
+  "validation_example_cap": 8192,
+  "site_manifest_sha256": "7da49f47479fcaf87ffba7c52169dca8b1b1f757243b891c8ad12be854527d8d",
+  "protocol": "Early-fusion end-to-end fine-tuning; validation AP checkpoint and arm selection"
+}

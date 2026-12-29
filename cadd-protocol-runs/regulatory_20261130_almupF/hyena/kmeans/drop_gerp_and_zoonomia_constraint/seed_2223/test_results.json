@@ -1,0 +1,17 @@
+{
+  "auprc": 0.8870271656711318,
+  "auroc": 0.9343460984188328,
+  "accuracy": 0.811498275951692,
+  "f1": 0.8129044402282455,
+  "balanced_accuracy": 0.8089808066075532,
+  "per_class_average_precision": [
+    0.8367183304994117,
+    0.9183591395124113,
+    0.9060040270015727
+  ],
+  "auprc_average_precision": 0.8870271656711318,
+  "rows": 57713,
+  "test_sha256": "7cd90a898bf65c317603f5082f42cdc77a0ef2586f48edeb6b8c17794ac319da",
+  "best_epoch": 3,
+  "best_validation_auprc": 0.8785867261739746
+}

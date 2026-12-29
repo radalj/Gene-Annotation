@@ -1,0 +1,134 @@
+{
+  "benchmark": "cohn",
+  "paper_top1_accuracy": 0.742,
+  "protocol": "upstream official-test-as-validation",
+  "independent_test_score": false,
+  "upstream_commit": "d553021b483b82980aa4b868b37ec2d4332e198a",
+  "exact_paper_winning_hyperparameters_available": false,
+  "sweep": "12 predeclared candidates covering published axes, not the authors' undisclosed search grid",
+  "completed": 0,
+  "planned": 12,
+  "best": null,
+  "runs": [
+    {
+      "name": "upstream_default",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "lr3e4",
+      "lr": 0.0003,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "lr1e4",
+      "lr": 0.0001,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "batch256",
+      "lr": 0.0006,
+      "batch": 256,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "batch512",
+      "lr": 0.0006,
+      "batch": 512,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "batch1024",
+      "lr": 0.0006,
+      "batch": 1024,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "wd0",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.0,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "wd02",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.2,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "embed0",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.0,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "embed03",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.3,
+      "resid_dropout": 0.0,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "resid03",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.3,
+      "rc_aug": false,
+      "status": "missing_or_failed"
+    },
+    {
+      "name": "reverse_complement",
+      "lr": 0.0006,
+      "batch": 128,
+      "weight_decay": 0.1,
+      "embed_dropout": 0.1,
+      "resid_dropout": 0.0,
+      "rc_aug": true,
+      "status": "missing_or_failed"
+    }
+  ]
+}

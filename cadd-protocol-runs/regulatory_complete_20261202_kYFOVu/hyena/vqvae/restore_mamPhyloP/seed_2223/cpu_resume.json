@@ -1,0 +1,9 @@
+{
+  "initial_checkpoint_sha256": "038327b205b8fa72d5993bc0c7ce99c9e842396f1f85044013a3488fa9bfa7eb",
+  "resume_epoch": 30,
+  "resume_row": 7808,
+  "training_device_before_resume": "cuda",
+  "training_device_after_resume": "cpu",
+  "evaluation_device": "cpu",
+  "job": "4384505"
+}

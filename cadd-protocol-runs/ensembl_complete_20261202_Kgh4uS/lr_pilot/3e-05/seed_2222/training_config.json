@@ -1,0 +1,15 @@
+{
+  "seed": 2222,
+  "learning_rate": 3e-05,
+  "training_rows": 100174,
+  "validation_rows": 11138,
+  "epochs": 30,
+  "min_epochs": 8,
+  "patience": 6,
+  "min_delta": 0.0001,
+  "batch_size": 8,
+  "effective_batch_size": 128,
+  "backbone_lr_factor": 0.1,
+  "warmup_steps": 500,
+  "checkpoint_steps": 100
+}

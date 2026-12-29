@@ -1,0 +1,12 @@
+{
+  "seed": 2222,
+  "checkpoint_sha256": "980892e7f3c3493f4c2e19df0301dc726cf03c391383cc6ec5a933b304cd76be",
+  "test_sha256": "2792ec549d438a0c3dee590cbc61968fe9b07de9faa2bd22c813d5cd7e01370f",
+  "rows": 143761,
+  "block": 256,
+  "device": "cpu",
+  "source": "/cta/users/rad.jar83/Gene-Annotation/clinvar-runs/clinvar_extended_20261213_Bn1bNR/lr_pilot/0.0001/seed_2222",
+  "validation_epoch": 6,
+  "learning_rate": 0.0001,
+  "job": "4382657"
+}

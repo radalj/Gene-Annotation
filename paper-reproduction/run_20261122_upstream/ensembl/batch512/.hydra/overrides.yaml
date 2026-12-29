@@ -1,0 +1,17 @@
+- wandb=null
+- experiment=hg38/genomic_benchmark
+- dataset.dataset_name=human_enhancers_ensembl
+- dataset.dest_path=/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/data/genomic_benchmark
+- dataset.max_length=573
+- model.layer.l_max=1026
+- dataset.batch_size=512
+- optimizer.lr=0.0006
+- optimizer.weight_decay=0.1
+- model.embed_dropout=0.1
+- model.resid_dropout=0.0
+- dataset.rc_aug=false
+- train.pretrained_model_path=/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/data/weights.ckpt
+- train.seed=2222
+- callbacks.model_checkpoint.dirpath=/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/ensembl/batch512/checkpoints
+- +callbacks.paper_audit.output=/cta/users/rad.jar83/Gene-Annotation/paper-reproduction/run_20261122_upstream/ensembl/batch512
+- +trainer.enable_progress_bar=false

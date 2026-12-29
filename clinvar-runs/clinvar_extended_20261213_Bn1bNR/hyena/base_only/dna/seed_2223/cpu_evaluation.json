@@ -1,0 +1,24 @@
+{
+  "seed": 2223,
+  "training_device": "cpu",
+  "device": "cpu",
+  "learning_rate": 0.0001,
+  "pretrained_sha256": "9b3a8d21c89aebeed245c0234b92f31e884cabc3cb2b9b69965810f5d1db874a",
+  "test_sha256": "2792ec549d438a0c3dee590cbc61968fe9b07de9faa2bd22c813d5cd7e01370f",
+  "train_example_cap": 100000,
+  "validation_example_cap": 16000,
+  "recipe": {
+    "epochs": 8,
+    "batch_size": 8,
+    "min_epochs": 8,
+    "patience": 6,
+    "min_delta": 0.0001,
+    "effective_batch_size": 128,
+    "backbone_lr_factor": 0.1,
+    "warmup_steps": 500,
+    "checkpoint_steps": 100
+  },
+  "rows": 143761,
+  "checkpoint_sha256": "d2ec10428103cc14d3f25c338bb67e43df7f5a5786cfadc8dff15a8e396b34e5",
+  "job": "4383511"
+}

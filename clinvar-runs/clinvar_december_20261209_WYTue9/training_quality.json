@@ -1,0 +1,1262 @@
+[
+  {
+    "method": "kmeans",
+    "arm": "full",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.844,
+        0.156
+      ],
+      "recall_by_class": [
+        0.9268189210209998,
+        0.7867528271405493
+      ],
+      "probability_std": [
+        0.30626600980758667,
+        0.30626603960990906
+      ],
+      "unweighted_loss": 0.2597840428352356,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "full",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.81825,
+        0.18175
+      ],
+      "recall_by_class": [
+        0.9035565297320229,
+        0.8314485729671514
+      ],
+      "probability_std": [
+        0.3156738877296448,
+        0.3156738579273224
+      ],
+      "unweighted_loss": 0.29247593879699707,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "full",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7921875,
+        0.2078125
+      ],
+      "recall_by_class": [
+        0.8789507176695185,
+        0.8686052773290253
+      ],
+      "probability_std": [
+        0.32846781611442566,
+        0.3284677267074585
+      ],
+      "unweighted_loss": 0.343614786863327,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "full",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8025625,
+        0.1974375
+      ],
+      "recall_by_class": [
+        0.8811426147210635,
+        0.7959073774905762
+      ],
+      "probability_std": [
+        0.309080570936203,
+        0.309080570936203
+      ],
+      "unweighted_loss": 0.3531215786933899,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "full",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8111875,
+        0.1888125
+      ],
+      "recall_by_class": [
+        0.885172877041646,
+        0.7522886375875067
+      ],
+      "probability_std": [
+        0.2960750162601471,
+        0.2960749566555023
+      ],
+      "unweighted_loss": 0.35463371872901917,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "full",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7555625,
+        0.2444375
+      ],
+      "recall_by_class": [
+        0.8353248957081242,
+        0.8519116855142703
+      ],
+      "probability_std": [
+        0.2951001524925232,
+        0.29510000348091125
+      ],
+      "unweighted_loss": 0.3998972773551941,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phastcons",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.815625,
+        0.184375
+      ],
+      "recall_by_class": [
+        0.899950505550449,
+        0.8266020463112547
+      ],
+      "probability_std": [
+        0.31593072414398193,
+        0.3159307837486267
+      ],
+      "unweighted_loss": 0.29354602098464966,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phastcons",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.81275,
+        0.18725
+      ],
+      "recall_by_class": [
+        0.8969101322208867,
+        0.8282175551965536
+      ],
+      "probability_std": [
+        0.31403571367263794,
+        0.31403571367263794
+      ],
+      "unweighted_loss": 0.29146984219551086,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phastcons",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.78425,
+        0.21575
+      ],
+      "recall_by_class": [
+        0.8706780739588489,
+        0.8739903069466882
+      ],
+      "probability_std": [
+        0.32413655519485474,
+        0.3241366744041443
+      ],
+      "unweighted_loss": 0.3379138708114624,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phastcons",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.793875,
+        0.206125
+      ],
+      "recall_by_class": [
+        0.871314431167362,
+        0.7959073774905762
+      ],
+      "probability_std": [
+        0.3226737082004547,
+        0.32267382740974426
+      ],
+      "unweighted_loss": 0.35836297273635864,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phastcons",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7435,
+        0.2565
+      ],
+      "recall_by_class": [
+        0.820830092625327,
+        0.8454496499730748
+      ],
+      "probability_std": [
+        0.3294510841369629,
+        0.3294510245323181
+      ],
+      "unweighted_loss": 0.42071500420570374,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phastcons",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7490625,
+        0.2509375
+      ],
+      "recall_by_class": [
+        0.8266280138584459,
+        0.8416801292407108
+      ],
+      "probability_std": [
+        0.31646156311035156,
+        0.3164616525173187
+      ],
+      "unweighted_loss": 0.41811951994895935,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phylop",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7485,
+        0.2515
+      ],
+      "recall_by_class": [
+        0.8123453298451531,
+        0.7377490576198169
+      ],
+      "probability_std": [
+        0.2832176983356476,
+        0.2832176983356476
+      ],
+      "unweighted_loss": 0.36990782618522644,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phylop",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.65775,
+        0.34225
+      ],
+      "recall_by_class": [
+        0.7265785194088948,
+        0.8664512654819602
+      ],
+      "probability_std": [
+        0.331585168838501,
+        0.331585168838501
+      ],
+      "unweighted_loss": 0.47055718302726746,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_phylop",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.6733125,
+        0.3266875
+      ],
+      "recall_by_class": [
+        0.7440429894647529,
+        0.8653742595584276
+      ],
+      "probability_std": [
+        0.2917492687702179,
+        0.2917492091655731
+      ],
+      "unweighted_loss": 0.45296943187713623,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phylop",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.6341875,
+        0.3658125
+      ],
+      "recall_by_class": [
+        0.6939828890617267,
+        0.8212170166935918
+      ],
+      "probability_std": [
+        0.3075332045555115,
+        0.30753326416015625
+      ],
+      "unweighted_loss": 0.5096247792243958,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phylop",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.6133125,
+        0.3866875
+      ],
+      "recall_by_class": [
+        0.67171038676377,
+        0.8314485729671514
+      ],
+      "probability_std": [
+        0.3089686334133148,
+        0.3089686632156372
+      ],
+      "unweighted_loss": 0.5274286866188049,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_phylop",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.6175,
+        0.3825
+      ],
+      "recall_by_class": [
+        0.6796294986919325,
+        0.8556812062466344
+      ],
+      "probability_std": [
+        0.2814987897872925,
+        0.28149881958961487
+      ],
+      "unweighted_loss": 0.520990252494812,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_gerp",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.850625,
+        0.149375
+      ],
+      "recall_by_class": [
+        0.932828961323623,
+        0.7754442649434572
+      ],
+      "probability_std": [
+        0.2946028709411621,
+        0.29460299015045166
+      ],
+      "unweighted_loss": 0.2440139800310135,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_gerp",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8009375,
+        0.1990625
+      ],
+      "recall_by_class": [
+        0.8849607579721417,
+        0.8389876144318794
+      ],
+      "probability_std": [
+        0.3189646899700165,
+        0.31896480917930603
+      ],
+      "unweighted_loss": 0.3088098466396332,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_gerp",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.807625,
+        0.192375
+      ],
+      "recall_by_class": [
+        0.8947182351693417,
+        0.8556812062466344
+      ],
+      "probability_std": [
+        0.32425639033317566,
+        0.32425665855407715
+      ],
+      "unweighted_loss": 0.3196711540222168,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_gerp",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8055,
+        0.1945
+      ],
+      "recall_by_class": [
+        0.8841122816941243,
+        0.7932148626817448
+      ],
+      "probability_std": [
+        0.31778019666671753,
+        0.31778013706207275
+      ],
+      "unweighted_loss": 0.346198171377182,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_gerp",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7855625,
+        0.2144375
+      ],
+      "recall_by_class": [
+        0.8632539065261967,
+        0.8061389337641357
+      ],
+      "probability_std": [
+        0.29687395691871643,
+        0.2968742847442627
+      ],
+      "unweighted_loss": 0.36033645272254944,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_gerp",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.767625,
+        0.232375
+      ],
+      "recall_by_class": [
+        0.8491833415824083,
+        0.8535271943995691
+      ],
+      "probability_std": [
+        0.3085763454437256,
+        0.3085763156414032
+      ],
+      "unweighted_loss": 0.39042070508003235,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_other_constraint",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8075625,
+        0.1924375
+      ],
+      "recall_by_class": [
+        0.8930212826133069,
+        0.8432956381260097
+      ],
+      "probability_std": [
+        0.3247744143009186,
+        0.32477447390556335
+      ],
+      "unweighted_loss": 0.31292638182640076,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_other_constraint",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8158125,
+        0.1841875
+      ],
+      "recall_by_class": [
+        0.901364632680478,
+        0.8357565966612817
+      ],
+      "probability_std": [
+        0.3190883994102478,
+        0.3190884590148926
+      ],
+      "unweighted_loss": 0.29126662015914917,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_other_constraint",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7776875,
+        0.2223125
+      ],
+      "recall_by_class": [
+        0.8662235734992576,
+        0.8966074313408724
+      ],
+      "probability_std": [
+        0.3225024342536926,
+        0.3225024938583374
+      ],
+      "unweighted_loss": 0.3326461911201477,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_other_constraint",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7915625,
+        0.2084375
+      ],
+      "recall_by_class": [
+        0.8722336138018808,
+        0.8228325255788906
+      ],
+      "probability_std": [
+        0.30755358934402466,
+        0.30755358934402466
+      ],
+      "unweighted_loss": 0.33718496561050415,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_other_constraint",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7900625,
+        0.2099375
+      ],
+      "recall_by_class": [
+        0.8720214947323764,
+        0.8341410877759827
+      ],
+      "probability_std": [
+        0.2959543764591217,
+        0.29595431685447693
+      ],
+      "unweighted_loss": 0.3408094346523285,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_other_constraint",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.772875,
+        0.227125
+      ],
+      "recall_by_class": [
+        0.854344905607014,
+        0.84760366182014
+      ],
+      "probability_std": [
+        0.3050249218940735,
+        0.3050249218940735
+      ],
+      "unweighted_loss": 0.3531796932220459,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_mirna",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8109375,
+        0.1890625
+      ],
+      "recall_by_class": [
+        0.8942232906738316,
+        0.823371028540657
+      ],
+      "probability_std": [
+        0.3152541220188141,
+        0.3152540922164917
+      ],
+      "unweighted_loss": 0.2928292453289032,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_mirna",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8100625,
+        0.1899375
+      ],
+      "recall_by_class": [
+        0.8947889415258432,
+        0.8352180936995154
+      ],
+      "probability_std": [
+        0.321178138256073,
+        0.3211783766746521
+      ],
+      "unweighted_loss": 0.29613620042800903,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_mirna",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7970625,
+        0.2029375
+      ],
+      "recall_by_class": [
+        0.8831930990596054,
+        0.8589122240172321
+      ],
+      "probability_std": [
+        0.325490266084671,
+        0.32549041509628296
+      ],
+      "unweighted_loss": 0.31838512420654297,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_mirna",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8253125,
+        0.1746875
+      ],
+      "recall_by_class": [
+        0.9016474581064837,
+        0.7560581583198708
+      ],
+      "probability_std": [
+        0.29664912819862366,
+        0.29664909839630127
+      ],
+      "unweighted_loss": 0.2911149263381958,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_mirna",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7918125,
+        0.2081875
+      ],
+      "recall_by_class": [
+        0.8724457328713852,
+        0.8222940226171244
+      ],
+      "probability_std": [
+        0.3175329864025116,
+        0.317533016204834
+      ],
+      "unweighted_loss": 0.3552575707435608,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_mirna",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.77775,
+        0.22225
+      ],
+      "recall_by_class": [
+        0.8585165806405995,
+        0.8373721055465805
+      ],
+      "probability_std": [
+        0.30350035429000854,
+        0.3035004138946533
+      ],
+      "unweighted_loss": 0.36767348647117615,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_transcript_distance",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.811875,
+        0.188125
+      ],
+      "recall_by_class": [
+        0.896485894081878,
+        0.8325255788906839
+      ],
+      "probability_std": [
+        0.3137804865837097,
+        0.3137805461883545
+      ],
+      "unweighted_loss": 0.3016146719455719,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_transcript_distance",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.8110625,
+        0.1889375
+      ],
+      "recall_by_class": [
+        0.894930354238846,
+        0.8276790522347873
+      ],
+      "probability_std": [
+        0.30671778321266174,
+        0.30671778321266174
+      ],
+      "unweighted_loss": 0.29875439405441284,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "kmeans",
+    "arm": "drop_transcript_distance",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.803125,
+        0.196875
+      ],
+      "recall_by_class": [
+        0.8907586792052605,
+        0.864297253634895
+      ],
+      "probability_std": [
+        0.3198419511318207,
+        0.31984198093414307
+      ],
+      "unweighted_loss": 0.3228749632835388,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_transcript_distance",
+    "seed": 2222,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.800875,
+        0.199125
+      ],
+      "recall_by_class": [
+        0.8829102736335996,
+        0.8239095315024233
+      ],
+      "probability_std": [
+        0.3169078826904297,
+        0.31690800189971924
+      ],
+      "unweighted_loss": 0.3446342945098877,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_transcript_distance",
+    "seed": 2223,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.79625,
+        0.20375
+      ],
+      "recall_by_class": [
+        0.8788093049565155,
+        0.8325255788906839
+      ],
+      "probability_std": [
+        0.3014277517795563,
+        0.3014277219772339
+      ],
+      "unweighted_loss": 0.3418654203414917,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  },
+  {
+    "method": "vqvae",
+    "arm": "drop_transcript_distance",
+    "seed": 2224,
+    "stop_reason": "maximum_epochs",
+    "epochs_trained": 8,
+    "diagnostics": {
+      "class_prevalence": [
+        0.8839375,
+        0.1160625
+      ],
+      "predicted_class_fraction": [
+        0.7573125,
+        0.2426875
+      ],
+      "recall_by_class": [
+        0.8393551580287067,
+        0.8675282714054927
+      ],
+      "probability_std": [
+        0.29505205154418945,
+        0.2950521409511566
+      ],
+      "unweighted_loss": 0.40809112787246704,
+      "prevalence_ap": 0.1160625
+    },
+    "flags": [
+      "training_budget_exhausted"
+    ]
+  }
+]

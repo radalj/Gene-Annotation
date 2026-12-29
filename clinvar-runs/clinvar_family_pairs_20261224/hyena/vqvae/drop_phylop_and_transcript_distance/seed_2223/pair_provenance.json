@@ -1,0 +1,8 @@
+{
+  "task": 17,
+  "source_plan_sha256": "1c74cf68859f7995f3eba4da9ba07d956f6d2852f3bb0a31536c41f5a2166559",
+  "left": "phylop",
+  "right": "transcript_distance",
+  "method": "vqvae",
+  "seed": 2223
+}

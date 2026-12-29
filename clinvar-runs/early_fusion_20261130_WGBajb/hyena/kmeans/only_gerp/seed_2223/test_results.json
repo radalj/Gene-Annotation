@@ -1,0 +1,25 @@
+{
+  "roc_auc": 0.5399384661658644,
+  "auroc": 0.5399384661658644,
+  "auprc": 0.1316020743716868,
+  "accuracy": 0.808098162923185,
+  "balanced_accuracy": 0.5091453521932743,
+  "precision": 0.13874036525241304,
+  "recall": 0.11627771634755281,
+  "f1": 0.12651975683890576,
+  "confusion_matrix": [
+    [
+      114175,
+      12403
+    ],
+    [
+      15185,
+      1998
+    ]
+  ],
+  "auprc_average_precision": 0.1316020743716868,
+  "rows": 143761,
+  "test_sha256": "2792ec549d438a0c3dee590cbc61968fe9b07de9faa2bd22c813d5cd7e01370f",
+  "best_epoch": 2,
+  "best_validation_auprc": 0.13171861501275156
+}

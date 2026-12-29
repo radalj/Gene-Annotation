@@ -1,0 +1,9 @@
+{
+  "phase": "sweep",
+  "completed_arms": 1,
+  "planned_arms": 2,
+  "method": "kmeans",
+  "arm": "shuffled",
+  "seed": 2223,
+  "current_fit": "hyena/kmeans/shuffled/seed_2223"
+}

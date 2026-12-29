@@ -1,0 +1,7 @@
+[2026-11-23 14:32:29,021][train][INFO] - Instantiating callback <src.callbacks.timer.Timer>
+[2026-11-23 14:32:29,026][train][INFO] - Instantiating callback <src.callbacks.params.ParamsLog>
+[2026-11-23 14:32:29,029][train][INFO] - Instantiating callback <pytorch_lightning.callbacks.ModelCheckpoint>
+[2026-11-23 14:32:29,038][train][INFO] - Instantiating callback <paper_audit.PaperAudit>
+[2026-11-23 14:32:29,041][train][INFO] - Instantiating trainer <pytorch_lightning.Trainer>
+[2026-11-23 14:34:00,997][train][INFO] - Optimizer group 0 | 35 tensors | lr 0.0006 | weight_decay 0.0
+[2026-11-23 14:34:00,998][train][INFO] - Optimizer group 1 | 16 tensors | lr 0.0006 | weight_decay 0.0

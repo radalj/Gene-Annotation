@@ -1,0 +1,7 @@
+{
+  "epoch": 8,
+  "rows_completed": 149888,
+  "optimizer_steps": 9375,
+  "checkpoint_interval_steps": 25,
+  "train_weighted_loss": 1.6938681191117255
+}

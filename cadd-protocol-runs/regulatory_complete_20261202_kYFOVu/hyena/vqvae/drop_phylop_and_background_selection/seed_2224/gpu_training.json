@@ -1,0 +1,8 @@
+{
+  "method": "vqvae",
+  "arm": "drop_phylop_and_background_selection",
+  "seed": 2224,
+  "device": "cuda",
+  "job": "4389729",
+  "test_sha256": "7cd90a898bf65c317603f5082f42cdc77a0ef2586f48edeb6b8c17794ac319da"
+}

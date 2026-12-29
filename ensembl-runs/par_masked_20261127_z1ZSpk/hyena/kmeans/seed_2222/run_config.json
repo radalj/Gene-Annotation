@@ -1,0 +1,22 @@
+{
+  "seed": 2222,
+  "split_seed": 2357,
+  "epochs": 100,
+  "batch_size": 128,
+  "lr": 0.0001,
+  "weight_decay": 0.1,
+  "rc_aug": false,
+  "smoke": false,
+  "benchmark": "ensembl",
+  "annotation_only": false,
+  "pooling": "masked_mean",
+  "annotation": "kmeans",
+  "token_sha256": "c6956e89ffbde04558e79e82cfd8bc5b5507c197376148165aa0117f650037fa",
+  "codebook_run": "/cta/users/rad.jar83/Gene-Annotation/ensembl-runs/par_masked_20261127_z1ZSpk",
+  "device": "NVIDIA A30",
+  "torch_version": "2.7.1+cu128",
+  "train_sha256": "8d1c4329c2bc7e63b52b16ba5b1d8b1d851b6e73bde25787a4b6228720e533f6",
+  "pretrained_sha256": "5ce2146c21e9c4baa6bddc4998fd3d029903ae84a563bf80218644082194a12d",
+  "runner_sha256": "d27c3f6f604985088d609b42d445026ddb980bb8d36494f3a80adc9c149bc0ce",
+  "backbone_sha256": "2d2ee82f9ed19a6fcc1f8b305b8c42515db5777faf2dc7648df6f12d1ac685a9"
+}

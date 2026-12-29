@@ -1,0 +1,38 @@
+{
+  "epoch": 11,
+  "train_weighted_loss": 0.35651570068437277,
+  "learning_rates": [
+    1e-05,
+    0.0001,
+    1e-05,
+    0.0001
+  ],
+  "diagnostics": {
+    "class_prevalence": [
+      0.554318549111151,
+      0.445681450888849
+    ],
+    "predicted_class_fraction": [
+      0.5176871969833005,
+      0.4823128030166996
+    ],
+    "recall_by_class": [
+      0.7883057985098801,
+      0.8188960515713135
+    ],
+    "probability_std": [
+      0.35989639163017273,
+      0.35989639163017273
+    ],
+    "unweighted_loss": 0.4300125539302826,
+    "prevalence_ap": 0.445681450888849
+  },
+  "auprc": 0.8673402097490035,
+  "auroc": 0.8870147863450664,
+  "accuracy": 0.8019393068773568,
+  "f1": 0.7865712074303406,
+  "balanced_accuracy": 0.8036009250405969,
+  "stop_reason": "validation_plateau",
+  "epochs_trained": 17,
+  "quality_flags": []
+}

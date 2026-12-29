@@ -1,0 +1,33 @@
+# Isolated Python 3.10 environment for upstream d553021 (not the main project env).
+# The authors pin Lightning and Transformers. Other pins preserve their 2023 APIs.
+numpy==1.24.4
+scipy==1.10.1
+pandas==1.5.3
+scikit-learn==1.2.2
+matplotlib==3.7.5
+pytorch-lightning==1.8.6
+torchmetrics==0.11.4
+hydra-core==1.3.2
+omegaconf==2.3.0
+transformers==4.26.1
+tokenizers==0.13.3
+huggingface-hub==0.25.2
+timm==0.6.12
+wandb==0.13.10
+protobuf==3.20.3
+einops==0.6.1
+opt-einsum==3.3.0
+datasets==2.10.1
+pyarrow==11.0.0
+pyfaidx==0.7.2.1
+polars==0.17.15
+genomic-benchmarks==0.0.9
+rich==13.3.5
+prettytable==3.7.0
+numerize==0.12
+loguru==0.7.0
+liftover==1.1.16
+ninja==1.11.1.1
+packaging==23.2
+setuptools==68.2.2
+wheel==0.41.3

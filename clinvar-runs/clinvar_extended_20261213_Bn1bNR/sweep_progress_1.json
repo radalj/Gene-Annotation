@@ -1,0 +1,9 @@
+{
+  "phase": "sweep",
+  "completed_arms": 0,
+  "planned_arms": 1,
+  "method": "base_only",
+  "arm": "coverage",
+  "seed": 2223,
+  "current_fit": "hyena/base_only/coverage/seed_2223"
+}

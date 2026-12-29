@@ -1,0 +1,6 @@
+{
+  "epoch": 22,
+  "rows_completed": 14464,
+  "optimizer_steps": 3200,
+  "train_weighted_loss": 0.4561751859472896
+}

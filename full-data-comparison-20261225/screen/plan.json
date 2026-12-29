@@ -1,0 +1,96 @@
+{
+  "protocol_version": 3,
+  "dataset": "screen",
+  "families": {
+    "phastcons": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons"
+    ],
+    "phylop": [
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP"
+    ],
+    "gerp": [
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS"
+    ],
+    "background_selection": [
+      "bStatistic"
+    ],
+    "zoonomia_constraint": [
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "arms": {
+    "full": [
+      "priPhCons",
+      "mamPhCons",
+      "verPhCons",
+      "priPhyloP",
+      "mamPhyloP",
+      "verPhyloP",
+      "ZooPriPhyloP",
+      "ZooVerPhyloP",
+      "GerpRS",
+      "GerpRSpval",
+      "GerpN",
+      "GerpS",
+      "bStatistic",
+      "ZooRoCC",
+      "ZooUCE"
+    ]
+  },
+  "contrasts": [
+    {
+      "kind": "token_gain",
+      "family": null,
+      "feature": null,
+      "with": "full",
+      "without": "dna"
+    }
+  ],
+  "interactions": [],
+  "seeds": [
+    2222,
+    2223,
+    2224
+  ],
+  "controls": [
+    "dna"
+  ],
+  "test_rows": 97951,
+  "test_sha256": "c3e92c21869bbabc33e1c873a21431c8487183fb4271c07a6590eedfc449d560",
+  "dna_checkpoint": "/cta/users/rad.jar83/Gene-Annotation/hyena-dna/screen_checkpoints/base_only/run_4255376_0/pretrain_best.pt",
+  "dna_checkpoint_sha256": "d42b0ace61670d9b9b9e8ee6c12a4bbd40a153fc59966de91d857abc96bcab09",
+  "tokenizer_seed": 42,
+  "tokenizer_fit_cap_per_reference_base": 125000,
+  "epochs": 30,
+  "batch_size": 8,
+  "lr_candidates": [
+    3e-05,
+    0.0001
+  ],
+  "optimization": {
+    "min_epochs": 8,
+    "patience": 6,
+    "min_delta": 0.0001,
+    "effective_batch_size": 128,
+    "backbone_lr_factor": 0.1,
+    "warmup_steps": 500,
+    "checkpoint_steps": 100
+  },
+  "train_example_cap": 0,
+  "validation_example_cap": 0,
+  "site_manifest_sha256": "97f3b8b57c18ef1be3cec21ef2ee3b41366ccf587d0f36cf188ec98603598775",
+  "protocol": "All family and column contrasts fixed before training; full-data fine-tuning with validation stopping",
+  "source": "/cta/users/rad.jar83/Gene-Annotation/cadd-protocol-runs/screen_complete_20261202_h9gTV4",
+  "rate_source": "/cta/users/rad.jar83/Gene-Annotation/cadd-protocol-runs/screen_extended_20261213_1nyM8N",
+  "learning_rate": 0.0001
+}

@@ -1,0 +1,9 @@
+{
+  "phase": "sweep",
+  "completed_arms": 1,
+  "planned_arms": 2,
+  "method": "vqvae",
+  "arm": "shuffled",
+  "seed": 2222,
+  "current_fit": "hyena/vqvae/shuffled/seed_2222"
+}
